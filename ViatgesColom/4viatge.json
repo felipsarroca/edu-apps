@@ -4,15 +4,31 @@
     "anys": "1502-1504",
     "finalitat": "Trobar un pas cap a l’oest per arribar a l’Àsia a través de Centreamèrica.",
     "vaixells": [
-      { "nom": "Capitana", "tipus": "caravel·la", "desti": "naufragi a Jamaica" },
-      { "nom": "Santiago de Palos", "tipus": "caravel·la", "desti": "naufragi" },
-      { "nom": "Gallega", "tipus": "caravel·la", "desti": "naufragi" },
-      { "nom": "Vizcaína", "tipus": "caravel·la", "desti": "naufragi" }
+      {
+        "nom": "Capitana",
+        "tipus": "caravel·la",
+        "desti": "embarrancada a Jamaica"
+      },
+      {
+        "nom": "Santiago de Palos",
+        "tipus": "caravel·la",
+        "desti": "embarrancada a Jamaica"
+      },
+      {
+        "nom": "Gallega",
+        "tipus": "caravel·la",
+        "desti": "abandonada a Veragua"
+      },
+      {
+        "nom": "Vizcaína",
+        "tipus": "caravel·la",
+        "desti": "abandonada a Portobelo"
+      }
     ],
     "episodis": [
       {
         "ordre": 1,
-        "titol": "Sortida de Cadis",
+        "titol": "L’últim viatge surt de Cadis",
         "lloc": {
           "nom_modern": "Cadis, Espanya",
           "nom_antic": "Cadis",
@@ -21,113 +37,183 @@
         "data": "11 de maig de 1502",
         "descripcio": "Colom, amb uns 150 homes i quatre caravel·les, emprèn el seu darrer viatge. Ja té 51 anys i està malalt, però insisteix a trobar el pas marítim cap a l’Àsia.",
         "curiositats": [
-          "Els Reis Catòlics li prohibiren aturar-se a Hispaniola, ja que havia perdut el càrrec de governador.",
-          "Colom insistia que Déu l’havia escollit per a una missió especial."
-        ]
+          "Els Reis Catòlics li van prohibir fer escala a Hispaniola a l’anada.",
+          "Colom estava convençut que Déu l’havia escollit per a una missió especial."
+        ],
+        "id": "cadis"
       },
       {
         "ordre": 2,
-        "titol": "Exclusió de Santo Domingo",
+        "titol": "Sense refugi a Santo Domingo",
         "lloc": {
           "nom_modern": "Santo Domingo, República Dominicana",
           "nom_antic": "Santo Domingo",
-          "coordenades": [18.4861, -69.9312]
+          "coordenades": [18.45, -69.9]
         },
-        "data": "juny de 1502",
-        "descripcio": "Colom, un mariner expert, prediu l'arribada d'un huracà imminent i demana refugi al port de Santo Domingo. El nou governador, Nicolás de Ovando, se'n riu i li nega l'entrada, enviant alhora una flota de 30 vaixells carregats d'or cap a Espanya.",
+        "data": "juny-juliol de 1502",
+        "descripcio": "Colom, mariner experimentat, preveu que s’acosta un huracà i demana refugi al port de Santo Domingo. El governador, Nicolás de Ovando, li nega l’entrada i no fa cas de l’avís: una flota de 30 vaixells surt cap a Castella.",
         "curiositats": [
-          "L'huracà, tal com Colom va predir, va arribar. Va destruir gairebé tota la flota d'Ovando, on viatjaven enemics de Colom com Bobadilla i Roldán, que van morir ofegats. Les quatre naus de Colom, malmeses però a la superfície, van sobreviure.",
-          "Ell ho va interpretar com un senyal de Déu."
+          "L’huracà va enfonsar bona part d’aquella flota. Hi van morir Bobadilla i Roldán. Les quatre naus de Colom, malmeses, van resistir.",
+          "Colom ho va interpretar com un senyal de Déu."
+        ],
+        "id": "santodomingo",
+        "ruta": [
+          [33.5, -9.8],
+          [31.0, -11.0],
+          [27.4, -14.8],
+          [27.4, -16.4],
+          [20, -40],
+          [15.0, -60.6],
+          [14.9, -62.0],
+          [17.5, -65.5],
+          [17.9, -68.8]
         ]
       },
       {
         "ordre": 3,
-        "titol": "Exploració de Centreamèrica",
+        "titol": "Les costes de Centreamèrica",
         "lloc": {
-          "nom_modern": "Costa de Hondures, Nicaragua, Costa Rica i Panamà",
+          "nom_modern": "Riu Belén, Panamà",
           "nom_antic": "Veragua",
-          "coordenades": [9.0, -79.5]
+          "coordenades": [8.87, -80.87]
         },
         "data": "1502-1503",
-        "descripcio": "Colom recorre les costes de Centreamèrica convençut que hi trobaria un pas a l’oceà Índic. Descobreix rius rics en or i fundà un assentament a Veragua (Panamà). Però el pitjor enemic no eren les tempestes, sinó 'la broma', un mol·lusc que perforava la fusta dels vaixells, deixant-los com un formatge Gruyère i condemnats a enfonsar-se.",
+        "descripcio": "Colom ressegueix Hondures, Nicaragua, Costa Rica i Panamà buscant un pas cap a l’oceà Índic. Troba rius amb or i prova de fundar un assentament a Veragua. A més de les tempestes, hi ha un enemic silenciós: la «broma», un mol·lusc que forada la fusta i deixa les naus com un colador.",
         "curiositats": [
-          "Els indígenes li mostraren pepites d’or del riu Belén.",
-          "Aquest fou el punt més proper a trobar el futur 'canal de Panamà'."
+          "Els indígenes li van mostrar or de la zona del riu Belén.",
+          "Va passar molt a prop d’on avui hi ha el canal de Panamà."
         ],
-        "problemes": [
-          "Els indígenes es rebel·laren i atacaren el campament.",
-          "Moltes baixes i abandonament del poblat."
-        ]
+        "id": "veragua",
+        "ruta": [
+          [17.6, -70.0],
+          [17.0, -71.6],
+          [17.4, -78.0],
+          [19.8, -80.0],
+          [16.6, -85.9],
+          [16.2, -85.0],
+          [16.1, -83.5],
+          [14.9, -82.8],
+          [12.0, -83.1],
+          [10.2, -83.0],
+          [9.6, -82.0],
+          [9.2, -81.4]
+        ],
+        "mirada": "El cacic Quibián i la seva gent van atacar l’assentament quan van veure que els estrangers volien quedar-se a les seves terres.",
+        "cita": {
+          "text": "L’or és excel·lentíssim; amb l’or es fa tresor, i qui el té fa tot el que vol al món.",
+          "autor": "Carta de Colom als reis sobre el quart viatge (1503)"
+        }
       },
       {
         "ordre": 4,
         "titol": "Atrapats a Jamaica",
         "lloc": {
           "nom_modern": "Badia de Santa Ann, Jamaica",
-          "coordenades": [18.471, -77.21]
+          "coordenades": [18.44, -77.2]
         },
         "data": "juny de 1503",
-        "descripcio": "Amb els dos vaixells restants completament inutilitzats per la broma, Colom els fa embarrancar a la costa nord de Jamaica, convertint-los en un refugi improvisat. Ell i els 115 supervivents queden aïllats del món, a 190 km d'Hispaniola i sense mitjans per tornar.",
+        "descripcio": "Les dues naus que queden estan inutilitzades per la broma i Colom les fa embarrancar a la costa nord de Jamaica, com a refugi improvisat. Ell i uns 115 homes queden aïllats, a uns 190 km d’Hispaniola.",
         "curiositats": [
-          "Els vaixells ja no suraven, estaven tan foradats que només servien de fortalesa a la platja.",
-          "La supervivència depenia completament del menjar que els poguessin proporcionar els indígenes de l'illa."
+          "Les naus ja no suraven: només servien de fortalesa a la platja.",
+          "Per menjar depenien dels aliments que els proporcionaven els indígenes."
+        ],
+        "id": "jamaica",
+        "ruta": [
+          [9.7, -79.65],
+          [10.8, -79.0],
+          [17.0, -80.0],
+          [20.4, -80.5],
+          [19.2, -78.5],
+          [18.7, -77.8]
         ]
       },
       {
         "ordre": 5,
-        "titol": "Motí, fam i un eclipsi",
+        "titol": "La gesta de Diego Méndez",
         "lloc": {
-          "nom_modern": "Badia de Santa Ann, Jamaica",
-          "coordenades": [18.471, -77.21]
+          "nom_modern": "De Jamaica a Hispaniola",
+          "coordenades": [18.35, -74.5]
         },
-        "data": "gener-febrer de 1504",
-        "descripcio": "Part de la tripulació, liderada pels germans Porras, s'amotina contra un Colom malalt d'artritis. Mentrestant, els indígenes, cansats de mantenir-los, deixen de portar-los menjar. La situació és desesperada.",
+        "data": "juliol de 1503",
+        "descripcio": "L’única esperança és demanar ajuda. Diego Méndez i el genovès Bartolomeo Fieschi, amb remers indígenes, travessen en canoes els prop de 190 km de mar obert fins a Hispaniola. Ho aconsegueixen, però el rescat encara trigarà gairebé un any.",
         "curiositats": [
-          "Per recuperar el control, Colom va utilitzar un almanac astronòmic per predir un eclipsi de lluna el 29 de febrer de 1504. Va 'amenaçar' els indígenes de robar-los la lluna si no tornaven a portar menjar. L'èxit del seu 'truc' li va garantir el subministrament i el respecte.",
-          "Els amotinats van intentar arribar a Hispaniola en canoes, però van fracassar i van tornar per ser perdonats."
-        ]
+          "La travessia va durar uns quants dies, amb una set terrible.",
+          "El governador Ovando va tardar mesos a permetre el rescat."
+        ],
+        "id": "mendez",
+        "ruta": [
+          [18.3, -76.0],
+          [18.0, -75.2]
+        ],
+        "branca": true,
+        "mirada": "Sense els remers indígenes, que coneixien el mar i les canoes, la travessia no hauria estat possible. Algun va morir de set."
       },
       {
         "ordre": 6,
-        "titol": "La gesta de Diego Méndez",
+        "titol": "Motí, fam i un eclipsi",
         "lloc": {
-          "nom_modern": "Mar Carib, entre Jamaica i Hispaniola",
-          "coordenades": [18.0, -75.0]
+          "nom_modern": "Badia de Santa Ann, Jamaica",
+          "coordenades": [18.44, -77.2]
         },
-        "data": "juliol de 1503 - juny de 1504",
-        "descripcio": "L'única esperança era enviar algú a Hispaniola a demanar ajuda. Diego Méndez, un dels homes més lleials de Colom, es va oferir voluntari per a una missió suïcida: creuar 190 km de mar obert en una canoa indígena. Després de cinc dies remant sense descans, ell i el seu acompanyant van arribar a Hispaniola i, eventualment, van aconseguir organitzar un rescat.",
+        "data": "gener-febrer de 1504",
+        "descripcio": "Part de la tripulació, encapçalada pels germans Porras, s’amotina contra un Colom malalt. Mentrestant, els indígenes, cansats de mantenir els nouvinguts, deixen de portar-los menjar. La situació és desesperada.",
         "curiositats": [
-          "Méndez va remar sota un sol implacable, patint una set terrible fins al punt de beure aigua salada.",
-          "El governador Ovando va trigar mesos a autoritzar el rescat, possiblement esperant que Colom morís a Jamaica."
-        ]
+          "Colom sabia per un almanac que el 29 de febrer de 1504 hi hauria un eclipsi de Lluna. Va dir als indígenes que el seu Déu els la prendria si no portaven menjar, i el van tornar a proveir.",
+          "Els amotinats van intentar arribar a Hispaniola en canoes i van fracassar. Mesos després van ser vençuts i perdonats."
+        ],
+        "id": "eclipsi",
+        "debat": "L’eclipsi és un fet comprovat per l’astronomia. La reacció dels indígenes la coneixem només pel relat dels europeus.",
+        "mirada": "Els taïnos de Jamaica van alimentar més d’un centenar d’estrangers durant mesos."
       },
       {
         "ordre": 7,
-        "titol": "Rescat i retorn",
+        "titol": "El rescat i el retorn",
         "lloc": {
           "nom_modern": "Sanlúcar de Barrameda, Espanya",
           "nom_antic": "Sanlúcar",
-          "coordenades": [36.7781, -6.3515]
+          "coordenades": [36.78, -6.36]
         },
-        "data": "novembre de 1504",
-        "descripcio": "Finalment, un vaixell enviat per Diego Méndez des d’Hispaniola rescata Colom i els supervivents. Retorna a Castella envellit, malalt i derrotat, sense haver trobat mai el pas cap a l’Àsia.",
+        "data": "juny-novembre de 1504",
+        "descripcio": "El juny de 1504 arriba un vaixell enviat per Méndez. Colom i els supervivents passen per Santo Domingo i tornen a Castella al novembre. Arriba envellit, malalt i sense haver trobat el pas cap a l’Àsia.",
         "curiositats": [
-          "Isabel la Catòlica, la seva gran protectora, mor pocs dies després del seu retorn, deixant-lo sense el seu principal suport a la cort.",
-          "Colom moriria dos anys després, el 1506, convençut que havia arribat a les costes d'Àsia."
+          "La reina Isabel, la seva principal valedora, va morir poques setmanes després.",
+          "Colom va morir el 1506 a Valladolid, convençut que havia arribat a les portes de l’Àsia."
+        ],
+        "id": "rescat",
+        "ruta": [
+          [18.85, -76.8],
+          [18.4, -75.6],
+          [17.5, -74.0],
+          [17.0, -71.6],
+          [17.8, -70.2],
+          [18.45, -69.9],
+          [17.8, -69.2],
+          [17.9, -68.0],
+          [23, -62],
+          [32, -48],
+          [37, -28],
+          [36.6, -12]
         ]
       }
     ],
     "problemes_generals": [
       "Prohibició d’entrar a Santo Domingo.",
-      "Naufragis de les quatre caravel·les a Jamaica.",
+      "Pèrdua de les quatre caravel·les.",
       "Fam, malalties i dependència dels indígenes.",
-      "Fracàs en trobar el pas cap a l’oceà Índic."
+      "No es troba cap pas cap a l’oceà Índic."
     ],
     "resultats": [
       "Exploració detallada de la costa centreamericana (Hondures, Nicaragua, Costa Rica i Panamà).",
       "Contacte amb pobles indígenes de la regió de Veragua.",
       "Última expedició de Colom, marcada per desastres i naufragis.",
       "Retorn derrotat i declivi final de Colom."
-    ]
+    ],
+    "resum": {
+      "objectiu": "Trobar un pas marítim cap a l’Àsia",
+      "naus": "4",
+      "homes": "uns 150",
+      "territoris": "Hondures, Nicaragua, Costa Rica, Panamà i Jamaica",
+      "final": "Perd les naus i torna malalt, sense trobar el pas"
+    }
   }
 }

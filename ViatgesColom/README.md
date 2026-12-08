@@ -1,48 +1,56 @@
 # Els viatges de Colom
 
-Aplicació web interactiva que reconstrueix les quatre expedicions atlàntiques de Cristòfor Colom. Combina un mapa dinàmic, línia de temps i panells informatius per oferir una experiència narrativa i visual que ajuda a comprendre els punts clau de cada travessia.
+Els quatre viatges de Cristòfor Colom (1492-1504) en un mapa animat, narrat en català.
 
-## Tecnologies utilitzades
+**Obre l'app:** https://felipsarroca.github.io/edu-apps/ViatgesColom/
 
-- **HTML5**
-- **CSS3**: Flexbox, Grid, variables CSS per a la tematització.
-- **JavaScript (ES6+ Modules)**
-- **Leaflet.js**: Per a la creació de mapes interactius.
-- **Web Speech API**: Per a la funcionalitat de síntesi de veu.
+![Portada](docs/captures/portada.jpg)
 
-## Funcionalitats
+## Què hi trobaràs
 
-- **Selecció ràpida de viatges** des de la pantalla inicial, amb targetons que condueixen a l'experiència interactiva.
-- **Mapa Leaflet** amb rutes animades, punts numerats i finestres emergents amb context històric, curiositats i botó de locució.
-- **Panell d'informació** organitzat en pestanyes (objectiu, vaixells, problemes i resultats) que s'adapta als viatges seleccionats, amb mode comparatiu.
-- **Panell de curiositats** amb anècdotes aleatòries i estat especial quan no hi ha contingut disponible.
-- **Línia de temps** sincronitzada amb el mapa, que permet avançar etapa a etapa manualment o amb reproducció automàtica.
-- **Assistència d'àudio** mitjançant l'API de síntesi de veu del navegador per narrar cada episodi.
+- **Un viatge etapa a etapa:** rutes marítimes corbes, un vaixell que navega i una sola fitxa al costat del mapa.
+- **Relat narrat** a cada pas (àudios pregenerats, sonen igual a tots els ordinadors).
+- **Línia de temps** numerada amb anys, reproducció automàtica i fletxes del teclat.
+- **«Una altra mirada»**, **«Fet o interpretació?»** i cites de les fonts: només per llegir.
+- **Balanç** de cada viatge i **comparació** dels quatre.
+- S'adapta a ordinadors, portàtils de 1366 × 768 i mòbils.
 
-## Estructura de fitxers
+![Una etapa del primer viatge](docs/captures/etapa.jpg)
 
-- `index.html`: Estructura de la pàgina d'inici i de la vista del mapa.
-- `styles.css`: Full d'estils global (portada, panells, pop-ups, adaptacions responsives).
-- `app.js`: Lògica del client (càrrega de JSON, inicialització del mapa, gestió de panells i línia de temps).
-- `1viatge.json` a `4viatge.json`: Dades de cada expedició (etapes, vaixells, curiositats, etc.).
-- `colonportada.avif`, `favicon.svg`, `CC_BY-NC-SA.svg`: Recursos gràfics de l'aplicació.
-- `README.md`: Aquest mateix fitxer.
-- `0. Descripció.md`: Documentació addicional del projecte.
+![Comparació dels quatre viatges](docs/captures/comparacio.jpg)
 
-## Requisits i execució en local
+## Fitxers
 
-1.  Cal servir la carpeta amb un servidor estàtic (perquè les peticions `fetch` als fitxers JSON funcionin):
-    -   Amb Python: `python -m http.server` o `python3 -m http.server`
-    -   Amb Node.js: `npx serve`
-2.  Obre el navegador i accedeix a l'URL indicada (p. ex., `http://localhost:8000` o `http://localhost:3000`).
-3.  **Important**: Evita obrir l'arxiu `index.html` directament amb el protocol `file://`, ja que el navegador bloquejarà la càrrega de les dades dels viatges.
+| Fitxer | Contingut |
+|---|---|
+| `index.html`, `styles.css` | Pàgina i estils |
+| `js/` | `main.js` (flux), `mapa.js`, `targeta.js` (fitxa), `dades.js`, `veu.js`, `util.js` |
+| `1viatge.json` … `4viatge.json` | Textos, coordenades i rutes de cada viatge |
+| `audio/` | Narracions MP3 i `textos.json` (registre del que s'ha narrat) |
+| `eines/genera_audios.py` | Generador de les narracions |
 
-## Personalització
+## Executar-la en local
 
--   **Contingut històric**: Edita els fitxers `*.viatge.json` per afegir episodis, curiositats o modificar textos.
--   **Estils**: Ajusta colors i tipografies a `styles.css`. Les variables CSS a `:root` controlen els tons principals.
--   **Fonts de veu**: `app.js` utilitza `speechSynthesis` amb l'idioma `ca-ES`. Pots canviar-ho si cal suportar altres veus o idiomes.
+```bash
+python -m http.server 8000
+```
 
-## Llicència
+I obre `http://localhost:8000`. No funciona obrint `index.html` amb `file://`.
 
-El projecte es distribueix sota llicència [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca). Consulta el fitxer `CC_BY-NC-SA.svg` per al logotip i recorda mantenir l'atribució corresponent.
+## Canviar un text
+
+1. Edita el `*viatge.json` corresponent.
+2. Torna a generar els àudios (només es refan els textos nous o canviats). Cal la variable d'entorn `ELEVENLABS_API_KEY`:
+
+```bash
+python eines/genera_audios.py --simula   # compta els caràcters sense gastar crèdits
+python eines/genera_audios.py
+```
+
+## Autoria i llicència
+
+Creada per [Felip Sarroca](https://ja.cat/felipsarroca) amb assistència de la IA.
+
+[Codi: AGPLv3](LICENSE) · [Continguts: CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca) · [Suggeriments i errors](https://github.com/felipsarroca/edu-apps/issues/new?template=viatgescolom.yml)
+
+La il·lustració de la portada és de Remy Villamil / Koteko Studio i no queda coberta per aquestes llicències. Altres elements de tercers: vegeu [LICENSE](LICENSE).
