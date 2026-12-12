@@ -4,7 +4,7 @@
 
 Començarem amb un treball que conté un 85 % de text enganxat. Al final, el docent haurà de decidir què en pot concloure, dissenyar una activitat millor i explicar a l’alumnat com hi pot intervenir la IA.
 
-L’itinerari és mixt. Tot el claustre resol casos comuns i cada docent tria una o més matèries per aplicar els criteris a una activitat pròpia sense dades personals o a un exemple preparat. En acabar s’emporta l’enunciat, una consigna per a Classroom, una alternativa sense xat, una comprovació individual, una pauta de correcció i una activitat de cinc minuts per ensenyar a fer servir la IA.
+L’itinerari és mixt. Tot el claustre resol casos comuns i cada docent tria una o més matèries per aplicar els criteris a una activitat pròpia sense dades personals o a un exemple preparat. Si ho vol, pot preparar i descarregar l’enunciat, una consigna per a Classroom, una alternativa sense xat, una comprovació individual, una pauta de correcció i una activitat de cinc minuts per ensenyar a fer servir la IA.
 
 ## Recorregut
 
@@ -28,6 +28,10 @@ El temps és orientatiu. Es pot parar entre escenes i reprendre la feina. Els re
 3. **Pràctica.** Apliques el criteri a la teva matèria. Pots veure un exemple resolt, rectificar i comparar.
 4. **Prova.** Per superar cada mòdul has d’encertar almenys el 80 % de les preguntes i totes les imprescindibles. Si et falta algun requisit, el mòdul següent queda tancat. Repasses el criteri amb una explicació i una pràctica breu i ho tornes a provar amb casos diferents.
 5. **Carpeta.** Cada mòdul afegeix una peça reutilitzable. Pots tornar als mòduls superats sense perdre el progrés.
+
+## Quan hauràs completat la formació?
+
+Quan superis els set qüestionaris, inclòs el final. És l’únic requisit. Pots practicar amb Traces i preparar una activitat per a l’aula sense haver de lliurar-la ni esperar una revisió.
 
 ## Qui pot consultar el progrés?
 

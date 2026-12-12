@@ -147,7 +147,7 @@ El docent pot seleccionar diverses matèries. Cada mòdul demana una sola aplica
 
 **Pràctica guiada · 4 min.** Resol al simulador el cas d’en Pol descrit a la mostra. Practica com distingir una observació d’una hipòtesi.
 
-**Pràctica amb l’extensió · 9 min.** Dedica sis minuts als dos primers documents. Localitza el bloc, compara com ha entrat i escriu una pregunta per aclarir-ne l’origen. En els tres minuts següents, compara dues redaccions graduals i consulta «Sessions» al treball en grup. Abans de revelar com s’ha preparat cada document, indica quina feina podria haver quedat fora de l’historial. Si falla l’accés, podràs assajar amb captures i reprendre la part real quan es resolgui.
+**Pràctica amb l’extensió · 9 min.** Dedica sis minuts als dos primers documents. Localitza el bloc, compara com ha entrat i escriu una pregunta per aclarir-ne l’origen. En els tres minuts següents, compara dues redaccions graduals i consulta «Sessions» al treball en grup. Abans de revelar com s’ha preparat cada document, indica quina feina podria haver quedat fora de l’historial. Si falla l’accés, podràs assajar amb captures i reprendre la part real quan es resolgui. Pots fer el qüestionari amb el simulador encara que no tinguis l’extensió instal·lada.
 
 **Prova · 8 min.** Dues accions dins del simulador, una comparació de formats, una limitació i un cas de grup. **Carpeta.** Guia «On miro, què observo i què pregunto».
 
@@ -167,7 +167,7 @@ El docent pot seleccionar diverses matèries. Cada mòdul demana una sola aplica
 
 **7.1 Modelatge.** El docent projecta una petició que revela la solució. L’alumnat la converteix en una ajuda limitada. Es retira la resposta i cadascú resol una variant.
 
-**7.2 Taller de preparació.** Recupera les peces creades i completa una activitat per al pròxim grup. Escull una de les dotze receptes docents per preparar materials. Revisa llengua, fonts, errors, nivell d’exigència i accessibilitat. La IA no decideix notes.
+**7.2 Taller de preparació voluntari.** Recupera les peces creades i completa una activitat per al pròxim grup. Escull una de les dotze receptes docents per preparar materials. Revisa llengua, fonts, errors, nivell d’exigència i accessibilitat. La IA no decideix notes.
 
 **7.3 Assaig de cinc minuts.** Un minut per llegir l’etiqueta, dos per comparar dues peticions, un per resoldre sense ajuda i un per explicar què s’ha comprovat. A 1r i 2n ho condueix el docent. Hi ha versió de paper.
 
@@ -175,7 +175,7 @@ El docent pot seleccionar diverses matèries. Cada mòdul demana una sola aplica
 
 **Prova final.** Dos casos inèdits interrelacionats. El primer obliga a dissenyar una consigna i una evidència. El segon aporta un historial i la resposta de l’alumne. Revisa també la teva primera decisió sobre en Pol. No s’avalua si has canviat d’opinió, sinó la justificació.
 
-**Sortida.** Descarrega la proposta d’una pàgina i copia la consigna. Es pot tornar a l’índex, repetir pràctiques i consultar recursos encara que s’hagi completat el curs.
+**Sortida.** Quan superes els set qüestionaris, el sistema registra la finalització automàticament. Si has preparat una proposta, pots descarregar-la i copiar la consigna. No cal lliurar cap activitat. Es pot tornar a l’índex, repetir pràctiques i consultar recursos encara que s’hagi completat el curs.
 
 ## Crèdits
 
