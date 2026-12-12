@@ -1,0 +1,46 @@
+﻿# IA a l’ESO · Del primer encàrrec a l’avaluació
+
+**Projecte de formació docent de tres hores. Fase de disseny.** L’aplicació encara no està disponible.
+
+Començarem amb un treball que conté un 85 % de text enganxat. Al final, el docent haurà de decidir què en pot concloure, dissenyar una activitat millor i explicar a l’alumnat com hi pot intervenir la IA.
+
+El docent tria una matèria i treballa sobre una activitat pròpia sense dades personals o un exemple preparat. En acabar s’emporta l’enunciat, una consigna per a Classroom, una alternativa sense xat, una comprovació individual, una pauta de correcció i una activitat de cinc minuts per ensenyar a fer servir la IA.
+
+## Recorregut
+
+| Mòdul | Repte | Escenes | Pràctica | Prova | Total |
+|---|---|---:|---:|---:|---:|
+| 1. Abans d’obrir el xat | Què puc confiar a la IA? | 5 | 5 | 5 | 15 min |
+| 2. El MIAE 2.1 | Qui ha construït cada part? | 10 | 10 | 8 | 28 min |
+| 3. La consigna | Què autoritzo exactament? | 7 | 10 | 7 | 24 min |
+| 4. Metaceval | Com faig visible l’aprenentatge? | 7 | 10 | 7 | 24 min |
+| 5. Traces | Què diu l’historial i què no pot dir? | 9 | 13 | 8 | 30 min |
+| 6. La conversa | Quina evidència em falta? | 6 | 11 | 7 | 24 min |
+| 7. Demà a classe | Ho sabria ensenyar i avaluar? | 5 | 18 | 12 | 35 min |
+| **Total** | | **49** | **77** | **54** | **180 min** |
+
+El temps és orientatiu. Es pot parar entre escenes i reprendre la feina. Els reintents i les pauses poden allargar la sessió.
+
+## Com funciona
+
+1. **Índex.** Set mòduls amb l’objectiu, el temps, l’estat i una acció principal per continuar. Es pot consultar el programa complet des del primer moment.
+2. **Escena.** Una situació il·lustrada. Primer decideixes. Després descobreixes què canvia quan apareix informació nova.
+3. **Pràctica.** Apliques el criteri a la teva matèria. Pots veure un exemple resolt, rectificar i comparar.
+4. **Prova.** Resols casos nous. Cal encertar també les decisions imprescindibles. Si en falles una, tornes a l’escena concreta i proves una variant.
+5. **Carpeta.** Cada mòdul afegeix una peça reutilitzable. Pots tornar als mòduls superats sense perdre el progrés.
+
+## Tres distincions que recorren tota la formació
+
+- **Ús real i permís.** El MIAE descriu la contribució de cadascú. L’etiqueta d’aula indica quina ajuda s’ha autoritzat.
+- **Resistència i aprenentatge.** El tipus de prova orienta el disseny. Demana que l’alumne justifiqui una tria, refaci un pas o apliqui la idea a una dada nova.
+- **Observació i conclusió.** Un bloc enganxat pot procedir d’un esborrany propi. Escriure a poc a poc tampoc garanteix l’autoria.
+
+[Llegeix el guió de les escenes i les pràctiques](GUIO.md).
+
+## Fonts i autoria
+
+- Juan José de Haro. [Marc per a la integració de la IA generativa en les tasques educatives (MIAE), versió 2.1](https://jjdeharo.github.io/miae/). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Juan José de Haro. [Metaceval. Metodologies actives i avaluació](https://metaceval.github.io/). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les activitats proposades combinen recursos del catàleg amb situacions pròpies per a l’ESO. Les adaptacions es comparteixen amb la mateixa llicència.
+- [Traces · Web i demostració](https://felipsarroca.github.io/util-apps/Traces/) i [documentació de l’extensió](https://github.com/felipsarroca/util-apps/tree/main/Traces).
+
+Aquest repositori només contindrà documentació pública i els components públics de l’aplicació. El banc de proves qualificables, les respostes correctes, els comptes i els registres de formació es mantindran fora del repositori públic.
