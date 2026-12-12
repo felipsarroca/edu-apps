@@ -47,6 +47,6 @@ Cada docent veu el seu progrés. L’administrador de la formació pot consultar
 - Juan José de Haro. [Metaceval. Metodologies actives i avaluació](https://metaceval.github.io/). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les activitats proposades combinen recursos del catàleg amb situacions pròpies per a l’ESO. Les adaptacions es comparteixen amb la mateixa llicència.
 - [Traces · Web i demostració](https://felipsarroca.github.io/util-apps/Traces/) i [documentació de l’extensió](https://github.com/felipsarroca/util-apps/tree/main/Traces).
 
-L’entorn escollit per gestionar la identificació amb Google, els permisos, el progrés i la correcció de les proves és Firebase. L’accés a la formació i l’accés al tauler general es gestionaran per separat.
+L’entorn escollit per gestionar la identificació amb Google, els permisos, el progrés i la correcció de les proves és Firebase. Per entrar al curs caldrà un compte corporatiu verificat que figuri a la llista privada de participants autoritzats. L’administrador podrà importar les adreces en bloc o afegir-les i retirar-les individualment. El tauler inclourà també qui encara no hagi començat. L’accés a la formació i l’accés al tauler general es gestionaran per separat.
 
 Aquest repositori només contindrà documentació pública i els components públics de l’aplicació. El banc de proves qualificables, les respostes correctes, els comptes i els registres de formació es mantindran fora del repositori públic.
