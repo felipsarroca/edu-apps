@@ -25,3 +25,9 @@ Create a sprite sheet EXACT 2 columns x 4 rows (8 landscape panels) in a square 
 ## Valdivia
 
 Create a sprite sheet EXACT 2 columns x 4 rows (8 landscape panels) in a square 1:1 canvas. Every cell exactly twice as wide as tall. NO margins NO gutters NO borders NO TEXT. Eight separate full bleed cinematic oil paintings, luminous museum quality 16th century Americas, historical realism, dramatic lighting, rich ochres and teal shadows. Reading order left to right then down. FIRST panel centered frontal shoulders portrait against dark teal backdrop of Pedro de Valdivia thick trimmed black beard; next panel: horsemen leaving Inca Cusco; next panel: Atacama desert crossing salt plain; next panel: surveying Santiago valley river Andes; next panel: smoke rising early Santiago thatched houses; next panel: La Serena founding coastal valley; next panel: Penco bay early wooden settlement; next panel: Lautaro young Mapuche leader dark hair woven headband watching forested hills Tucapel. No modern objects or lettering.
+
+## Enquadrament dels cinc retrats
+
+ImageGen, sobre una làmina vertical amb els cinc retrats originals i espai superior.
+
+Outpaint only the missing tops of these five paintings. Preserve exactly five stacked horizontal rectangular portraits, one per row of equal height. Fill each blank dark teal bar above each head with the missing top of THAT head and its painterly background. Leave generous empty painted space above EVERY hat or hair, including the first. Complete three black berets, one steel helmet, one black hair. Keep all faces, poses, costumes, order, original colors, painterly texture. No borders, no bars, no text, no cropping of hats. Full shoulders visible in each panel. Tall vertical canvas.
