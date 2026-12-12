@@ -26,6 +26,7 @@ strong{font-size:clamp(18px,1.53vw,28px);margin:.23em 0 .4em}
 footer{position:fixed;inset:auto 0 0;z-index:1500;display:flex;align-items:center;gap:9px;padding:0 14px;background:#fffdf6;border-top:1px solid #cdd8d8;height:var(--foot);font:11px/1.35 "Segoe UI",sans-serif}
 footer img{display:block;width:75px}
 footer a{color:#006261;text-decoration:none;font-weight:600}
+footer div a{white-space:nowrap}
 footer a:hover{text-decoration:underline}
 footer>a:last-child{margin-left:auto;font-size:13px}
 
@@ -121,11 +122,15 @@ cite{display:block;font:12px/1.4 "Segoe UI";margin-top:5px}
  #auto{width:30px;height:30px}
  .key{font-size:10px;margin-bottom:20px!important}
 }
-@media(max-width:540px){
- :root{--foot:60px}
+@media(max-width:600px){
+ :root{--foot:62px}
  footer{gap:5px;padding:0 6px;font-size:10px}
  footer img{width:50px}
  footer>a:last-child{font-size:11px;max-width:45px}
+ footer div span{display:inline-block}
+}
+@media(max-width:365px){:root{--foot:78px}}
+@media(max-width:540px){
  #cards{grid-template-columns:100%;gap:9px}
  #cards button{flex-direction:row;align-items:stretch}
  #cards button:last-child{width:100%}
