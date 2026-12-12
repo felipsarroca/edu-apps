@@ -14,7 +14,7 @@ L’itinerari és mixt. Tot el claustre resol casos comuns i cada docent tria un
 | 2. El MIAE 2.1 | Qui ha construït cada part? | 10 | 10 | 8 | 28 min |
 | 3. La consigna | Què autoritzo exactament? | 7 | 10 | 7 | 24 min |
 | 4. Metaceval | Com faig visible l’aprenentatge? | 7 | 10 | 7 | 24 min |
-| 5. Traces | Què diu l’historial i què no pot dir? | 9 | 13 | 8 | 30 min |
+| 5. Traces · simulador i extensió real | Què diu l’historial i què no pot dir? | 9 | 13 | 8 | 30 min |
 | 6. La conversa | Quina evidència em falta? | 6 | 11 | 7 | 24 min |
 | 7. Demà a classe | Ho sabria ensenyar i avaluar? | 5 | 18 | 12 | 35 min |
 | **Total** | | **49** | **77** | **54** | **180 min** |

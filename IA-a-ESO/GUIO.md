@@ -20,7 +20,7 @@
 | 2. MIAE | Infografia amb dos processos en paral·lel | Compara dues cròniques iguals. Revela les aportacions de cada part i classifica els processos. |
 | 3. Consignes | Simulador de Classroom | Canvia el curs i comprova quines instruccions rep un alumne sense autorització. |
 | 4. Metaceval | Comparador abans i després | Substitueix el resum per una decisió davant de fonts noves i tria què observarà. |
-| 5. Traces | Demostració breu i simulador | Localitza el fragment, en reconstrueix l’evolució i formula una pregunta. |
+| 5. Traces | Simulador i extensió real | Localitza un fragment i contrasta historials de Google Docs abans de formular una pregunta. |
 | 6. Autoria | Conversa amb camins alternatius | Tria què dir, escolta la resposta i adapta la comprovació al criteri avaluat. |
 | 7. Transferència | Simulació d’una classe | Prepara la tasca, resol un imprevist i revisa una evidència individual. |
 
@@ -141,11 +141,15 @@ El docent pot seleccionar diverses matèries. Cada mòdul demana una sola aplica
 | 5.5 Classroom | A «Treball de l’alumne», tria «Analitza tota la classe». Segueix el pas a Drive, activa la icona i obre la taula. | Passa del conjunt al treball concret. Revisa qualsevol comentari privat abans d’enviar-lo. |
 | 5.6 Altres formats | Compara diapositives i imatges de Presentacions amb cel·les i fórmules de Fulls de càlcul. | Escull la dada pertinent per a cada producte. |
 
-**Pràctica obligatòria.** Simulador amb dades sintètiques, navegació fidel i tres lliuraments. A, redacció gradual. B, esborrany propi enganxat. C, resposta del xat transcrita a mà. Primer amaga les explicacions. Després revela informació nova. El docent ha de localitzar la zona de l’historial, descriure un fet i formular una pregunta. Cap fitxer de l’alumnat entra a l’app.
+**Preparació prèvia.** Comprova l’accés a l’extensió i als cinc documents de pràctica. Són casos ficticis amb historials reals de Google Docs. Obre els originals sense escriure-hi. Els títols no revelen com s’han elaborat.
 
-**Transferència opcional.** Fer la seqüència en un document de prova de Google amb historial preparat. Si no es pot instal·lar l’extensió, el simulador permet completar el curs. Una simulació no acredita per si sola un ús real de l’extensió.
+**Demostració · 9 min.** Segueix les sis escenes anteriors. Localitza els controls que necessitaràs per investigar una inserció i revisar les aportacions d’un grup.
 
-**Prova.** Dues accions dins del simulador, una comparació de formats, una limitació i un cas de grup. **Carpeta.** Guia «On miro, què observo i què pregunto».
+**Pràctica guiada · 4 min.** Resol al simulador el cas d’en Pol descrit a la mostra. Practica com distingir una observació d’una hipòtesi.
+
+**Pràctica amb l’extensió · 9 min.** Dedica sis minuts als dos primers documents. Localitza el bloc, compara com ha entrat i escriu una pregunta per aclarir-ne l’origen. En els tres minuts següents, compara dues redaccions graduals i consulta «Sessions» al treball en grup. Abans de revelar com s’ha preparat cada document, indica quina feina podria haver quedat fora de l’historial. Si falla l’accés, podràs assajar amb captures i reprendre la part real quan es resolgui.
+
+**Prova · 8 min.** Dues accions dins del simulador, una comparació de formats, una limitació i un cas de grup. **Carpeta.** Guia «On miro, què observo i què pregunto».
 
 ## 6. Converses i decisions · 24 minuts
 
