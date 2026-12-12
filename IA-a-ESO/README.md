@@ -6,7 +6,13 @@ Les 35 pantalles inclouen un esquema de lectura i donen accés a un exemple visu
 
 Les proves combinen selecció, associació i identificació inversa. Els 40 criteris disposen de tres enunciats amb tres situacions cadascun, 360 en total. Cada reintent canvia el grup complet de casos del criteri. En una sèrie nova de nou intents es recorren les nou situacions principals. Els casos es reutilitzen en rondes posteriors. El canvi de grup s’aplica també entre rondes. Les proves inacabades conserven les respostes. Per avançar calen quatre de cinc encerts i les dues preguntes imprescindibles correctes a cada bloc. La prova final té dos blocs. Les correccions enllacen a les explicacions.
 
-**Límits.** Els resultats locals i les solucions públiques serveixen per practicar. El tauler a «Sobre la mostra» és fictici. Queden pendents el registre corporatiu, la validació privada, el seguiment real, els historials de Google i el constructor de materials. El guió de producció descriu el curs previst i les tres hores són una estimació.
+**Límits.** Els resultats locals i les solucions públiques serveixen per practicar. El tauler a «Sobre la mostra» és fictici. Queden pendents el registre corporatiu, la validació privada, el seguiment real i els historials de Google. El guió de producció descriu el curs previst i les tres hores són una estimació.
+
+## La meva carpeta
+
+Tria una de les dotze matèries, el curs i el permís del centre. Pots canviar l’encàrrec, el criteri, l’alternativa i la pregunta de comprovació. La pestanya Alumnat permet copiar el text per a Classroom. La pestanya Pauta docent mostra indicadors, una activitat de cinc minuts i una guia de conversa. Es poden descarregar per separat en text editable. No hi introdueixis dades personals.
+
+En el prototip independent es desa una fitxa per matèria en aquest navegador. La carpeta no és obligatòria i no afecta els resultats. El registre i el seguiment amb comptes reals continuen desactivats. La simulació del pilot i les proves privades estan separades del repositori.
 
 ## Programa previst per a la versió de centre
 

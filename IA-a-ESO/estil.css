@@ -143,3 +143,14 @@ footer .credit{padding:0;margin:0;text-decoration:underline;color:var(--teal);fo
 .stackbar b:nth-child(2){background:#91c9b9;color:var(--ink)}.stackbar b:nth-child(3){background:#427393}.stackbar b:last-child{background:var(--sun);color:var(--ink)}
 #verdict .flow{margin:.8rem 0}dialog [data-action^=judge-]:disabled{opacity:.9}.wrong{background:#ffdfd3}
 @media(max-width:700px){.diagramcols{grid-template-columns:1fr}.diagramcols article{padding:.75rem}.barrow{font-size:.9rem;grid-template-columns:5.7rem 1fr 3rem}}
+
+.folder{align-items:start}.folder .stack{gap:.65rem}.folder label{font-size:.92rem;font-weight:650}.folder select,.folder textarea{display:block;width:100%;margin-top:.2rem;font:400 1rem/1.35 'Segoe UI',sans-serif;color:var(--ink);padding:.45rem;border:1px solid #afbfbc;border-radius:.45rem;resize:vertical}
+.folder .row label{min-width:0;flex:auto}.folder .row{gap:.5rem}.folder [aria-pressed=true]{background:var(--sun)}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:.95rem;background:var(--paper);padding:1rem;border-radius:.55rem;overflow:auto;max-height:54dvh}
+@media(min-width:861px){.folder section+section{position:sticky;top:.7rem}}
+@media(max-width:860px){nav{gap:.4rem;flex-wrap:wrap}nav a,nav button{font-size:.85rem}nav button{padding-inline:.1rem}}
+
+@media(max-width:700px){
+ .pilotTable thead{display:none}.pilotTable tbody,.pilotTable tr{display:block}.pilotTable tr{padding:.75rem 0;border-bottom:1px solid var(--line)}
+ .pilotTable td{display:inline-block;font-size:.86rem;border:none;margin-right:.45rem}.pilotTable td:first-child{display:block;overflow-wrap:anywhere;font-weight:650;font-size:1rem}
+}

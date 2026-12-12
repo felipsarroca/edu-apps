@@ -9,8 +9,8 @@ function modal(title,body){$('#detall').innerHTML='<h2 id="modal">'+title+'</h2>
 const state={filter:'Tots',page:0,search:''}, mins=[15,28,24,24,30,24,35];
 const key='rp.eso.v2', initial={done:0,place:{},tests:{},cycles:{},reviews:{}};
 let saved=initial, local=true, m=0, step=0, practice;
-try{saved=JSON.parse(localStorage.getItem(key))||initial}catch{local=false}
-function save(){try{localStorage.setItem(key,JSON.stringify(saved))}catch{local=false}}
+try{saved=globalThis.pilot?structuredClone(initial):JSON.parse(localStorage.getItem(key))||initial}catch{local=false}
+function save(){if(globalThis.pilot)return;try{localStorage.setItem(key,JSON.stringify(saved))}catch{local=false}}
 function shuffle(list=[0,1,2]){
  const a=list.slice();
  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -198,10 +198,12 @@ function render(){
  dialog.close();save();
  const [route,id,s]=location.hash.slice(1).split('/');
  m=Number(id);step=s;practice=null;
- $('nav').innerHTML=`<a href="#index" ${route==='index'?'aria-current="page"':''}>Índex · ${saved.done}/7 superats</a><button data-action="library">Recursos</button>`;
+ $('nav').innerHTML=`<a href="#index" ${route==='index'?'aria-current="page"':''}>Índex · ${saved.done}/7 superats</a><a href="#carpeta">La meva carpeta</a><button data-action="library">Recursos</button>`;
  let html;
- document.body.classList.toggle('longpage',s==='result');
- if(route==='seguiment')html=admin();
+ if(globalThis.pilot){html=pilot.route(route,id,s);if(html!=null){main.innerHTML=html;pilot.bind();main.focus({preventScroll:true});window.scrollTo(0,0);return}}
+ document.body.classList.toggle('longpage',s==='result'||route==='carpeta');
+ if(route==='carpeta')html=folder.html();
+ else if(route==='seguiment')html=admin();
  else if(route==='m'&&Number.isInteger(m)&&m>=0&&m<7&&m<=saved.done){
   if(/^[0-5]$/.test(s)||s==='start')saved.place[m]=s;
   if(s==='5'){newCase();html=exercise()}
@@ -211,6 +213,8 @@ function render(){
   else html=theory(/^[0-4]$/.test(s)?+s:0)
  }else html=route==='entrada'||!route?home():index();
  save();main.innerHTML=(!local?'<p role="alert">No es pot desar el progrés. Mantén oberta aquesta pàgina.</p>':'')+html;
+ if(globalThis.pilot)pilot.bind();
+ if(route==='carpeta')folder.bind();
  if(route==='seguiment'){
   $('#search').value=state.search;
   $('#search').oninput=$('#filter').onchange=()=>{state.search=$('#search').value;state.filter=$('#filter').value;state.page=0;rows()};rows()
