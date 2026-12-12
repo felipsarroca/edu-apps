@@ -38,6 +38,22 @@ Quatre minuts dins del laboratori de Traces. El cas és fictici i no puntua.
 
 La conclusió que cal retenir és que l’historial permet descriure una inserció. Per valorar la comprensió cal una evidència vinculada al que es volia ensenyar.
 
+## Com demostraràs que ho saps aplicar?
+
+Cada qüestionari combina els tres formats dins del temps previst. En almenys un cas hauràs de triar una actuació i justificar-la. Després canviarà una dada i hauràs de decidir si mantens la resposta.
+
+| Mòdul | Tria entre alternatives | Exercici interactiu | Simulació |
+|---|---|---|---|
+| 1. Ús crític | Quina font permet comprovar l’afirmació? | Marca la informació que podria identificar algú. | Adapta una petició quan apareix una dada sensible. |
+| 2. MIAE | Quina aportació canvia la classificació? | Classifica per separat el guió, el text i la imatge. | Revisa la decisió en descobrir com s’ha refet la crònica. |
+| 3. Consignes | Quina ajuda permet l’etiqueta? | Detecta i corregeix contradiccions entre fases. | Modifica la tasca per a un grup amb permisos diferents. |
+| 4. Metaceval | Quina evidència correspon a l’objectiu? | Relaciona activitats, evidències i instruments. | Canvia el format de la prova mantenint el criteri. |
+| 5. Traces | Què permet afirmar l’historial? | Localitza un fragment i revisa les aportacions. | Investiga una inserció i tria què preguntaries. |
+| 6. Autoria | Quina intervenció és adequada? | Ordena els passos que depenen els uns dels altres. | Condueix una conversa i reconsidera la decisió davant de noves proves. |
+| 7. Transferència | Quina alternativa manté l’exigència? | Revisa una consigna i associa cada fase a una evidència. | Resol dos casos nous, des de l’encàrrec fins a l’avaluació. |
+
+Pots explorar i rectificar abans de lliurar. S’accepten camins equivalents. Si la prova demana localitzar una evidència, hauràs de mostrar-la i explicar què indica.
+
 ## Un itinerari comú amb pràctiques per matèria
 
 El docent pot seleccionar diverses matèries. Cada mòdul demana una sola aplicació, encara que se n’hagin triat diverses. Es pot canviar d’exemple sense perdre el progrés. Les altres variants queden disponibles per consultar-les després. Els criteris de superació són comuns.
