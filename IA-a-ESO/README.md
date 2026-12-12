@@ -29,6 +29,10 @@ El temps és orientatiu. Es pot parar entre escenes i reprendre la feina. Els re
 4. **Prova.** Per superar cada mòdul has d’encertar almenys el 80 % de les preguntes i totes les imprescindibles. Si et falta algun requisit, el mòdul següent queda tancat. Repasses el criteri amb una explicació i una pràctica breu i ho tornes a provar amb casos diferents.
 5. **Carpeta.** Cada mòdul afegeix una peça reutilitzable. Pots tornar als mòduls superats sense perdre el progrés.
 
+## Qui pot consultar el progrés?
+
+Cada docent veu el seu progrés. L’administrador de la formació pot consultar el tauler general i donar o retirar permisos de consulta mitjançant una llista privada de correus corporatius.
+
 ## Tres distincions que recorren tota la formació
 
 - **Ús real i permís.** El MIAE descriu la contribució de cadascú. L’etiqueta d’aula indica quina ajuda s’ha autoritzat.
