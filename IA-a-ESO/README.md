@@ -1,6 +1,8 @@
 ﻿# IA a l’ESO · Del primer encàrrec a l’avaluació
 
-**Projecte de formació docent de tres hores. Fase de disseny.** L’aplicació encara no està disponible.
+**Formació docent de tres hores · Prototip parcial.** Obre index.html al navegador amb la carpeta assets i els fitxers estil.css, marca.svg i mostra.js al costat. No cal instal·lar res.
+
+La mostra permet explorar els sis nivells, practicar amb el cas d’en Pol i consultar un tauler fictici. El recorregut comença amb quatre mòduls simulats com a superats. Només s’han desenvolupat exemples dels mòduls 2 i 5. Les respostes de pràctica són públiques, no acrediten la formació i es perden en recarregar. El programa següent descriu el curs previst. Encara no hi ha connexió amb Firebase ni amb dades del centre.
 
 Començarem amb un treball que conté un 85 % de text enganxat. Al final, el docent haurà de decidir què en pot concloure, dissenyar una activitat millor i explicar a l’alumnat com hi pot intervenir la IA.
 
