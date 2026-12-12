@@ -12,6 +12,20 @@
 
 **Prova i retorn.** Un cas per pantalla, amb opció de revisar abans de lliurar. Després es mostren els criteris dominats, la confusió concreta i l’acció següent. El docent pot tornar al punt de teoria corresponent. No hi ha rànquing, compte enrere ni premis per velocitat.
 
+## Un itinerari comú amb pràctiques per matèria
+
+El docent pot seleccionar diverses matèries. Cada mòdul demana una sola aplicació, encara que se n’hagin triat diverses. Es pot canviar d’exemple sense perdre el progrés. Les altres variants queden disponibles per consultar-les després. Els criteris de superació són comuns.
+
+| Mòdul | Cas compartit | Exemple de pràctica adaptada |
+|---|---|---|
+| 1 | Les vambes i la factura de la fàbrica | Biologia · Comprova si una observació permet atribuir el creixement d’una planta al reg. |
+| 2 | Sis maneres de preparar una crònica | Llengües · Distingeix una reformulació d’un canvi d’argument proposat pel xat. |
+| 3 | Una tasca amb fases i permisos diferents | Música · Separa la base generada, la interpretació pròpia i l’assaig. |
+| 4 | Què quedaria per demostrar si el xat fes el treball? | Educació física · Canvia l’espai de joc i demana que adaptin l’estratègia. |
+| 5 | Els tres historials de Traces | Economia · Localitza una taula enganxada i comprova quines fórmules cal explicar. |
+| 6 | En Pol es queda en blanc | Matemàtiques · Ofereix una taula per justificar el càlcul amb una dada nova. |
+| 7 | Una classe sense connexió | Història · Prepara dues fonts impreses i una pregunta individual que les relacioni. |
+
 ## 1. Abans d’obrir el xat · 15 minuts
 
 | Escena | Què veu i què fa | Idea que ha d’entendre |

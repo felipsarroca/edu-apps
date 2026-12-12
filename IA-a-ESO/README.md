@@ -4,7 +4,7 @@
 
 Començarem amb un treball que conté un 85 % de text enganxat. Al final, el docent haurà de decidir què en pot concloure, dissenyar una activitat millor i explicar a l’alumnat com hi pot intervenir la IA.
 
-El docent tria una matèria i treballa sobre una activitat pròpia sense dades personals o un exemple preparat. En acabar s’emporta l’enunciat, una consigna per a Classroom, una alternativa sense xat, una comprovació individual, una pauta de correcció i una activitat de cinc minuts per ensenyar a fer servir la IA.
+L’itinerari és mixt. Tot el claustre resol casos comuns i cada docent tria una o més matèries per aplicar els criteris a una activitat pròpia sense dades personals o a un exemple preparat. En acabar s’emporta l’enunciat, una consigna per a Classroom, una alternativa sense xat, una comprovació individual, una pauta de correcció i una activitat de cinc minuts per ensenyar a fer servir la IA.
 
 ## Recorregut
 
