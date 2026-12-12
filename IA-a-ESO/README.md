@@ -2,9 +2,9 @@
 
 **Prototip de pràctica per al professorat.** Obre `index.html` amb els fitxers de la carpeta al costat. Comença pel primer mòdul o reprèn la darrera sessió al mateix navegador. Canviar de dispositiu, d’origen o de fitxer, esborrar les dades del lloc o tancar una sessió privada pot fer que el progrés deixi d’estar disponible.
 
-Cada mòdul conté cinc explicacions il·lustrades amb una pregunta de lectura, un procediment i un exemple resolt. A la pràctica, pots canviar de cas i rectificar. A Recursos hi ha una comparació dels sis nivells i dotze fitxes per matèries. El simulador de Traces inclou cinc documents ficticis.
+Les 35 pantalles inclouen un esquema de lectura i donen accés a un exemple visual interactiu per mòdul. A la pràctica, la primera tria tanca el cas i mostra una explicació. Cal canviar de cas per tornar a respondre. A Recursos hi ha sis fitxes amb exemples docents i d’alumnat, divuit casos de pràctica MIAE, la infografia original en català i dotze fitxes de Metaceval. Traces simula vuit documents ficticis. El peu declara el nivell 4 per al disseny compartit i el 5 per a la producció generada sota supervisió.
 
-Cada prova combina selecció, associació de dos casos i identificació del cas que justifica una resposta. Les 40 preguntes tenen tres situacions cadascuna. Els intents nous alternen situacions, formats i ordre de les opcions. Les proves inacabades conserven les respostes. Per avançar calen quatre de cinc encerts i les dues preguntes imprescindibles correctes a cada bloc. La prova final té dos blocs. Les correccions enllacen a les explicacions.
+Les proves combinen selecció, associació i identificació inversa. Els 40 criteris disposen de tres enunciats amb tres situacions cadascun, 360 en total. Cada reintent canvia el grup complet de casos del criteri. En una sèrie nova de nou intents es recorren les nou situacions principals. Els casos es reutilitzen en rondes posteriors. El canvi de grup s’aplica també entre rondes. Les proves inacabades conserven les respostes. Per avançar calen quatre de cinc encerts i les dues preguntes imprescindibles correctes a cada bloc. La prova final té dos blocs. Les correccions enllacen a les explicacions.
 
 **Límits.** Els resultats locals i les solucions públiques serveixen per practicar. El tauler a «Sobre la mostra» és fictici. Queden pendents el registre corporatiu, la validació privada, el seguiment real, els historials de Google i el constructor de materials. El guió de producció descriu el curs previst i les tres hores són una estimació.
 
@@ -50,6 +50,9 @@ Cada docent veu el seu progrés. L’administrador de la formació pot consultar
 [Llegeix el guió de les escenes i les pràctiques](GUIO.md).
 
 ## Fonts i autoria
+
+- De Haro, J. J. (2026). [Marco para la integración de la IA generativa en las tareas educativas (MIAE), v. 2.1](https://doi.org/10.5281/zenodo.22647408). Zenodo. [Infografia original en català](https://jjdeharo.github.io/miae/assets/v2.1/resumen-ca.png) inclosa sense modificacions a assets/miae-ca.png. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ca).
+- UNESCO. [Guidance for generative AI in education and research](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research).
 
 - Juan José de Haro. [Marc per a la integració de la IA generativa en les tasques educatives (MIAE), versió 2.1](https://jjdeharo.github.io/miae/). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Juan José de Haro. [Metaceval. Metodologies actives i avaluació](https://metaceval.github.io/). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les activitats proposades combinen recursos del catàleg amb situacions pròpies per a l’ESO. Les adaptacions es comparteixen amb la mateixa llicència.

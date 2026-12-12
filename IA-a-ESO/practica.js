@@ -34,3 +34,33 @@ const traceCases=[
  ['la Sara','Català','Justifica el punt de vista del narrador.','He buscat qui explica els fets.','Només coneixem els pensaments de la protagonista.','Això limita el que sabem dels altres.','Què sabríem de nou si parlés un altre personatge?',58],
  ['l’Àlex','Tecnologia','Descriu com has reforçat el pont.','He provat dues formes de paper.','Amb tres plecs el pont suporta més pes.','La distància entre els llibres era la mateixa.','Què passaria si separessis els dos llibres?',81]
 ];
+
+// Casos guiats addicionals, separats dels qüestionaris.
+practices[0].push(
+ ['Dues notícies','Un xat afirma que la biblioteca ha doblat els préstecs. Han passat de 80 a 120. Què diries?','Han augmentat un 50 %.','Han augmentat un 40 %.','S’han doblat perquè hi ha 40 préstecs més.','L’augment és de 40 sobre una base de 80. Per doblar-se caldria arribar a 160.'],
+ ['La citació','La IA aporta títol, pàgina i cometes. El llibre existeix. Ja pots imprimir la cita?','Cal verificar la pàgina i el context en aquella edició.','El títol real confirma tot el fragment.','Amb un segon xat que ho confirmi n’hi ha prou.','L’existència del llibre no acredita les paraules atribuïdes.'],
+ ['El resum massa útil','Avalues si l’alumne dedueix la causa d’una migració. El resum adaptat ja la revela. Què canvies?','Mantinc els indicis i retiro la conclusió.','Demano que subratlli la causa que ja apareix escrita.','Conservo la conclusió i escurço el text.','La inferència ha de continuar en mans de l’alumne.']);
+practices[1].push(...[
+ ['La làmina','La imatge és generada. L’alumna redacta sola la interpretació, sense IA. Classifica només la interpretació.',0,5,1,'La imatge és un component diferent.'],
+ ['La circular','El docent dicta íntegrament el contingut i la IA només n’ajusta la formalitat.',1,2,5,'Es modifica el registre, mantenint tots els significats.'],
+ ['La recerca','L’eina suggereix possibles preguntes. L’alumne busca fonts i redacta la recerca pel seu compte.',2,1,3,'El xat orienta el pla sense aportar un text desenvolupat.'],
+ ['La primera versió','El xat redacta un conte. L’alumna canvia el conflicte i refà tota la trama sola.',3,4,5,'La reconstrucció decisiva es fa després del primer text.'],
+ ['El debat','La docent aporta un dilema. La IA el qüestiona i totes dues construeixen arguments nous durant la conversa.',4,2,3,'El contingut es desenvolupa amb aportacions successives de les dues parts.'],
+ ['Els tres retocs','El xat crea tota la infografia a partir d’un tema. El docent demana tres canvis de color i la valida.',5,4,3,'Els canvis de color no reconstrueixen el contingut.']
+].map(([h,t,...r])=>[h,t,...r.slice(0,3).map(n=>n+' · '+levels[n][0]),r[3]]));
+practices[2].push(
+ ['Una pista a 1r','Vols mostrar una pista generada a 1r. Qui obre el xat?','El docent el projecta i condueix la consulta.','Cada alumne amb el seu compte.','El portaveu de cada grup.','A 1r i 2n el docent gestiona la interacció.'],
+ ['El cartell bilingüe','Permet detectar faltes. Una traducció sencera és MIAE 1. Està permesa?','No, el permís només cobreix la detecció.','Sí, coincideix el número.','Sí, si s’hi afegeix un crèdit.','Declarar l’ús no n’amplia el permís.'],
+ ['La portada','Permets generar una portada. També poden generar el resum?','Només si la consigna del resum ho autoritza.','Sí, el 5 ho inclou tot.','Sí, si el resum és breu.','Cada fase necessita un límit explícit.']);
+practices[5].push(
+ ['Un canvi de to','El darrer paràgraf és molt formal. Com obres la conversa?','Com vas preparar aquest paràgraf?','Quin xat has utilitzat?','Per què no ho has fet tu?','Pregunta pel procés sense donar per decidit l’origen.'],
+ ['La resposta oral','Vols comprovar un càlcul però l’alumna s’encalla en català. Què proposes?','Que mostri les operacions amb una dada diferent.','Que repeteixi la definició exacta.','Que la companya expliqui els passos.','Canvia la via de resposta mantenint el criteri individual.'],
+ ['La contradicció','El full autoritzava un esborrany i oralment havies prohibit la IA. Com actues?','Aclareixo el permís i ofereixo refer la fase.','Aplico només la prohibició oral.','Anul·lo el treball de tot el grup.','Una consigna inconsistent requereix una oportunitat clara.']);
+practices[6].push(
+ ['La factura','Vols comprovar si entén el cost fix. Quina variant tries?','Canvio la quota mensual i demano justificar la tria.','Demano copiar la definició de cost fix.','Canvio els colors de la taula.','La quota nova obliga a revisar la decisió.'],
+ ['Veus diferents','Vols valorar si entén el narrador. Quina prova faries?','Explicar com canviaria el relat des d’un altre personatge.','Comptar els personatges secundaris.','Llegir de memòria el paràgraf final.','El nou punt de vista fa visible la transferència.'],
+ ['L’assaig','El xat ja ha donat la resposta que volies practicar. Com segueixes?','Plantejo una objecció nova i deixo que respongui l’alumne.','Demano que repeteixi literalment la resposta.','Avaluo la qualitat del text del xat.','La nova objecció permet observar una decisió pròpia.']);
+traceCases.push(
+ ['la Jana','Matemàtiques','Tria la millor tarifa.','He fixat deu viatges.','Amb la quota mensual cada viatge surt a dos euros.','La tarifa individual és més barata.','Com canvia la tria amb trenta viatges?',42],
+ ['en Pau','Música','Analitza una variació rítmica.','He escoltat les dues versions.','La segona desplaça l’accent.','Per això canvia la sensació de moviment.','Pots picar amb les mans cada patró?',69],
+ ['la Rita','Plàstica','Compara dues composicions.','He canviat el fons.','La figura clara destaca sobre el blau fosc.','Ara és el primer que veig.','Com canviaria la mirada amb els colors invertits?',51]);

@@ -1,11 +1,11 @@
-﻿'use strict';
+'use strict';
 const $=q=>document.querySelector(q), main=$('main'), dialog=$('dialog');
 const btn=(label,action,style='primary')=>`<button class="${style}" data-action="${action}">${label}</button>`;
 const go=(label,page,style='primary')=>`<a class="btn ${style}" href="#${page}">${label}</a>`;
 const art=(img,alt)=>`<img class="art" src="assets/${img}.png" alt="${alt}">`;
 const caption=text=>`<div class="eyebrow">${text}</div>`;
 const title=(label,h)=>`<div class="heading">${caption(label)}<h1>${h}</h1></div>`;
-function modal(title,body){$('#detall').innerHTML='<h2 id="modal">'+title+'</h2>'+body;dialog.showModal()}
+function modal(title,body){$('#detall').innerHTML='<h2 id="modal">'+title+'</h2>'+body;dialog.showModal();dialog.scrollTop=0}
 const state={filter:'Tots',page:0,search:''}, mins=[15,28,24,24,30,24,35];
 const key='rp.eso.v2', initial={done:0,place:{},tests:{},cycles:{},reviews:{}};
 let saved=initial, local=true, m=0, step=0, practice;
@@ -45,7 +45,7 @@ function index(){
  return locked?btn(text,'lock-'+i,'unit locked'):go(text,passed?path(i):resume(i),'unit '+(passed?'passed':'current'))
  }).join('')}</div>`
 }
-const source='<p><small>Juan José de Haro · <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/">MIAE 2.1</a> i <a target="_blank" rel="noopener" href="https://metaceval.github.io/">Metaceval</a>. Adaptacions sota CC BY-SA 4.0.</small></p>';
+const source='<p><small>Juan José de Haro · <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/ca/">MIAE 2.1</a> i <a target="_blank" rel="noopener" href="https://metaceval.github.io/">Metaceval</a>. Adaptacions sota CC BY-SA 4.0.</small></p>';
 function compare(){
  modal('Dos usos dels números',`<p>El MIAE descriu què ha fet cadascú. L’escala del centre indica què autoritzes. Compara les dues columnes abans de triar el permís.</p>${levels.map(([a,b,c,d],i)=>`<div class="grid pair"><div><b>MIAE ${i} · ${a}</b><p>${b}</p></div><div><b>Centre ${i} · ${c}</b><p>${d}</p></div></div>`).join('')}${source}`)
 }
@@ -59,17 +59,19 @@ function resource(i){
 function theory(s){
  const [h,t,how,ex,use,img]=lessons[m][s];
  return `${tag('Teoria '+(s+1)+' de 5')}<div class="row spread"><h1>${h}</h1><div class="steps">${lessons[m].map(([l],i)=>`<a href="#${path(m,i)}" title="${l}" aria-label="Idea ${i+1}" class="btn ${i===s?'gold':'soft'}">${i+1}</a>`).join('')}</div></div>
- <div class="guide"><b>Llegeix el cas i pensa</b> · ${focusQuestions[m][s]}</div>
+ <div class="guide"><b>Llegeix el cas i pensa</b> · ${focusQuestions[m][s]}</div>${mapFor(m,s)}
  <div class="grid learn"><section class="panel"><h3>Què cal entendre?</h3><p>${t}</p><h3>Com ho fas?</h3><p>${how}</p></section>
- <section class="panel worked">${art(img,'')}<div><h3>Exemple resolt</h3><p>${ex}</p></div></section></div>
+ <section class="panel worked"><button class="illustration" data-action="diagram-${m}">${art(img,'')}<span>${m===1?'Obre la infografia':'Explora l’exemple visual'} ↗</span></button><div><h3>Exemple resolt</h3><p>${ex}</p></div></section></div>
  <div class="tip"><b>Prova-ho a l’aula</b> · ${use}</div>
- ${actions(go(s?'← Idea anterior':'← Índex',s?path(m,s-1):'index','soft'),(m===1||m===2?btn('Compara els sis nivells','levels','soft'):m===3?btn('12 fitxes de matèries','materials','soft'):'')+go(s===4?'Practica amb un cas →':'Continua · idea '+(s+2)+' de 5 →',path(m,s+1)))}`
+ ${actions(go(s?'← Idea anterior':'← Índex',s?path(m,s-1):'index','soft'),(m===1||m===2?btn('MIAE i permisos','levels','soft')+(m===1?btn('Practica els sis nivells','drill','soft'):''):m===3?btn('12 fitxes de matèries','materials','soft'):'')+go(s===4?'Practica amb un cas →':'Continua · idea '+(s+2)+' de 5 →',path(m,s+1)))}`
 }
 function newCase(id){
  const count=m===3?activities.length:m===4?traceCases.length:practices[m].length;
- const i=id??draw('p'+m,count);
- if(id!=null)saved.cycles['p'+m]={last:i,pile:[]};
- let data;
+ const cycle='practice-'+m+'-'+count;
+ if(!saved.cycles[cycle]&&saved.cycles['p'+m])saved.cycles[cycle]={last:saved.cycles['p'+m].last,pile:[]};
+ const i=id??draw(cycle,count);
+ if(id!=null)saved.cycles[cycle]={last:i,pile:[]};
+ let data,prompt;
  if(m===3){
   const [sub,a,r,method,old,task,q,ev]=activities[i];
   const distractors=[
@@ -89,12 +91,20 @@ function newCase(id){
   data=[sub+' · '+method,task+' Quina evidència recolliries?',ev,...distractors[i],q+' Aquesta variació permet veure si sap transferir el procediment.']
  }else if(m===4){
   const [name,sub,task,x,y,z,q]=traceCases[i];
-  data=[sub+' · '+name,task,'Puc descriure la inserció i demanar com ha arribat a la conclusió.','El percentatge indica quina part del treball ha escrit un xat.','La coherència amb la resta demostra que és text propi.','El registre mostra una acció. L’origen encara és obert. Pregunta en privat «'+q+'»']
+  const mode=i%4;
+  prompt=['Què permet afirmar el registre?','Quina pregunta comprova millor la comprensió?','Què descriuries abans de parlar amb l’alumne?','Què et falta saber per valorar el treball?'][mode];
+  const options=[
+   ['Hi ha una inserció i encara en desconec la procedència.','El percentatge mesura la part escrita per un xat.','La coherència amb la resta demostra que és text propi.'],
+   [q,'Quina era la tercera paraula del text enganxat?','Quanta estona vas dedicar a escriure el primer esborrany?'],
+   ['La consigna i una frase de la resposta s’han incorporat de cop.','Tot el text ressaltat és una resposta externa no permesa.','Només la consigna ha entrat com a bloc.'],
+   ['Com ha construït i com justifica aquesta idea.','Si ha trigat més que la mitjana del grup.','Quin percentatge dona una segona lectura del mateix historial.']
+  ];
+  data=[sub+' · '+name,task,...options[mode],'Traces registra accions. Comprova el raonament amb una variant. «'+q+'»']
  }else{
   const n=50*(1+draw('price',4)),v={n,a:n*.96,b:n*1.2,y:1890+draw('year',40)};
   data=practices[m][i].map(t=>t.replace(/\{(.)\}/g,(_,k)=>v[k]))
  }
- practice={data,i,order:shuffle(),stage:0};save()
+ practice={data,i,order:shuffle(),stage:0,prompt};save()
 }
 function exercise(){
  const {data:[h,t,a,b,c,why],order,i,stage,pick}=practice;
@@ -117,27 +127,37 @@ function exercise(){
  ${m===3?'<label>Canvia de matèria <select id="subject">'+subjects(i)+'</select></label>':''}${m===4?'':'<p>'+t+'</p>'}${extra}
  ${m===3?btn('Obre la fitxa de classe','materials','soft'):''}</section>
  <section class="panel stack">${!ready?'<h3>Localitza el canvi</h3><p>1. Consulta «Resum» i «Sessions».</p><p>2. Obre «Text» i prem dues vegades «Següent enganxat».</p><p>3. Distingeix què forma part de la consigna i què s’ha incorporat a la resposta.</p>':
- '<h3>'+(m===4?'Què pots concloure del canvi?':'Tria una resposta per veure’n el motiu')+'</h3>'+order.map(j=>btn([a,b,c][j],'pick-'+j,'option '+(selected&&j===0?'right':pick===j?'wrong':''))).join('')+
+ '<h3>'+(m===4?practice.prompt:'Tria una resposta per veure’n el motiu')+'</h3>'+order.map(j=>btn([a,b,c][j],'pick-'+j,'option '+(selected&&j===0?'right':pick===j?'wrong':''))).join('')+
  (selected?`<div role="status"><b>${pick===0?'✓ Correcte.':'Revisa l’opció marcada en verd.'}</b> ${why}</div>`:'')} </section></div>
- ${actions(go('← Torna a la teoria',path(m,4),'soft'),btn('Un altre cas','another','soft')+go('Ves al qüestionari →',path(m,'start')))}`
+ ${actions(go('← Torna a la teoria',path(m,4),'soft'),btn(selected&&pick!==0?'Torna-ho a provar amb un cas nou':'Un altre cas','another',selected&&pick!==0?'primary':'soft')+go('Ves al qüestionari →',path(m,'start'),selected&&pick!==0?'soft':'primary'))}`
 }
 const rules=()=>m===6?'Resol dos blocs de cinc preguntes. A cada bloc calen quatre encerts i encertar les dues preguntes imprescindibles.':'Cal encertar almenys quatre preguntes de cinc, incloses les dues imprescindibles.';
 function start(){
- return `<div class="grid hero"><div>${tag('Abans de la prova')}<h1>Com funciona la prova?</h1><p>${rules()}</p><ol><li>Llegeix el cas i segueix la instrucció.</li><li>En una associació, cal encertar les dues parts per obtenir el punt.</li><li>Pots tornar enrere fins que premis «Corregeix». Si cal repetir, tindràs casos diferents.</li></ol>${actions(go('← Pràctica',path(m,5),'soft'),go(saved.tests[m]?'Reprèn la prova':'Comença la prova →',path(m,'q')))}</div>${art('llibreta','')}</div>`
+ return `<div class="grid hero"><div>${tag('Abans de la prova')}<h1>Com funciona la prova?</h1><p>${rules()}</p><ol><li>Llegeix el cas i segueix la instrucció.</li><li>En una associació, cal encertar les dues parts per obtenir el punt.</li><li>Pots tornar enrere fins que premis «Corregeix». Si repeteixes la prova, cada pregunta tindrà altres situacions i opcions.</li></ol>${actions(go('← Pràctica',path(m,5),'soft'),go(saved.tests[m]?'Reprèn la prova':'Comença la prova →',path(m,'q')))}</div>${art('llibreta','')}</div>`
 }
 const rich=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const question=(i,k)=>bank[i+Math.floor(k/5)][k%5];
+const question=(i,k,series=0)=>pools[i+Math.floor(k/5)][k%5][series];
+// Reserve a whole family, including every alternative visible in inverse questions.
+// A round uses each family once. Cycle the focal situation across visits to each family.
+function freshFamily(k){
+ const key='families-'+m+'-'+k, last=saved.reviews[m]?.items[k];
+ const previous=last?(last.series??0):null;
+ if(!saved.cycles[key]&&previous!=null)saved.cycles[key]={last:previous,pile:[]};
+ let series=draw(key);
+ if(series===previous)series=draw(key);
+ return series
+}
 function createTest(){
  const formats=[draw('format'+m),draw('formatB'+m)];
  const items=Array.from({length:m===6?10:5},(_,k)=>{
-  const v=draw('q'+m+'-'+k),type=k%5<2?k%5:2+((k%5-2+formats[Math.floor(k/5)])%3), target=[v];
+  const series=freshFamily(k),v=draw('focus-'+m+'-'+k+'-'+series),type=k%5<2?k%5:2+((k%5-2+formats[Math.floor(k/5)])%3), target=[v];
   if(type===2)target.push((v+1+Math.floor(Math.random()*2))%3);
-  return {target,order:shuffle(),answers:[],inverse:type===3}
+  return {series,target,order:shuffle(),answers:[],inverse:type===3}
  });
  saved.tests[m]={k:0,items};save()
 }
 function parts(i,k,item){
- const q=question(i,k);
+ const q=question(i,k,item.series);
  return {ask:q.ask,reason:q.reason,examples:item.inverse?q.choices:q.situations,options:item.inverse?q.situations:q.choices}
 }
 const answered=o=>o.target.every((v,j)=>o.answers[j]!=null);
@@ -197,7 +217,9 @@ function render(){
  }
  main.focus({preventScroll:true});window.scrollTo(0,0)
 }
-function updatePractice(){main.innerHTML=exercise();main.focus({preventScroll:true})}
+function updatePractice(){main.innerHTML=exercise();
+ if(practice.pick!=null)main.querySelectorAll('.option').forEach(el=>el.disabled=true);
+ main.focus({preventScroll:true})}
 document.addEventListener('change',e=>{
  const el=e.target;
  if(el.id==='subject'){newCase(+el.value);updatePractice();$('#subject').focus()}
@@ -214,13 +236,24 @@ document.addEventListener('click',e=>{
  const [action,n]=el.dataset.action.split('-'),t=saved.tests[m];
  switch(action){
  case 'lock':modal('Mòdul tancat','<p>Supera els mòduls anteriors per ordre.</p>'+go('Continua el mòdul '+(saved.done+1),resume(saved.done)));break;
- case 'library':modal('Recursos per a l’aula','<div class="stack">'+btn('MIAE i permisos del centre','levels')+btn('12 fitxes de Metaceval','materials')+source+'</div>');break;
+ case 'drill':beginDrill();break;
+ case 'moreDrill':nextDrill();break;
+ case 'judge':judge(+n);break;
+ case 'diagram':diagram(+n);break;
+ case 'poster':poster();break;
+ case 'zoom':el.textContent=$('.poster').classList.toggle('zoomed')?'Redueix la imatge':'Amplia la imatge';break;
+ case 'atlas':atlasView(+n);break;
+ case 'creation':disclosure();break;
+ case 'library':modal('Recursos per a l’aula','<div class="stack">'+btn('Infografia original del MIAE','poster')+btn('Practica els sis nivells','drill')+btn('Sis fitxes per a docents i alumnes','atlas-0')+btn('MIAE i permisos del centre','levels')+btn('12 fitxes de Metaceval','materials')+source+'</div>');break;
  case 'levels':compare();break;
  case 'materials':resource(m===3&&practice?practice.i:0);break;
- case 'another':newCase();updatePractice();break;
+ case 'another':newCase();updatePractice();window.scrollTo(0,0);break;
  case 'tab':practice.tab=+n;updatePractice();break;
  case 'insert':practice.stage++;updatePractice();break;
- case 'pick':practice.pick=+n;updatePractice();break;
+ case 'pick':
+  if(practice.pick!=null)return;
+  practice.pick=+n;updatePractice();
+  main.querySelector('[role=status]').scrollIntoView({block:'nearest'});break;
  case 'notes':modal(modules[m],lessons[m].map(([h,t,how,ex])=>`<details><summary>${h}</summary><p>${t}</p><p>${how}</p><p>${ex}</p></details>`).join(''));break;
  case 'answer':t.items[t.k].answers[0]=+n;save();main.querySelectorAll('.option').forEach(b=>b.setAttribute('aria-pressed',b===el));$('[data-action=next]').disabled=false;break;
  case 'prev':if(t.k)t.k--;render();break;
