@@ -1,46 +1,39 @@
-﻿# Conqueridors d'Amèrica
+﻿# La conquesta d’Amèrica
 
-Aplicació web interactiva que narra cinc expedicions castellanes clau posteriors als viatges de Colom. Les rutes de Cortés, Pizarro, Cabeza de Vaca, Hernando de Soto i Pedro de Valdivia s'exploren amb un mapa dinàmic, línia de temps i panells contextuals pensats per a l'aprenentatge històric.
+[Cinc expedicions, cinc històries · 1519–1553](https://ja.cat/conqueridors)
 
-## Tecnologies utilitzades
+Atles il·lustrat i narrat en català per a l’ESO. Cada expedició té una introducció, set etapes i un balanç. Els mapes mostren com es relacionen els itineraris amb el relleu, les aliances i els territoris dels pobles americans.
 
-- **HTML5**
-- **CSS3** (Grid, Flexbox, variables per a tematització)
-- **JavaScript ES Modules**
-- **Leaflet.js** per als mapes
-- **Web Speech API** per narrar els episodis
+![Portada amb les cinc expedicions](docs/portada.jpg)
 
-## Funcionalitats
+## A l’aula
 
-- **Pantalla d'inici renovada** amb targetes biogràfiques i retrats dels cinc conqueridors.
-- **Mapa Leaflet** amb animacions de ruta, punts numerats i finestres emergents que inclouen curiositats i botó d'àudio.
-- **Panell d'informació** segmentat en Objectiu, Forces i aliances, Dificultats i Conseqüències. S'adapta quan es comparen múltiples expedicions.
-- **Línia de temps sincronitzada** amb el mapa, controlable manualment o amb reproducció automàtica.
-- **Assistència d'àudio** (ca-ES) que llegeix els episodis destacats.
+- Tria una expedició. Avança amb els botons, les fletxes del teclat, els punts del mapa o la línia del temps. Esc torna a la portada.
+- «Escolta el relat» reprodueix la fitxa. Per sentir tota la seqüència, activa també el botó de reproducció de la cronologia. Si només actives aquest últim, les etapes avancen segons el temps de lectura.
+- El mapa mostra la ruta sencera a l’inici i al balanç. En cada etapa enquadra el tram recorregut. En llocs repetits, el mateix marcador permet recórrer les diverses estades.
+- Els trams discontinus tenen un traçat especialment incert. Tots els recorreguts són esquemàtics. Les àrees situen comunitats i regions de manera orientativa.
+- «Una altra mirada» incorpora perspectives locals. Les notes distingeixen les interpretacions discutides de les dades documentades.
 
-## Dades i estructura
+![Una etapa de Cortés amb la zona lacustre de Mèxic](docs/etapa.jpg)
 
-- `index.html`: Estructura de la portada i de l'experiència interactiva.
-- `styles.css`: Estils globals, nova graella de targetes i panell informatiu.
-- `app.js`: Lògica de càrrega de dades, mapa, targetes dinàmiques i línia de temps.
-- `1cortes.json` a `5valdivia.json`: Informació de cada expedició (forces, episodis, problemes i resultats).
-- Carpeta `img/`: Retrats reutilitzables de domini públic.
-- `favicon.svg`, `CC_BY-NC-SA.svg`: Recursos gràfics i llicència.
+## Comparació
 
-## Execució local
+Les cinc fitxes estan ordenades per data de partida. Les franges de color representen el temps de cada expedició sobre la mateixa escala, de 1519 a 1553.
 
-1. Obre un servidor estàtic dins la carpeta del projecte:
-   - Python: `python -m http.server`
-   - Node.js: `npx serve`
-2. Navega fins a l'URL que indiqui la consola (per exemple `http://localhost:8000`).
-3. Evita `file://index.html` perquè bloqueja les peticions `fetch` dels JSON.
+![Comparació dels cinc itineraris](docs/comparacio.jpg)
 
-## Personalització
+## Manteniment
 
-- **Actualitzar contingut**: Modifica els fitxers `*.json` per afegir episodis, dades de forces o curiositats.
-- **Canviar paleta i tipografies**: Edita les variables definides a `:root` a `styles.css`.
-- **Veu narradora**: A `app.js` es pot ajustar l'idioma o desactivar la síntesi de veu.
+Obre un servidor estàtic dins d’aquesta carpeta amb `python -m http.server 8000` i entra a [localhost](http://localhost:8000/). Cal connexió per al mapa físic.
 
-## Llicència
+- Els cinc JSON contenen les fitxes, la síntesi comparativa i les coordenades de cada tram en ordre latitud, longitud. L’última parella identifica la parada. El sufix `?` del mode de transport indica incertesa.
+- `app.js` organitza les pantalles. `js/mapa.js` gestiona Leaflet i `js/veu.js` coordina veu i temps de lectura.
+- `art/` conté la portada, els retrats (0) i les escenes (1–7). [Criteris i instruccions d’il·lustració](docs/illustracions.md).
+- `audio/` conté 45 MP3 i el registre de textos. Després d’editar el relat, executa `python eines/genera_audios.py --simula`. Per generar només les pistes modificades, executa `python eines/genera_audios.py` amb la variable d’entorn `ELEVENLABS_API_KEY`. Aquesta segona operació consumeix crèdits.
+- Executa `python -B eines/verifica.py` per comprovar dades, imatges i correspondència dels textos narrats.
 
-Projecte sota llicència [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca).
+## Autoria i fonts
+
+Felip Sarroca amb assistència de la IA. [Fonts històriques, criteris cartogràfics i crèdits](https://felipsarroca.github.io/edu-apps/ConquestaAmerica/fonts.html). Recreacions artístiques amb ImageGen i veu sintètica Àlex d’ElevenLabs. Base física © Esri, US National Park Service. [Leaflet](leaflet/LICENSE).
+
+Material propi sota llicència [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca).

@@ -1,118 +1,271 @@
 {
-  "expedicio": {
-    "id": "desoto",
-    "titol": "Expedició de Hernando de Soto per l'interior de la Florida",
-    "resum": "Una marxa devastadora pel sud-est nord-americà i el primer contacte europeu amb el Mississipí.",
-    "anys": "1539-1543",
-    "finalitat": "Localitzar riqueses interiors a La Florida i establir una governació estable per a la Corona.",
-    "personatge": {
-      "nom": "Hernando de Soto",
-      "origen": "Jerez de los Caballeros (Extremadura)",
-      "rol": "Adelantado de la Florida i veterà de la conquesta del Perú"
-    },
-    "forces": [
-      { "tipus": "soldats", "quantitat": 620, "descripcio": "Veterans armats amb arcabussos i espases" },
-      { "tipus": "cavalls", "quantitat": 220, "descripcio": "Element clau de mobilitat i xoc" },
-      { "tipus": "porcs", "quantitat": 300, "descripcio": "Ramats portats com a reserva d'aliments" },
-      { "tipus": "vaixells", "quantitat": 9, "descripcio": "Transporten l'expedició fins a la badia de Tampa" }
-    ],
-    "estrategies": [
-      "Capturar cacics locals per obtenir guies i alimentació",
-      "Utilitzar patrulles ràpides de cavalleria per castigar la resistència",
-      "Registrar el territori per justificar futures colonitzacions"
-    ],
-    "aliats": [
-      "Juan Ortiz com a intèrpret",
-      "Alguns grups Apalachee sota coerció",
-      "Portadors nadius obligats"
-    ],
-    "episodis": [
-      {
-        "ordre": 1,
-        "titol": "Arribada a la badia d'Espíritu Santo",
-        "lloc": {
-          "nom_modern": "Badia de Tampa, Florida",
-          "coordenades": [27.94, -82.46]
-        },
-        "data": "30 de maig de 1539",
-        "descripcio": "De Soto desembarca i estableix un campament base abans d'endinsar-se cap al nord."
-      },
-      {
-        "ordre": 2,
-        "titol": "Conquesta d'Anhaica",
-        "lloc": {
-          "nom_modern": "Tallahassee, Florida",
-          "coordenades": [30.44, -84.28]
-        },
-        "data": "setembre de 1539",
-        "descripcio": "Destrucció de la capital Apalachee, que és reutilitzada com a campament d'hivern."
-      },
-      {
-        "ordre": 3,
-        "titol": "Captura de la cacica de Cofitachequi",
-        "lloc": {
-          "nom_modern": "Prop de Camden, Carolina del Sud",
-          "coordenades": [34.74, -80.77]
-        },
-        "data": "maig de 1540",
-        "descripcio": "El grup travessa Geòrgia i Carolina, saquejant temples i capturant nobles locals."
-      },
-      {
-        "ordre": 4,
-        "titol": "Batalla de Mabila",
-        "lloc": {
-          "nom_modern": "Sud d'Alabama",
-          "coordenades": [31.5, -87.7]
-        },
-        "data": "18 d'octubre de 1540",
-        "descripcio": "De Soto és emboscat pel cacic Tascaluza; centenars d'indígenes moren, però l'expedició queda greument tocada.",
-        "problemes": [
-          "Pèrdua de la major part de l'equipatge",
-          "Ferides greus i baixes massives"
+  "id": "desoto",
+  "nom": "Hernando de Soto",
+  "curt": "De Soto",
+  "titol": "A la recerca de l’or",
+  "anys": "1539–1543",
+  "color": "#2358a2",
+  "objectiu": "Després d’enriquir-se al Perú, De Soto busca or i terres per establir una governació al sud-est de l’Amèrica del Nord.",
+  "forces": "Uns 600 expedicionaris i més de 200 cavalls, a més d’un ramat de porcs.",
+  "aliances": "Les relacions amb els pobles locals combinen intercanvis, pactes breus i captures de guies i portadors.",
+  "dificultats": "Les distàncies, la manca de provisions i la resistència de nombrosos pobles desgasten la columna.",
+  "resultat": "Els supervivents arriben a la Nova Espanya sense haver fundat cap colònia estable.",
+  "impacte": "Els saquejos de graners, les captures i la destrucció de poblats deixen moltes famílies sense recursos.",
+  "llegat": "Les cròniques descriuen societats amb grans centres polítics i xarxes d’intercanvi que es transformaran durant els segles següents.",
+  "episodis": [
+    {
+      "data": "Maig de 1539",
+      "lloc": "Badia de Tampa",
+      "titol": "L’arribada a la Florida",
+      "relat": "Una flota procedent de Cuba desembarca a la costa occidental de la Florida. De Soto hi instal·la un campament i organitza la marxa cap a l’interior.",
+      "mirada": "Juan Ortiz, un castellà que fa anys que viu a la regió, s’uneix al grup. Les llengües que ha après li permeten fer d’intèrpret.",
+      "detall": "?Es coneix la badia, però encara es debat en quin punt exacte van desembarcar.",
+      "mode": "mar?",
+      "ruta": [
+        [
+          23.13,
+          -82.36
+        ],
+        [
+          25,
+          -83.3
+        ],
+        [
+          27.1,
+          -83.1
+        ],
+        [
+          27.55,
+          -82.62
         ]
-      },
-      {
-        "ordre": 5,
-        "titol": "Creuament del riu Mississipí",
-        "lloc": {
-          "nom_modern": "Prop de Memphis, Tennessee",
-          "coordenades": [34.2, -90.2]
-        },
-        "data": "8 de maig de 1541",
-        "descripcio": "Els espanyols construeixen barques per travessar el gran riu, primer registre europeu confirmat del Mississipí."
-      },
-      {
-        "ordre": 6,
-        "titol": "Mort de Hernando de Soto",
-        "lloc": {
-          "nom_modern": "Riba occidental del Mississipí",
-          "coordenades": [34.36, -91.3]
-        },
-        "data": "21 de maig de 1542",
-        "descripcio": "De Soto mor de febres i els seus homes enfonsen el cos al riu per evitar profanacions."
-      },
-      {
-        "ordre": 7,
-        "titol": "Retirada cap al riu Pánuco",
-        "lloc": {
-          "nom_modern": "Pánuco, Mèxic",
-          "coordenades": [22.05, -98.18]
-        },
-        "data": "1543",
-        "descripcio": "Els supervivents construeixen bergantins i arriben al Golf de Mèxic després de tres anys de marxa."
-      }
-    ],
-    "problemes_generals": [
-      "Resistència feroç de pobles com els Apalachee, Chickasaw i Mississipians",
-      "Terrenys pantanosos i desconeguts que destrossen els subministraments",
-      "Malalties tropicals i febres letals",
-      "Violència que trenca qualsevol aliança potencial"
-    ],
-    "resultats": [
-      "Primer reconeixement europeu extens del sud-est nord-americà",
-      "Devastació demogràfica i social entre múltiples societats indígenes",
-      "Fracàs en trobar riqueses immediates però precedents per a futures colonitzacions",
-      "Cartografia valuosa per a missions posteriors de França i Anglaterra"
-    ]
-  }
+      ]
+    },
+    {
+      "data": "Hivern de 1539 a 1540",
+      "lloc": "Anhaica",
+      "titol": "Un hivern als graners apalatxes",
+      "relat": "Després de travessar aiguamolls, la columna ocupa Anhaica, un centre polític dels apalatxes. Els homes hi passen l’hivern consumint les reserves de blat de moro.",
+      "mirada": "Les collites havien d’alimentar les famílies locals fins a la temporada següent. Per als apalatxes, allotjar la columna a la força té un cost enorme.",
+      "detall": "A l’actual Tallahassee, les troballes arqueològiques permeten situar aquest campament amb força precisió.",
+      "mode": "terra?",
+      "ruta": [
+        [
+          28.5,
+          -82.2
+        ],
+        [
+          29.65,
+          -82.4
+        ],
+        [
+          30.15,
+          -83.2
+        ],
+        [
+          30.44,
+          -84.28
+        ]
+      ]
+    },
+    {
+      "data": "Maig de 1540",
+      "lloc": "Cofitachequi",
+      "titol": "La senyora del riu",
+      "relat": "Una dirigent rep De Soto prop d’un riu i li ofereix perles. Els expedicionaris saquegen recintes funeraris i l’obliguen a marxar amb ells.",
+      "mirada": "La dirigent de Cofitachequi aconsegueix escapar durant el trajecte. Els cronistes en recorden el càrrec, però no ens en transmeten el nom propi.",
+      "detall": "Les perles provenen de mol·luscs d’aigua dolça. Les xarxes d’intercanvi les porten molt lluny dels rius on es formen.",
+      "mode": "terra?",
+      "ruta": [
+        [
+          31.5,
+          -83.5
+        ],
+        [
+          32.8,
+          -83.6
+        ],
+        [
+          33.6,
+          -82.2
+        ],
+        [
+          34.25,
+          -80.61
+        ]
+      ]
+    },
+    {
+      "data": "18 d’octubre de 1540",
+      "lloc": "Mabila",
+      "titol": "Un poblat en flames",
+      "relat": "De Soto reté el dirigent Tascaluza i arriba amb ell a Mabila, un poblat envoltat d’una palissada. L’enfrontament dura hores i el foc destrueix el poblat.",
+      "mirada": "La resistència de Tascaluza posa en qüestió les exigències de portadors i provisions. La població local pateix centenars de morts.",
+      "detall": "?La ubicació de Mabila continua sent un enigma arqueològic. El punt del mapa només indica una regió possible.",
+      "mode": "terra?",
+      "ruta": [
+        [
+          35.6,
+          -82.5
+        ],
+        [
+          35.9,
+          -83.6
+        ],
+        [
+          34.8,
+          -84.9
+        ],
+        [
+          33.3,
+          -86.3
+        ],
+        [
+          32.4,
+          -86.5
+        ],
+        [
+          31.5,
+          -87.7
+        ]
+      ]
+    },
+    {
+      "data": "Maig – juny de 1541",
+      "lloc": "Mississipí",
+      "titol": "Un riu que sembla un mar",
+      "relat": "La columna arriba a un riu immens. Durant setmanes els homes preparen embarcacions per passar a l’altra riba amb els cavalls i l’equipatge.",
+      "mirada": "Per als pobles de la vall, el riu és una gran via de comunicació. Flotilles de canoes s’acosten als nouvinguts.",
+      "detall": "?Les cròniques en diuen el Riu Gran. L’indret exacte per on van travessar el Mississipí continua en discussió.",
+      "mode": "terra?",
+      "ruta": [
+        [
+          32.8,
+          -88.3
+        ],
+        [
+          33.8,
+          -88.7
+        ],
+        [
+          34.65,
+          -89.7
+        ],
+        [
+          34.75,
+          -90.46
+        ]
+      ],
+      "cita": "El riu era molt profund i el corrent molt fort. L’aigua sempre era tèrbola.",
+      "font": "Cavaller d’Elvas, relat de l’expedició, 1557"
+    },
+    {
+      "data": "Maig de 1542",
+      "lloc": "Baix Mississipí",
+      "titol": "La mort de De Soto",
+      "relat": "Després de recórrer terres a l’oest del riu, De Soto emmalalteix i mor. Luis de Moscoso assumeix el comandament. Segons les cròniques, els companys enfonsen el cos al riu.",
+      "mirada": "Els dirigents locals havien posat en dubte el poder extraordinari que De Soto s’atribuïa. Els seus homes procuren amagar-ne la mort.",
+      "detall": "?Les versions de l’enterrament provenen dels expedicionaris. No se n’ha pogut identificar el lloc precís.",
+      "mode": "terra?",
+      "ruta": [
+        [
+          35.3,
+          -90.9
+        ],
+        [
+          35.5,
+          -91.5
+        ],
+        [
+          34.6,
+          -92.5
+        ],
+        [
+          34,
+          -93
+        ],
+        [
+          33.4,
+          -92
+        ],
+        [
+          33.1,
+          -91.15
+        ]
+      ]
+    },
+    {
+      "data": "1543",
+      "lloc": "Del Mississipí al Pánuco",
+      "titol": "La fugida pel riu",
+      "relat": "Després d’intentar sortir per terra cap a l’oest, els supervivents tornen al Mississipí. Construeixen set bergantins, baixen fins al golf i ressegueixen el litoral fins al riu Pánuco.",
+      "mirada": "Les canoes dels pobles del riu segueixen i ataquen la flota durant part del descens. Els expedicionaris abandonen la vall sense haver-la sotmesa.",
+      "detall": "Arriben a la Nova Espanya poc més de tres-cents homes, aproximadament la meitat dels que havien desembarcat a la Florida.",
+      "mode": "riu?",
+      "ruta": [
+        [
+          32.4,
+          -91.1
+        ],
+        [
+          31.6,
+          -91.4
+        ],
+        [
+          30.45,
+          -91.19
+        ],
+        [
+          30,
+          -90.9
+        ],
+        [
+          29.94,
+          -90.06
+        ],
+        [
+          29.1,
+          -89.3
+        ],
+        [
+          28.7,
+          -89.5
+        ],
+        [
+          28.9,
+          -92.8
+        ],
+        [
+          29.1,
+          -94.5
+        ],
+        [
+          27.8,
+          -96.8
+        ],
+        [
+          26,
+          -96.8
+        ],
+        [
+          24,
+          -97.3
+        ],
+        [
+          22.25,
+          -97.79
+        ],
+        [
+          22.18,
+          -98.18
+        ]
+      ]
+    }
+  ],
+  "comparacio": [
+    "Trobar or",
+    "Uns 600 expedicionaris",
+    "Apalatxes, Cofitachequi i altres pobles",
+    "Retirada pel Mississipí",
+    "Saquejos i poblats destruïts"
+  ]
 }

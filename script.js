@@ -2,10 +2,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const apps = [
         // Història
         { 
-            name: "La Conquesta d'Amèrica", 
+            name: "La conquesta d'Amèrica",
             path: 'https://ja.cat/conqueridors', 
             category: 'Història', 
-            description: "Un recorregut interactiu per les expedicions dels conqueridors.",
+            description: "Cinc expedicions del segle XVI amb mapes, il·lustracions i narracions en català.",
             icon: 'ConquestaAmerica/favicon.svg'
         },
         { 

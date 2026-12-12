@@ -1,119 +1,223 @@
 {
-  "expedicio": {
-    "id": "pizarro",
-    "titol": "Conquesta de l'Imperi inca per Francisco Pizarro",
-    "resum": "De Tumbes a Cuzco: captura d'Atahualpa i instauració del domini castellà.",
-    "anys": "1531-1535",
-    "finalitat": "Explotar les riqueses de l'Imperi inca, establir un govern fidel a Castella i obtenir governacions hereditàries per als caps de l'expedició.",
-    "personatge": {
-      "nom": "Francisco Pizarro",
-      "origen": "Trujillo (Extremadura)",
-      "rol": "Capità general i governador del Perú"
-    },
-    "forces": [
-      { "tipus": "soldats", "quantitat": 168, "descripcio": "62 cavallers i 106 infanteris amb espasa, arcabús i ballesta" },
-      { "tipus": "cavalleria", "quantitat": 27, "descripcio": "Cavalls clau per a la superioritat psicològica" },
-      { "tipus": "artilleria", "quantitat": 4, "descripcio": "Falconets transportats per intimidar" },
-      { "tipus": "aliats andins", "quantitat": 2000, "descripcio": "Huanca, Cañari i Chachapoya contraris a Cuzco" }
-    ],
-    "estrategies": [
-      "Capturar el Sapa Inca per desorganitzar el sistema polític",
-      "Exigir un rescat d'or i plata per finançar l'ocupació",
-      "Cooptar els rivals de Cusco i legitimar el govern amb Manco Inca"
-    ],
-    "aliats": [
-      "Huanca",
-      "Cañari",
-      "Chachapoya",
-      "Felipillo com a intèrpret"
-    ],
-    "episodis": [
-      {
-        "ordre": 1,
-        "titol": "Arribada a la costa nord del Perú",
-        "lloc": {
-          "nom_modern": "Badia de San Mateo, Equador",
-          "coordenades": [0.79, -80.06]
-        },
-        "data": "gener de 1532",
-        "descripcio": "Després de navegar des de Panamà, l'expedició desembarca al nord i comprova la guerra civil entre Huáscar i Atahualpa."
-      },
-      {
-        "ordre": 2,
-        "titol": "Fundació de San Miguel de Piura",
-        "lloc": {
-          "nom_modern": "Piura, Perú",
-          "coordenades": [-5.178, -80.654]
-        },
-        "data": "26 de juliol de 1532",
-        "descripcio": "Pizarro funda la primera ciutat castellana al Perú per assegurar rereguarda i abastiment."
-      },
-      {
-        "ordre": 3,
-        "titol": "Emboscada de Cajamarca",
-        "lloc": {
-          "nom_modern": "Cajamarca, Perú",
-          "coordenades": [-7.16, -78.52]
-        },
-        "data": "16 de novembre de 1532",
-        "descripcio": "Atahualpa és convidat a Cajamarca i capturat en una emboscada amb artilleria i cavalleria, sense gaire baixa castellana."
-      },
-      {
-        "ordre": 4,
-        "titol": "La sala del rescat",
-        "lloc": {
-          "nom_modern": "Cajamarca, Perú",
-          "coordenades": [-7.16, -78.52]
-        },
-        "data": "novembre 1532 - juny 1533",
-        "descripcio": "Atahualpa promet omplir una sala d'or i dues de plata a canvi de la llibertat. El rescat finança el repartiment de riqueses."
-      },
-      {
-        "ordre": 5,
-        "titol": "Execució d'Atahualpa",
-        "lloc": {
-          "nom_modern": "Cajamarca, Perú",
-          "coordenades": [-7.16, -78.52]
-        },
-        "data": "26 de juliol de 1533",
-        "descripcio": "Malgrat el rescat, Atahualpa és jutjat per idolatria i executat. Els castellans col·loquen Manco Inca com a emperador titella.",
-        "problemes": [
-          "Divisió interna entre els socis de Pizarro",
-          "Riscos d'una revolta general a favor d'Atahualpa"
+  "id": "pizarro",
+  "nom": "Francisco Pizarro",
+  "curt": "Pizarro",
+  "titol": "El rescat d’un emperador",
+  "anys": "1531–1535",
+  "color": "#00745d",
+  "objectiu": "Amb autorització de la Corona, Pizarro vol ocupar i governar territoris de la costa del Pacífic i apropiar-se de les seves riqueses.",
+  "forces": "Uns 168 expedicionaris a Cajamarca. Més endavant arriben reforços i s’hi sumen contingents andins.",
+  "aliances": "Diversos grups canyaris i huanques pacten amb els nouvinguts per recuperar autonomia.",
+  "dificultats": "Els passos dels Andes, la distància fins a la costa i les rivalitats entre els conqueridors compliquen el domini del territori.",
+  "resultat": "L’ocupació de Cusco i la fundació de Lima donen als castellans dos centres de poder.",
+  "impacte": "La captura dels governants i les exigències de tributs alteren la vida de les comunitats andines.",
+  "llegat": "Manco Inca encapçala una revolta el 1536. A Vilcabamba, la resistència inca perdura fins al 1572.",
+  "episodis": [
+    {
+      "data": "1531 – 1532",
+      "lloc": "De Panamà a Tumbes",
+      "titol": "Rumb a la costa andina",
+      "relat": "La flota surt de Panamà i avança cap al sud. Després de passar per l’illa de Puná, els expedicionaris arriben a Tumbes, a l’actual Perú.",
+      "mirada": "Al Tahuantinsuyu, els germans Huàscar i Atahualpa es disputen el poder. Les lleialtats de les províncies estan dividides.",
+      "detall": "Tahuantinsuyu és un nom quítxua que fa referència a les quatre grans regions de l’Imperi inca.",
+      "mode": "mar",
+      "ruta": [
+        [
+          8.95,
+          -79.55
+        ],
+        [
+          7,
+          -79
+        ],
+        [
+          3,
+          -79.5
+        ],
+        [
+          0.8,
+          -80.2
+        ],
+        [
+          -1,
+          -81.2
+        ],
+        [
+          -2.35,
+          -81.3
+        ],
+        [
+          -2.9,
+          -80.2
+        ],
+        [
+          -3.55,
+          -80.45
         ]
-      },
-      {
-        "ordre": 6,
-        "titol": "Entrada a Cusco",
-        "lloc": {
-          "nom_modern": "Cusco, Perú",
-          "coordenades": [-13.52, -71.97]
-        },
-        "data": "15 de novembre de 1533",
-        "descripcio": "Amb el suport d'aliats andins, els castellans ocupen la capital sagrada i confisquen els magatzems reials."
-      },
-      {
-        "ordre": 7,
-        "titol": "Fundació de Lima",
-        "lloc": {
-          "nom_modern": "Lima, Perú",
-          "coordenades": [-12.046, -77.042]
-        },
-        "data": "18 de gener de 1535",
-        "descripcio": "Pizarro estableix la 'Ciutat dels Reis' a la costa per controlar el comerç marítim i la comunicació amb Castella."
-      }
-    ],
-    "problemes_generals": [
-      "Disputes constants entre els socis de l'expedició, especialment amb Diego de Almagro",
-      "Revoltes indígenes com la de Manco Inca el 1536",
-      "Dependència d'un nombre reduït de soldats europeus",
-      "Territori muntanyós i altitud que afectava la salut de la tropa"
-    ],
-    "resultats": [
-      "Col·lapse de l'estat inca i instauració del govern colonial",
-      "Creació del Virregnat del Perú com a centre del poder sud-americà",
-      "Expansió de les mines de plata i del sistema de mita",
-      "Conflictes civils entre conqueridors que culminen amb la mort de Pizarro"
-    ]
-  }
+      ]
+    },
+    {
+      "data": "1532",
+      "lloc": "Vall del Chira",
+      "titol": "Una base prop de la costa",
+      "relat": "Pizarro funda San Miguel a la vall del Chira. Hi deixa part dels homes i marxa cap a les muntanyes per trobar Atahualpa, vencedor de la guerra entre germans.",
+      "mirada": "Els habitants de la vall ja hi conreaven terres de regadiu. La nova vila depèn dels aliments i del treball de la població local.",
+      "detall": "San Miguel canvia d’emplaçament diverses vegades abans d’establir-se on avui hi ha la ciutat de Piura.",
+      "mode": "terra",
+      "ruta": [
+        [
+          -4.25,
+          -80.97
+        ],
+        [
+          -4.86,
+          -80.84
+        ],
+        [
+          -4.91,
+          -80.98
+        ]
+      ]
+    },
+    {
+      "data": "16 de novembre de 1532",
+      "lloc": "Cajamarca",
+      "titol": "L’emboscada a la plaça",
+      "relat": "Atahualpa entra a la plaça en una llitera, acompanyat del seu seguici. Després de parlar amb el frare Vicente de Valverde, els castellans ataquen, maten molts acompanyants i capturen l’inca.",
+      "mirada": "Atahualpa arriba com a sobirà, amb un gran exèrcit acampat a prop. La trobada diplomàtica es converteix en una matança.",
+      "detall": "?Els cronistes descriuen de maneres diferents què va fer Atahualpa amb el llibre que li va oferir el frare.",
+      "mode": "terra",
+      "ruta": [
+        [
+          -5,
+          -80.5
+        ],
+        [
+          -5.9,
+          -79.75
+        ],
+        [
+          -6.7,
+          -79.9
+        ],
+        [
+          -7.23,
+          -79.15
+        ],
+        [
+          -7.16,
+          -78.52
+        ]
+      ]
+    },
+    {
+      "data": "1532 – 1533",
+      "lloc": "Cajamarca",
+      "titol": "Una sala plena d’or",
+      "relat": "Per recuperar la llibertat, Atahualpa ofereix omplir una sala d’or fins a una marca a la paret i aportar dues vegades aquell volum de plata. Durant mesos hi arriben peces de tot l’imperi.",
+      "mirada": "En fondre objectes rituals per repartir el metall, els conqueridors desfan també obres que vinculaven les comunitats amb els avantpassats.",
+      "detall": "Els missatgers recorren a peu la xarxa de camins dels Andes per transmetre les ordres de l’inca.",
+      "mode": "terra",
+      "ruta": [
+        [
+          -7.16,
+          -78.52
+        ]
+      ],
+      "cita": "Ompliria la sala de diverses peces d’or, càntirs, olles i lingots.",
+      "font": "Francisco de Xerez, Verdadera relación de la conquista del Perú, 1534"
+    },
+    {
+      "data": "1533",
+      "lloc": "Cajamarca",
+      "titol": "L’execució d’Atahualpa",
+      "relat": "Tot i haver rebut el rescat, els castellans jutgen Atahualpa i el fan executar. Entre les acusacions hi ha la mort del seu germà Huàscar.",
+      "mirada": "Per conservar la continuïtat del govern, membres de la noblesa inca participen en la successió. Les faccions rivals intenten guanyar influència.",
+      "detall": "El primer successor reconegut per Pizarro és Túpac Huallpa. Mor durant la marxa cap a Cusco.",
+      "mode": "terra",
+      "ruta": [
+        [
+          -7.16,
+          -78.52
+        ]
+      ]
+    },
+    {
+      "data": "15 de novembre de 1533",
+      "lloc": "Cusco",
+      "titol": "L’entrada a la capital",
+      "relat": "Els expedicionaris arriben a Cusco amb el suport de grups andins. Manco Inca, un altre fill de Huayna Cápac, és reconegut com a sobirà.",
+      "mirada": "Manco veu en l’aliança una via per recuperar el poder de la seva família. Els abusos dels conqueridors el portaran a rebel·lar-se.",
+      "detall": "Des de Cusco sortien els grans eixos del sistema viari andí, el Qhapaq Ñan.",
+      "mode": "terra",
+      "ruta": [
+        [
+          -7.81,
+          -78.05
+        ],
+        [
+          -8.83,
+          -77.9
+        ],
+        [
+          -9.53,
+          -77.53
+        ],
+        [
+          -11.77,
+          -75.5
+        ],
+        [
+          -13.16,
+          -74.22
+        ],
+        [
+          -13.64,
+          -72.88
+        ],
+        [
+          -13.52,
+          -71.97
+        ]
+      ]
+    },
+    {
+      "data": "18 de gener de 1535",
+      "lloc": "Vall del Rímac",
+      "titol": "Una capital al Pacífic",
+      "relat": "Pizarro funda la Ciutat dels Reis, l’actual Lima. La proximitat del mar facilita el contacte amb Panamà i desplaça cap a la costa el centre polític colonial.",
+      "mirada": "A la vall, les comunitats governades per autoritats com Taulichusco ja mantenien pobles, camins i canals de reg.",
+      "detall": "El 1542, set anys després de la fundació, la Corona crea el virregnat del Perú.",
+      "mode": "terra?",
+      "ruta": [
+        [
+          -13.64,
+          -72.88
+        ],
+        [
+          -13.16,
+          -74.22
+        ],
+        [
+          -11.77,
+          -75.5
+        ],
+        [
+          -12.1,
+          -76.3
+        ],
+        [
+          -12.046,
+          -77.042
+        ]
+      ]
+    }
+  ],
+  "comparacio": [
+    "Dominar els Andes",
+    "Uns 168 homes a Cajamarca",
+    "Inques, canyaris i huanques",
+    "Ocupació de Cusco",
+    "Resistència fins al 1572"
+  ]
 }

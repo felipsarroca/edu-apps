@@ -1,119 +1,231 @@
 {
-  "expedicio": {
-    "id": "valdivia",
-    "titol": "Conquesta de Xile per Pedro de Valdivia",
-    "resum": "Travessa dels Andes, fundació de Santiago i guerra amb el poble maputxe.",
-    "anys": "1540-1553",
-    "finalitat": "Estendre la jurisdicció castellana cap al sud, assegurar terres agrícoles i controlar les mines de la futura Nueva Extremadura.",
-    "personatge": {
-      "nom": "Pedro de Valdivia",
-      "origen": "Villanueva de la Serena (Extremadura)",
-      "rol": "Governador de Nueva Extremadura"
-    },
-    "forces": [
-      { "tipus": "soldats", "quantitat": 150, "descripcio": "Veterans del Perú armats amb arcabussos i espases" },
-      { "tipus": "aliats andins", "quantitat": 1000, "descripcio": "Yanaconas i mitimaes procedents del Cusco" },
-      { "tipus": "cavalls", "quantitat": 200, "descripcio": "Essencials per dominar les planures centrals" },
-      { "tipus": "artilleria", "quantitat": 4, "descripcio": "Petits canons transportats en peces" }
-    ],
-    "estrategies": [
-      "Fundar ciutats i repartiments d'encomienda per consolidar el territori",
-      "Controlar els passos andins amb fortins",
-      "Buscar aliances amb pobles picunxes i utilitzar Inés Suárez com a mediadora"
-    ],
-    "aliats": [
-      "Yanaconas peruans",
-      "Picunches",
-      "Inés Suárez",
-      "Francisco de Villagra"
-    ],
-    "episodis": [
-      {
-        "ordre": 1,
-        "titol": "Sortida de Cusco cap al sud",
-        "lloc": {
-          "nom_modern": "Cusco, Perú",
-          "coordenades": [-13.52, -71.97]
-        },
-        "data": "6 de gener de 1540",
-        "descripcio": "Valdivia parteix amb una columna reduïda però ben muntada seguint l'antic camí inca."
-      },
-      {
-        "ordre": 2,
-        "titol": "Travessa del desert d'Atacama",
-        "lloc": {
-          "nom_modern": "San Pedro de Atacama, Xile",
-          "coordenades": [-22.91, -68.2]
-        },
-        "data": "agost de 1540",
-        "descripcio": "La manca d'aigua i aliments obliga a dividir la columna i reutilitzar oasis indígenes."
-      },
-      {
-        "ordre": 3,
-        "titol": "Fundació de Santiago del Nou Extremo",
-        "lloc": {
-          "nom_modern": "Santiago, Xile",
-          "coordenades": [-33.45, -70.66]
-        },
-        "data": "12 de febrer de 1541",
-        "descripcio": "Inés Suárez traça el pla urbà i s'alça la fortalesa al turó Huelén."
-      },
-      {
-        "ordre": 4,
-        "titol": "Setge maputxe a Santiago",
-        "lloc": {
-          "nom_modern": "Santiago, Xile",
-          "coordenades": [-33.45, -70.66]
-        },
-        "data": "11 de setembre de 1541",
-        "descripcio": "Milers de maputxes assalten la ciutat acabada de fundar. Inés Suárez ordena decapitar cacics presoners i es defensa la plaça."
-      },
-      {
-        "ordre": 5,
-        "titol": "Fundació de La Serena",
-        "lloc": {
-          "nom_modern": "La Serena, Xile",
-          "coordenades": [-29.9, -71.25]
-        },
-        "data": "juliol de 1544",
-        "descripcio": "Es crea un punt intermedi per assegurar comunicacions entre Lima i Santiago."
-      },
-      {
-        "ordre": 6,
-        "titol": "Fundació de Concepción",
-        "lloc": {
-          "nom_modern": "Concepción, Xile",
-          "coordenades": [-36.82, -73.05]
-        },
-        "data": "5 d'octubre de 1550",
-        "descripcio": "Valdivia s'endinsa al territori maputxe i crea un fort a la badia de Penco."
-      },
-      {
-        "ordre": 7,
-        "titol": "Mort a Tucapel",
-        "lloc": {
-          "nom_modern": "Prop de Cañete, Xile",
-          "coordenades": [-37.35, -72.95]
-        },
-        "data": "25 de desembre de 1553",
-        "descripcio": "El cacic Lautaro embosca Valdivia; el governador és capturat i executat, cosa que encén la guerra d'Arauco.",
-        "problemes": [
-          "Revolta generalitzada del poble maputxe",
-          "Manca de reforços des del Perú"
+  "id": "valdivia",
+  "nom": "Pedro de Valdivia",
+  "curt": "Valdivia",
+  "titol": "La resistència maputxe",
+  "anys": "1540–1553",
+  "color": "#75377e",
+  "objectiu": "Valdivia surt del Perú per establir ciutats, obtenir terres i explotar les mines d’or de les valls de Xile.",
+  "forces": "Una dotzena de castellans a la sortida. Durant el viatge s’hi afegeixen més de cent expedicionaris i nombrosos auxiliars andins.",
+  "aliances": "Guies i portadors andins, alguns forçats a servir, fan possible la travessa. Les comunitats locals alternen pactes i resistència.",
+  "dificultats": "La manca d’aigua, l’aïllament dels assentaments i la resistència maputxe frenen l’expansió.",
+  "resultat": "Els castellans estableixen una xarxa de ciutats, però la derrota de Tucapel els fa perdre la iniciativa al sud.",
+  "impacte": "El repartiment de terres i l’encomanda imposen als pobles locals tributs i treball forçat.",
+  "llegat": "Durant segles, la guerra, el comerç i els acords conviuen a la frontera maputxe. Moltes comunitats conserven l’autonomia.",
+  "episodis": [
+    {
+      "data": "Gener de 1540",
+      "lloc": "Cusco",
+      "titol": "Una partença amb pocs voluntaris",
+      "relat": "Valdivia intenta reunir gent per marxar cap al sud. El record de les penúries de l’expedició anterior de Diego de Almagro fa que pocs castellans s’hi apuntin.",
+      "mirada": "Molts dels qui carreguen queviures i cuiden els animals són auxiliars andins. Els seus noms gairebé mai no apareixen a les cròniques.",
+      "detall": "Inés Suárez participa en el viatge des de Cusco i esdevé una figura influent al nou assentament.",
+      "mode": "terra",
+      "ruta": [
+        [
+          -13.52,
+          -71.97
         ]
-      }
-    ],
-    "problemes_generals": [
-      "Resistència maputxe amb tàctiques de guerrilla",
-      "Escassetat crònica de mà d'obra i aliments",
-      "Distància enorme respecte de Lima i retard dels reforços",
-      "Terratrèmols i desastres naturals recurrents"
-    ],
-    "resultats": [
-      "Fundació de les principals ciutats centrals de Xile",
-      "Inici de la guerra d'Arauco que s'estendrà durant segles",
-      "Estructuració de l'encomienda i repartiment de terres",
-      "Construcció del mite de Valdivia com a fundador"
-    ]
-  }
+      ]
+    },
+    {
+      "data": "1540",
+      "lloc": "Atacama",
+      "titol": "Entre oasis i salars",
+      "relat": "La columna avança per camins andins cap al desert d’Atacama. Els grups es desplacen de manera esglaonada per no esgotar els punts d’aigua abans que arribin els últims.",
+      "mirada": "Els pobles dels oasis coneixen els passos i les fonts. Una columna amb centenars de persones i animals pot consumir en poc temps les reserves locals.",
+      "detall": "Les rutes de caravanes de llames ja unien els oasis amb la costa i l’altiplà molt abans de l’arribada europea.",
+      "mode": "terra?",
+      "ruta": [
+        [
+          -16.4,
+          -71.5
+        ],
+        [
+          -17.9,
+          -70.25
+        ],
+        [
+          -18.48,
+          -70.3
+        ],
+        [
+          -19.8,
+          -69.5
+        ],
+        [
+          -21.85,
+          -69.55
+        ],
+        [
+          -22.46,
+          -68.93
+        ],
+        [
+          -22.91,
+          -68.2
+        ]
+      ]
+    },
+    {
+      "data": "12 de febrer de 1541",
+      "lloc": "Vall del Mapocho",
+      "titol": "El traçat de Santiago",
+      "relat": "Valdivia funda Santiago al peu del turó Huelén, entre braços del riu Mapocho. Pedro de Gamboa traça els carrers al voltant d’una plaça central.",
+      "mirada": "La vall ja tenia camps, canals i assentaments. El repartiment dels solars transforma l’accés a la terra i a l’aigua.",
+      "detall": "El turó Huelén rep el nom castellà de Santa Lucía. Encara avui s’alça al centre de Santiago.",
+      "mode": "terra?",
+      "ruta": [
+        [
+          -23.7,
+          -68.1
+        ],
+        [
+          -25.3,
+          -69.6
+        ],
+        [
+          -27.37,
+          -70.33
+        ],
+        [
+          -28.57,
+          -70.76
+        ],
+        [
+          -29.9,
+          -71.25
+        ],
+        [
+          -31.63,
+          -71.17
+        ],
+        [
+          -32.75,
+          -70.73
+        ],
+        [
+          -33.45,
+          -70.66
+        ]
+      ]
+    },
+    {
+      "data": "11 de setembre de 1541",
+      "lloc": "Santiago",
+      "titol": "La ciutat crema",
+      "relat": "Mentre Valdivia és fora, les forces dirigides per Michimalonco ataquen Santiago. El foc destrueix bona part de les cases i dels aliments emmagatzemats.",
+      "mirada": "Els atacants intenten recuperar el control de la vall. Les cròniques castellanes expliquen l’episodi des del punt de vista dels qui defensen la nova ciutat.",
+      "detall": "?Els cronistes atribueixen a Inés Suárez la mort de diversos caps indígenes presoners. Els detalls de la seva intervenció varien segons el relat.",
+      "mode": "terra",
+      "ruta": [
+        [
+          -33.45,
+          -70.66
+        ]
+      ]
+    },
+    {
+      "data": "1544",
+      "lloc": "Vall de l’Elqui",
+      "titol": "Una escala cap al Perú",
+      "relat": "Per encàrrec de Valdivia, Juan Bohón funda La Serena. L’assentament ha de facilitar el pas de missatgers i reforços entre Santiago i el Perú.",
+      "mirada": "Els habitants de la vall s’oposen a l’ocupació i destrueixen el primer nucli. Francisco de Aguirre torna a fundar la ciutat el 1549.",
+      "detall": "El nom de La Serena recorda la comarca extremenya d’on procedia Valdivia.",
+      "mode": "terra",
+      "ruta": [
+        [
+          -32.75,
+          -70.73
+        ],
+        [
+          -31.63,
+          -71.17
+        ],
+        [
+          -30.6,
+          -71.2
+        ],
+        [
+          -29.9,
+          -71.25
+        ]
+      ],
+      "cita": "Per viure-hi i quedar-s’hi, no hi ha terra millor al món.",
+      "font": "Pedro de Valdivia, cartes sobre Xile"
+    },
+    {
+      "data": "Octubre de 1550",
+      "lloc": "Badia de Penco",
+      "titol": "L’avanç cap al sud",
+      "relat": "Després d’haver tornat al Perú i haver estat confirmat com a governador, Valdivia avança fins a la badia de Penco. Hi funda Concepción i estén la xarxa de forts.",
+      "mirada": "Els grups maputxes s’organitzen en comunitats amb autoritats pròpies. Pactar amb una d’elles no garanteix el suport de les altres.",
+      "detall": "La primera Concepción era a Penco. Al segle XVIII, després d’un terratrèmol i un tsunami, es trasllada a l’emplaçament actual.",
+      "mode": "terra?",
+      "ruta": [
+        [
+          -31.63,
+          -71.17
+        ],
+        [
+          -33.45,
+          -70.66
+        ],
+        [
+          -34.17,
+          -70.74
+        ],
+        [
+          -35.43,
+          -71.66
+        ],
+        [
+          -36.6,
+          -72.1
+        ],
+        [
+          -36.74,
+          -72.99
+        ]
+      ]
+    },
+    {
+      "data": "Desembre de 1553",
+      "lloc": "Tucapel",
+      "titol": "La victòria de Lautaro",
+      "relat": "Una aliança maputxe dirigida per Lautaro pren el fort de Tucapel. Valdivia hi arriba amb un grup d’homes, és derrotat i mor després de caure presoner.",
+      "mirada": "Els llinatges aliats han escollit Lautaro com a cap militar o toqui. La victòria els permet recuperar terreny al sud del riu Biobío.",
+      "detall": "?Les cròniques donen versions contradictòries de la mort de Valdivia. No en podem reconstruir amb certesa els últims moments.",
+      "mode": "terra?",
+      "ruta": [
+        [
+          -36.83,
+          -73.05
+        ],
+        [
+          -37.03,
+          -73.15
+        ],
+        [
+          -37.25,
+          -73.32
+        ],
+        [
+          -37.61,
+          -73.36
+        ],
+        [
+          -37.8,
+          -73.4
+        ]
+      ]
+    }
+  ],
+  "comparacio": [
+    "Fundar ciutats a Xile",
+    "Més de 100 homes i auxiliars andins",
+    "Diaguites i maputxes",
+    "Derrota a Tucapel",
+    "Persistència de l’autonomia maputxe"
+  ]
 }
