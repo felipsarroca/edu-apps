@@ -1,12 +1,14 @@
 ﻿# IA a l’ESO · Del primer encàrrec a l’avaluació
 
-**Formació docent de tres hores · Prototip parcial.** Obre index.html al navegador amb la carpeta assets i els fitxers estil.css, marca.svg i mostra.js al costat. No cal instal·lar res.
+**Prototip de pràctica per al professorat.** Obre `index.html` amb els fitxers de la carpeta al costat. Comença pel primer mòdul o reprèn la darrera sessió al mateix navegador. Canviar de dispositiu, d’origen o de fitxer, esborrar les dades del lloc o tancar una sessió privada pot fer que el progrés deixi d’estar disponible.
 
-La mostra permet explorar els sis nivells, practicar amb el cas d’en Pol i consultar un tauler fictici. El recorregut comença amb quatre mòduls simulats com a superats. Només s’han desenvolupat exemples dels mòduls 2 i 5. Les respostes de pràctica són públiques, no acrediten la formació i es perden en recarregar. El programa següent descriu el curs previst. Encara no hi ha connexió amb Firebase ni amb dades del centre.
+Cada mòdul conté cinc explicacions il·lustrades amb una pregunta de lectura, un procediment i un exemple resolt. A la pràctica, pots canviar de cas i rectificar. A Recursos hi ha una comparació dels sis nivells i dotze fitxes per matèries. El simulador de Traces inclou cinc documents ficticis.
 
-Començarem amb un treball que conté un 85 % de text enganxat. Al final, el docent haurà de decidir què en pot concloure, dissenyar una activitat millor i explicar a l’alumnat com hi pot intervenir la IA.
+Cada prova combina selecció, associació de dos casos i identificació del cas que justifica una resposta. Les 40 preguntes tenen tres situacions cadascuna. Els intents nous alternen situacions, formats i ordre de les opcions. Les proves inacabades conserven les respostes. Per avançar calen quatre de cinc encerts i les dues preguntes imprescindibles correctes a cada bloc. La prova final té dos blocs. Les correccions enllacen a les explicacions.
 
-L’itinerari és mixt. Tot el claustre resol casos comuns i cada docent tria una o més matèries per aplicar els criteris a una activitat pròpia sense dades personals o a un exemple preparat. Si ho vol, pot preparar i descarregar l’enunciat, una consigna per a Classroom, una alternativa sense xat, una comprovació individual, una pauta de correcció i una activitat de cinc minuts per ensenyar a fer servir la IA.
+**Límits.** Els resultats locals i les solucions públiques serveixen per practicar. El tauler a «Sobre la mostra» és fictici. Queden pendents el registre corporatiu, la validació privada, el seguiment real, els historials de Google i el constructor de materials. El guió de producció descriu el curs previst i les tres hores són una estimació.
+
+## Programa previst per a la versió de centre
 
 ## Recorregut
 
