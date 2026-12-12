@@ -8,7 +8,7 @@ const balanc=[['dificultats','Dificultats'],['resultat','Resultat immediat'],['i
 let dades, mapa, actual, pas, retorn
 const veu=reproductor($('#listen'),()=>pas<8?mostra(pas+1):veu.atura())
 const color=v=>'style="--accent:'+v.color+'"'
-const foto=(v,i)=>'<img src="art/'+v.id+'-'+i+'.webp" alt="">'
+const foto=(v,i)=>'<img src="art/'+v.id+'-'+i+'.webp'+(i===0?'?v=3':'')+'" alt="">'
 const blocs=(v,camps)=>camps.map(([k,t])=>'<section><h3>'+t+'</h3>'+v[k]+'</section>').join('')
 const botoInici='<button id="back" aria-label="Torna a la portada" title="Portada"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12L12 3 22 12M5 10V21H10V15H14V21H19V10"/></svg></button>'
 
@@ -22,7 +22,6 @@ async function inici(){
     <div><small>${v.anys}</small><strong>${v.nom}</strong><span>${v.titol}</span></div></button>`).join('')
   nav.innerHTML=botoInici+dades.map((v,i)=>`<button ${color(v)} data-i="${i}">${v.curt}</button>`).join('')+'<button data-i="5">Totes</button>'
   document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>obre(+b.dataset.i))
-  $('#compare').onclick=()=>obre(5)
   $('#back').onclick=()=>{
     veu.atura()
     atlas.hidden=true;home.hidden=false

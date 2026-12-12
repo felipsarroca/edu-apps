@@ -18,14 +18,11 @@ header p{font:italic clamp(18px,2.7vh,32px) Georgia,serif}
 #cards{margin-top:auto;width:min(100%,1530px);display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.3vw,26px)}
 #cards button{background:#0d2527f7;border:1px solid #f6db9959;border-radius:14px;overflow:hidden;text-align:left;display:flex;flex-direction:column;box-shadow:0 8px 26px #00111370}
 #cards button:hover{transform:translateY(-5px);border-color:var(--gold)}
-#cards img{width:100%;height:clamp(88px,10.4vw,160px);object-fit:cover;object-position:center top;border-bottom:4px solid var(--accent)}
+#cards img{width:100%;height:clamp(100px,min(14vw,25vh),216px);object-fit:cover;object-position:center top;border-bottom:4px solid var(--accent)}
 #cards div{padding:clamp(9px,1vw,19px);display:flex;flex-direction:column;flex:1}
 #cards small{color:var(--gold)}
 strong{font-size:clamp(18px,1.53vw,28px);margin:.23em 0 .4em}
 #cards span{font-size:.9em;color:#e3e7df;margin-top:auto;line-height:1.25}
-#compare{margin-top:2vh;display:flex;align-items:center;gap:14px;border:1px solid #ebcd91aa;padding:.42em 1.4em;border-radius:24px;color:var(--gold);font-weight:600}
-#compare span{font-size:1.3em}
-#compare:hover{background:#fff2}
 footer{position:fixed;inset:auto 0 0;z-index:1500;display:flex;align-items:center;gap:9px;padding:0 14px;background:#fffdf6;border-top:1px solid #cdd8d8;height:var(--foot);font:11px/1.35 "Segoe UI",sans-serif}
 footer img{display:block;width:75px}
 footer a{color:#006261;text-decoration:none;font-weight:600}
@@ -102,7 +99,6 @@ cite{display:block;font:12px/1.4 "Segoe UI";margin-top:5px}
 }
 @media(max-width:1000px){
  nav button{padding:.48em .65em}
- #cards img{height:10.4vw}
  #cards strong{font-size:17px}
 }
 @media(max-width:840px),(max-height:480px){
@@ -111,7 +107,7 @@ cite{display:block;font:12px/1.4 "Segoe UI";margin-top:5px}
  #home{background-position:center top;background-size:auto 78vh;background-repeat:no-repeat;background-color:#03181b;padding:24px 12px}
  #cards{margin-top:28vh;grid-template-columns:repeat(2,1fr)}
  #cards button:last-child{grid-column:1/-1;width:calc(50% - 5px);justify-self:center}
- #cards img{height:clamp(105px,25vw,210px)}
+ #cards img{height:clamp(110px,29vw,228px)}
  #atlas,#atlas.all{grid-template-columns:100%;grid-template-rows:auto clamp(240px,40dvh,460px) auto auto;grid-template-areas:'nav' 'map' 'time' 'panel'}
  #atlas.all{grid-template-areas:'nav' 'map' 'table' 'table'}
  nav{flex-wrap:wrap;font-size:13px;gap:3px}
@@ -175,4 +171,4 @@ cite{display:block;font:12px/1.4 "Segoe UI";margin-top:5px}
  #table>div{padding:.35em .6em}
  #table section{margin-top:.34em;line-height:1.21}
 }
-article img[src$='-0.webp']{object-position:center top}
+article img[src*='-0.webp']{object-position:center top}
