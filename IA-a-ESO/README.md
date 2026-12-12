@@ -26,7 +26,7 @@ El temps és orientatiu. Es pot parar entre escenes i reprendre la feina. Els re
 1. **Índex.** Set mòduls amb l’objectiu, el temps, l’estat i una acció principal per continuar. Es pot consultar el programa complet des del primer moment.
 2. **Escena.** Una situació il·lustrada. Primer decideixes. Després descobreixes què canvia quan apareix informació nova.
 3. **Pràctica.** Apliques el criteri a la teva matèria. Pots veure un exemple resolt, rectificar i comparar.
-4. **Prova.** Resols casos nous. Cal encertar també les decisions imprescindibles. Si en falles una, tornes a l’escena concreta i proves una variant.
+4. **Prova.** Per superar cada mòdul has d’encertar almenys el 80 % de les preguntes i totes les imprescindibles. Si et falta algun requisit, el mòdul següent queda tancat. Repasses el criteri amb una explicació i una pràctica breu i ho tornes a provar amb casos diferents.
 5. **Carpeta.** Cada mòdul afegeix una peça reutilitzable. Pots tornar als mòduls superats sense perdre el progrés.
 
 ## Tres distincions que recorren tota la formació
