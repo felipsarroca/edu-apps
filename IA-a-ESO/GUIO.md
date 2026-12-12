@@ -12,6 +12,32 @@
 
 **Prova i retorn.** Un cas per pantalla, amb opció de revisar abans de lliurar. Després es mostren els criteris dominats, la confusió concreta i l’acció següent. El docent pot tornar al punt de teoria corresponent. No hi ha rànquing, compte enrere ni premis per velocitat.
 
+## Com es presenta la teoria
+
+| Mòdul | Format | Què fa el docent |
+|---|---|---|
+| 1. Ús crític | Animació pas a pas | Prediu el preu de les vambes i assenyala sobre quin import s’aplica cada percentatge. |
+| 2. MIAE | Infografia amb dos processos en paral·lel | Compara dues cròniques iguals. Revela les aportacions de cada part i classifica els processos. |
+| 3. Consignes | Simulador de Classroom | Canvia el curs i comprova quines instruccions rep un alumne sense autorització. |
+| 4. Metaceval | Comparador abans i després | Substitueix el resum per una decisió davant de fonts noves i tria què observarà. |
+| 5. Traces | Demostració breu i simulador | Localitza el fragment, en reconstrueix l’evolució i formula una pregunta. |
+| 6. Autoria | Conversa amb camins alternatius | Tria què dir, escolta la resposta i adapta la comprovació al criteri avaluat. |
+| 7. Transferència | Simulació d’una classe | Prepara la tasca, resol un imprevist i revisa una evidència individual. |
+
+Les demostracions admeten pausa, repetició, subtítols i transcripció. Les animacions tenen una versió estàtica per passos. Tota acció es pot fer amb teclat. Els formats es reparteixen dins dels 180 minuts previstos.
+
+### Mostra de pràctica · Què hi ha dins del 85 %?
+
+Quatre minuts dins del laboratori de Traces. El cas és fictici i no puntua.
+
+1. **Predicció · 30 s.** Apareix el resum d’en Pol. «El 85 % del text ha entrat de cop. Què necessites veure abans de parlar amb ell?» El docent escull entre el temps, els autors i el fragment.
+2. **Demostració · 60 s.** Un vídeo mostra com obrir Text i localitzar una inserció amb «Següent enganxat» en un altre document. També es pot seguir amb tres captures comentades.
+3. **Simulació · 75 s.** De tornada al treball d’en Pol, el docent busca dos blocs. Un és l’enunciat del professor. L’altre és una conclusió que en Pol ha modificat. Si només mira el temps, el retorn pregunta «Què saps ara del contingut del bloc?». Si identifica la plantilla, el repte passa a la conclusió.
+4. **Conversa · 45 s.** «Com vas preparar aquesta conclusió?» En Pol mostra un esquema de la llibreta. Si el docent li demana que reprodueixi el text de memòria, en Pol es bloqueja. Es pot tornar enrere i demanar-li que expliqui una relació amb l’esquema.
+5. **Transferència · 30 s.** «Quina dada canviaries per comprovar que ho ha entès?» El docent tria una variant de la seva matèria. La carpeta recull la pregunta que farà a classe.
+
+La conclusió que cal retenir és que l’historial permet descriure una inserció. Per valorar la comprensió cal una evidència vinculada al que es volia ensenyar.
+
 ## Un itinerari comú amb pràctiques per matèria
 
 El docent pot seleccionar diverses matèries. Cada mòdul demana una sola aplicació, encara que se n’hagin triat diverses. Es pot canviar d’exemple sense perdre el progrés. Les altres variants queden disponibles per consultar-les després. Els criteris de superació són comuns.
