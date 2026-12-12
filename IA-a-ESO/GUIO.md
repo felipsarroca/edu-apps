@@ -2,6 +2,8 @@
 
 ## Disseny de l’experiència
 
+**Identitat visual híbrida.** La navegació i els controls mantenen el mateix lloc a cada mòdul. Les escenes il·lustrades introdueixen els casos. Quan cal comparar evidències, el document, la gràfica o la conversa passen a primer pla. Al seguiment, una taula mostra les dades sense il·lustracions decoratives. Fons crema clar, verd blavós, accents coral i mostassa. Tipografia amb serifs als titulars i sense serifs als controls. Cap estat depèn només del color.
+
 **Primera pantalla.** «Et queden cinc minuts per corregir. En Pol ha enganxat el 85 % del text. Què fas?» Es pot mirar el fragment, preguntar com l’ha preparat o prendre una decisió precipitada. Es desa la primera tria només per comparar-la al final. No puntua. En Pol és fictici.
 
 **Índex.** A l’esquerra, el recorregut numerat. A la dreta, la situació següent, els minuts orientatius i el botó «Continua». A sota, «La meva carpeta». Els mòduls tancats mostren què s’hi aprendrà i què falta superar. El color va sempre acompanyat de text i icona.
