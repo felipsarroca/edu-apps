@@ -30,12 +30,21 @@ const actions=(l,r)=>`<div class="row spread controls">${l}${r}</div>`;
 const tag=t=>caption(`Mòdul ${m+1} de 7 · ${modules[m]} &nbsp; / &nbsp; ${t}`);
 const strip=()=>'<div class="track">'+modules.map((t,i)=>go(i<saved.done?'✓ '+(i+1):i+1,i<=saved.done?resume(i):'index',i<saved.done?'passed':i===saved.done?'gold':'')).join('')+'</div>';
 function home(){
- const d=saved.done, started=d||saved.place[0]!=null;
- return `<div class="grid hero"><div>${caption('Formació docent · ESO · Unes 3 hores')}<h1>Com puc saber què ha après l’alumne?</h1>
- <p>En Pol ha enganxat bona part del treball. Això vol dir que l’ha fet amb intel·ligència artificial? Aprendràs a interpretar l’historial, aclarir els permisos i comprovar què ha après.</p>
- <ol><li>Segueix cinc explicacions amb casos resolts.</li><li>Practica una decisió i aplica-la al cas d’en Pol.</li><li>Supera la prova per obrir el mòdul següent.</li></ol>
- ${!started&&saved.firstMove==null?btn('Què faries amb en Pol? · Sense nota','entryCase','soft'):''} ${go(d===7?'Repassa la formació':started?'Continua el mòdul '+(d+1)+' →':'Comença el mòdul 1 →',d===7?'index':resume(d))}
- <div><small>Prototip · ${local?'El progrés es desa en aquest navegador.':'El progrés dura fins que tanquis la pàgina.'}</small></div></div>${art('pol','Un alumne treballa a l’aula')}</div>`
+ const d=saved.done, started=d||saved.place[0]!=null||saved.tests[0];
+ const blocks=[
+  ['taller','Mòduls 1–2','Entendre la IA','Comprovaràs les respostes del xat i aprendràs a protegir les dades. Els sis nivells del MIAE t’ajudaran a distingir què aporta la persona i què fa la IA.'],
+  ['grup','Mòduls 3–4','Dissenyar activitats','Escriuràs consignes clares per a Classroom i triaràs activitats que permetin observar el raonament de l’alumne, encara que faci servir IA.'],
+  ['conversa','Mòduls 5–7','Comprovar l’aprenentatge','Amb Traces exploraràs com s’ha escrit un document. Practicaràs com parlar-ne amb l’alumne i prepararàs una activitat per a la teva classe.']
+ ];
+ return `<section class="welcome" aria-labelledby="courseTitle">
+ <header>${caption('Formació docent · ESO · 7 mòduls · Unes 3 hores')}
+ <h1 id="courseTitle">La IA a l’aula d’ESO</h1>
+ <p>Aprendràs a preparar classes amb intel·ligència artificial i a ensenyar l’alumnat a fer-ne un ús crític i responsable.</p></header>
+ <ol class="journey">${blocks.map(([img,range,h,t])=>`<li>${art(img,'')}<div>${caption(range)}<h2>${h}</h2><p>${t}</p></div></li>`).join('')}</ol>
+ <div class="welcomeEnd"><div><h2>Com avançaràs?</h2>
+ <p>A cada mòdul llegiràs cinc explicacions amb exemples resolts, practicaràs sense nota i faràs un qüestionari. Quan el superis, s’obrirà el mòdul següent.</p>
+ <small>${local?'El progrés es desa en aquest navegador.':'El progrés dura fins que tanquis la pàgina.'}</small></div>
+ ${go(d===7?'Repassa la formació':started?'Continua el mòdul '+(d+1)+' →':'Comença el mòdul 1 →',d===7?'index':resume(d))}</div></section>`
 }
 function index(){
  return `${title('Itinerari de 3 hores · '+saved.done+' de 7 mòduls superats',saved.done===7?'Has completat la formació':'El teu recorregut')}
@@ -315,9 +324,9 @@ document.addEventListener('click',e=>{
   const nums=[2*n-2,2*n-1];
   modal('Què canvia entre els nivells '+nums.join(' i ')+ '?',`<div class="atlas"><p>${['','Compara una creació sense IA amb una reformulació que manté totes les idees.','Compara rebre un pla per començar amb rebre contingut que es reconstrueix després.','Compara desenvolupar contingut conjuntament amb validar una peça que ha creat la IA.'][n]}</p><div class="grid examples">${nums.map(i=>`<div><h3>${i} · ${atlas[i][0]}</h3><p><b>Docent</b> · ${atlas[i][2]}</p><p><b>Alumnat</b> · ${atlas[i][3]}</p><p>${btn('Aprofundeix en el '+i,'atlas-'+i,'soft')}</p></div>`).join('')}</div>${btn('Posa a prova els sis nivells','drill')}${cite}</div>`);break
  }
- case 'entryCase':entryCase();break;
+ case 'beginWorkshop':workshopView();break;
  case 'baseline':baseline(+n);break;
- case 'workshop':workshopView();break;
+ case 'workshop':if(m===0&&saved.firstMove==null)entryCase();else workshopView();break;
  case 'closeWorkshop':dialog.close();break;
  case 'classUse':classUse();break;
  case 'moduleTools':moduleTools();break;

@@ -126,12 +126,12 @@ const workshop=[
 ];
 const firstMoves=['Comprovar què s’ha incorporat de cop i què permetia la consigna.','Demanar a en Pol que defensi directament tot el treball.','Considerar el percentatge una prova suficient d’ús d’IA.'];
 function entryCase(){
- modal('Et queden cinc minuts per corregir',`<div class="stack"><p>En Pol ha lliurat un informe sobre la industrialització. Una eina que mostra l’historial del document indica que el 85 % del text s’ha enganxat. Encara no has mirat quins fragments són.</p><h3>Què faries primer?</h3>${firstMoves.map((t,i)=>btn(t,'baseline-'+i,'option')).join('')}<small>Decisió inicial sense nota. La podràs comparar amb la teva decisió final al taller del mòdul 7.</small></div>`)
+ modal('Taller 1 · Què faries amb en Pol?',`<div class="stack"><p>Imagina que et queden cinc minuts per corregir. En Pol ha lliurat un informe sobre la industrialització. Una eina que mostra l’historial del document indica que el 85 % del text s’ha enganxat. Encara no has mirat quins fragments són.</p><h3>Què faries primer?</h3>${firstMoves.map((t,i)=>btn(t,'baseline-'+i,'option')).join('')}<small>Decisió inicial sense nota. La podràs comparar amb la teva decisió final al taller del mòdul 7.</small></div>`)
 }
 function baseline(i){
  if(saved.firstMove==null)saved.firstMove=i;
  save();
- modal('La teva primera decisió',`<p>${firstMoves[saved.firstMove]}</p><p>Al llarg dels set mòduls rebràs informació nova sobre el mateix cas. Revisa si la teva primera decisió es manté quan coneguis la resta de dades.</p>${go('Comença el recorregut →',path(0))}`)
+ modal('La teva primera decisió',`<p>${firstMoves[saved.firstMove]}</p><p>Al llarg dels set mòduls rebràs informació nova sobre el mateix cas. Revisa si la teva primera decisió es manté quan coneguis la resta de dades.</p>${btn('Continua amb el taller 1 →','beginWorkshop')}`)
 }
 function workshopView(){
  const [name,time,scene,material,task,hint,model,check,extension,solution]=workshop[m];
