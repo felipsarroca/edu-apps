@@ -64,3 +64,91 @@ traceCases.push(
  ['la Jana','Matemàtiques','Tria la millor tarifa.','He fixat deu viatges.','Amb la quota mensual cada viatge surt a dos euros.','La tarifa individual és més barata.','Com canvia la tria amb trenta viatges?',42],
  ['en Pau','Música','Analitza una variació rítmica.','He escoltat les dues versions.','La segona desplaça l’accent.','Per això canvia la sensació de moviment.','Pots picar amb les mans cada patró?',69],
  ['la Rita','Plàstica','Compara dues composicions.','He canviat el fons.','La figura clara destaca sobre el blau fosc.','Ara és el primer que veig.','Com canviaria la mirada amb els colors invertits?',51]);
+
+// Taller opcional. Els textos s’utilitzen per comparar el propi criteri amb un model.
+const workshop=[
+ ['Què demanaries al xat?',5,'Prepares una classe de 3r sobre la industrialització. En Pol necessita frases més curtes. Vols que dedueixi per què van créixer els barris industrials.',
+ 'Tens un informe de suport i aquestes dades fictícies del barri. El 1900 hi havia 2.000 habitants. El 1910 n’hi havia 2.400 i s’havien obert dues fàbriques.',
+ 'Escriu què demanaries al xat sense adjuntar l’informe. Digues què comprovaràs abans de projectar-ne la resposta.',
+ 'Un xat generatiu és una eina a la qual pots escriure una petició. Produeix una resposta nova que pot contenir errors. Comença amb «Prepara un text per a…». Indica les dades, la dificultat del text i què ha de descobrir el grup.',
+ '«Prepara un text breu per a 3r amb aquestes dades fictícies. Usa una idea per frase i explica què és una fàbrica. No diguis per què creix la població.» Hi inclouria les quatre dades del barri i revisaria que es mantinguin els anys i les quantitats.',
+ 'No hi ha informació identificable. La petició deixa la inferència a l’alumnat. La revisió comprova les dades originals.',
+ 'La IA escriu que les fàbriques van provocar tot l’augment. Les xifres ho demostren?',
+ 'Només mostren que els dos canvis coincideixen en el període. Per atribuir-hi una causa caldrien altres proves, com dades d’ocupació i migració.'],
+ ['Qui ha construït cada peça?',10,'Tu has donat totes les dades sobre el barri i el xat només n’ha simplificat la redacció. En Pol rep aquest text i una fotografia generada per IA que has validat. Escriu tot sol una explicació del creixement del barri.',
+ 'La tasca que valores és l’explicació d’en Pol. El text i la fotografia són material de partida.',
+ 'Escriu tres línies. A cada línia identifica la peça, qui l’ha feta i quin nivell del MIAE li assignes. Justifica el nivell amb una acció.',
+ 'Pregunta’t en quina peça només canvia la forma, en quina la IA desenvolupa el producte i en quina l’alumne treballa sense IA.',
+ 'Text docent · 1. La IA reformula informació completa. Imatge docent · 5. La IA genera la peça que el docent valida. Explicació d’en Pol · 0. Ell construeix l’argument sense utilitzar IA.',
+ 'Hi ha tres classificacions. Cadascuna identifica el component i el procés. La imatge generada no determina el nivell de l’anàlisi.',
+ 'I si en Pol demana al xat una primera explicació i després canvia pel seu compte la tesi i les proves?',
+ 'La seva explicació passaria a nivell 3 perquè reconstrueix un contingut generat. Per decidir si l’ús és permès encara caldria consultar la consigna.'],
+ ['Una consigna que en Pol pugui seguir',10,'A 3r vols que l’alumnat prepari una defensa sobre els canvis del barri. El xat només ha de servir per assajar repreguntes. La conclusió escrita ha de ser pròpia.',
+ 'El grup disposa d’una eina validada. Hi ha alumnes sense autorització familiar. Tothom ha de defensar una relació entre una dada i una conclusió.',
+ 'Redacta el text per a Classroom. Separa les dues fases, ofereix una via sense xat i indica què vols que expliqui cada alumne.',
+ 'Comença amb «Per escriure…» i «Per assajar…». Afegeix què ha de fer qui treballa sense xat i qui ha d’indicar l’ajuda rebuda.',
+ '«Conclusió · 0. Escriu-la amb les fonts del dossier, sense IA. Assaig · 4. Amb autorització, pots demanar a l’eina del centre que et faci preguntes sense suggerir respostes. També pots practicar amb les targetes. Defensa una relació amb una dada. Si has usat IA, indica l’eina i la funció.»',
+ 'El permís és diferent per fase. Hi ha una alternativa de la mateixa dificultat. S’indica què es valorarà i quan cal declarar l’ús.',
+ 'En Pol diu que el xat li ha reescrit la conclusió i que ho ha declarat. N’hi ha prou?',
+ 'No. La transparència no amplia el permís. Aclareix el límit i demana que reconstrueixi la conclusió amb les fonts.'],
+ ['Què comprovaràs en un minut?',10,'En Pol i la seva parella lliuren un mural sobre el barri. L’encàrrec inicial era resumir la industrialització. Necessites observar si cadascú distingeix coincidència temporal i causalitat.',
+ 'El mural mostra un augment de població i dues fàbriques noves durant el mateix decenni. No hi ha dades sobre els nous habitants.',
+ 'Dissenya una comprovació individual d’un minut. Escriu la pregunta i dos indicadors que puguis observar.',
+ 'Conserva el mural. Afegeix informació que obligui a reconsiderar la conclusió. Escriu què escoltaràs en lloc de limitar-te a anotar «ho entén».',
+ '«Un barri veí també va créixer sense obrir fàbriques. Què canviaries de la conclusió del mural i quina font demanaries?» Observo si diferencia coincidència de causa i si proposa una prova relacionada amb la feina o les migracions.',
+ 'Tots dos responen individualment. La dada nova obliga a revisar l’argument. Els indicadors descriuen accions observables.',
+ 'La resposta és oral, però en Pol llegeix un guió que ja tenia preparat. Què falta?',
+ 'Falta comprovar si sap aplicar el raonament a la dada nova. Demana una predicció diferent o deixa que dibuixi la relació i la justifiqui.'],
+ ['Què hi ha dins del 85 %?',13,'Al document d’en Pol, Traces marca un 85 % enganxat. La consigna permetia escriure abans en una llibreta o en un altre document. No s’hi podia generar la conclusió amb IA.',
+ 'Simulació de 100 paraules. Resum · 2 minuts actius. Text · 35 paraules corresponen al protocol docent i 50 a la conclusió. Sessions · després de la inserció es revisen dues frases.',
+ 'Separa un fet, dues explicacions possibles i una pregunta privada que et permeti avançar. Indica també què faries si les dades fossin incompletes.',
+ 'Resta el text facilitat de les paraules enganxades. Recorda que el temps registrat només correspon al treball detectat en aquest fitxer. Si vols practicar els controls, torna al simulador.',
+ '«Hi ha 50 paraules enganxades a la conclusió. Poden provenir d’un escrit propi o d’una font externa. En Pol, em pots mostrar com vas preparar aquest fragment i per què vas triar aquesta dada?» Si el registre és incomplet, en comprovo la fiabilitat i busco una altra evidència.',
+ 'S’exclou l’enunciat del docent. Les hipòtesis es mantenen obertes. La pregunta permet explicar una decisió sense haver de mostrar cap conversa privada.',
+ 'Tens Traces disponible? Prova-ho en un document de pràctica propi. Escriu dues frases, enganxa un enunciat fictici, modifica una paraula i contrasta Resum, Text i Sessions. Què esperes trobar?',
+ 'Busca el bloc enganxat i la revisió posterior. Si no apareixen, comprova accés i fiabilitat. Sense extensió, identifica aquests mateixos elements al simulador del mòdul. No cal un percentatge concret.'],
+ ['Què li diries en privat?',11,'En Pol diu que la conclusió prové d’un document propi. El primer dia no pot explicar per què associa la fàbrica amb la migració. El criteri és el raonament causal, no la fluïdesa oral.',
+ 'En Pol es posa nerviós davant del grup. El docent encara no ha pogut contrastar l’origen del fragment.',
+ 'Escriu les primeres paraules de la conversa, una comprovació equivalent i un missatge breu a la família.',
+ 'Diferencia el que has vist del que sospites. Conserva la mateixa exigència si canvies el format de la resposta.',
+ '«En Pol, voldria entendre com vas arribar a aquesta conclusió.» Li ofereixo ordenar i justificar tres targetes amb causes i conseqüències. A la família li explico que cal relacionar dues dades, que ens falta verificar aquesta relació i que demà la revisarem amb un esquema.',
+ 'No s’atribueix l’origen al xat. Es manté el criteri amb un suport accessible. La família coneix l’objectiu, l’observació i l’acord.',
+ 'L’endemà mostra un esborrany propi anterior i justifica una variant. Canvia la decisió?',
+ 'Sí. L’esborrany explica la inserció i la variant aporta evidència de comprensió. Si es compleix la consigna, aplica els criteris ordinaris.'],
+ ['Prepara la classe de demà',18,'Torna al dubte inicial sobre en Pol. Ara tens l’esborrany previ i una justificació coherent amb dades noves. Trasllada el criteri a una activitat de la teva matèria.',
+ 'Tria una tasca que realment puguis proposar aquesta setmana. Si prefereixes un exemple, imagina que el grup ha de decidir si compensa un abonament de 24 € amb entrades a 3 €.',
+ 'Redacta l’encàrrec, l’ajuda permesa, l’alternativa i una variació individual. Explica amb quina evidència donaries l’aprenentatge per demostrat.',
+ 'Usa els verbs «compara», «justifica» o «prediu». Canvia una sola condició del problema. A La meva carpeta podràs adaptar una plantilla i descarregar-la.',
+ '«Compara les opcions per a sis visites. Nivell 2 del centre, només una pista inicial amb l’eina autoritzada o una targeta equivalent. Fes els càlculs tu. Què triaries per a deu visites?» Busco que compari 18 € i 30 € amb 24 € i que justifiqui el canvi.',
+ 'L’encàrrec concreta l’acció pròpia. La via sense xat manté el repte. La variant obliga a revisar la primera resposta amb una dada nova.',
+ 'En Pol justifica l’esborrany i resol una variant. Què pots concloure ara que no podies afirmar quan només tenies el percentatge?',
+ 'Ara pots justificar que entén el raonament i explicar d’on prové el fragment. La decisió té en compte el procés contrastat i la comprensió demostrada.']
+];
+const firstMoves=['Comprovar què s’ha incorporat de cop i què permetia la consigna.','Demanar a en Pol que defensi directament tot el treball.','Considerar el percentatge una prova suficient d’ús d’IA.'];
+function entryCase(){
+ modal('Et queden cinc minuts per corregir',`<div class="stack"><p>En Pol ha lliurat un informe sobre la industrialització. Una eina que mostra l’historial del document indica que el 85 % del text s’ha enganxat. Encara no has mirat quins fragments són.</p><h3>Què faries primer?</h3>${firstMoves.map((t,i)=>btn(t,'baseline-'+i,'option')).join('')}<small>Decisió inicial sense nota. La podràs comparar amb la teva decisió final al taller del mòdul 7.</small></div>`)
+}
+function baseline(i){
+ if(saved.firstMove==null)saved.firstMove=i;
+ save();
+ modal('La teva primera decisió',`<p>${firstMoves[saved.firstMove]}</p><p>Al llarg dels set mòduls rebràs informació nova sobre el mateix cas. Revisa si la teva primera decisió es manté quan coneguis la resta de dades.</p>${go('Comença el recorregut →',path(0))}`)
+}
+function workshopView(){
+ const [name,time,scene,material,task,hint,model,check,extension,solution]=workshop[m];
+ const short=m===6?[5,9,4]:[Math.ceil(time*.3),Math.floor(time*.5),time-Math.ceil(time*.3)-Math.floor(time*.5)];
+ modal(name,`<div class="atlas studio">
+ <div>${caption('Taller '+(m+1)+' de 7 · Cas fictici · '+time+' min orientatius')}<p>${scene}</p><p class="tip">${material}</p></div>
+ ${m===6&&saved.firstMove!=null?'<p><b>Al principi vas triar</b> · '+firstMoves[saved.firstMove]+'</p>':''}
+ <section><h3>1. Pren una decisió · ${short[0]} min</h3><p>${task}</p>
+ <details><summary>Necessito una pista</summary><p>${hint}</p></details>
+ <label for="reflection">Notes opcionals · No hi escriguis dades personals.</label>
+ <textarea id="reflection" rows="3" maxlength="2400" placeholder="Pots respondre aquí o en paper."></textarea>
+ <small id="reflectionStatus">${globalThis.pilot?'Les notes duren fins que recarreguis o surtis.':'Les notes es desen en aquest navegador.'} Aquesta activitat no puntua.</small></section>
+ <details><summary>2. Contrasta la resposta amb un model · ${short[1]} min</summary>
+ <p>${model}</p><p><b>Comprova la teva proposta</b> · ${check}</p><p>Revisa una decisió de les teves notes. Si mantens la proposta, explica per què.</p></details>
+ <details><summary>3. Canvia una condició · ${short[2]} min</summary><p>${extension}</p><details><summary>Compara el teu raonament</summary><p>${solution}</p></details></details>
+ <div class="row">${m===6?go('Prepara la teva fitxa','carpeta','soft'):''}${btn('Torna a la pràctica','closeWorkshop','soft')}${go('Ves al qüestionari →',path(m,'start'))}</div></div>`);
+ const field=$('#reflection');
+ field.value=saved.notes?.[m]||'';
+ field.oninput=()=>{saved.notes??={};saved.notes[m]=field.value;save();if(!local)$('#reflectionStatus').textContent='No s’ha pogut desar. Conserva una còpia del text.'}
+}

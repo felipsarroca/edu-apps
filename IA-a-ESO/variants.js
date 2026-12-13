@@ -1,4 +1,4 @@
-﻿// Dues sèries complementàries per criteri. Cada fila associa tres situacions a tres decisions.
+// Dues sèries complementàries per criteri. Cada fila associa tres situacions a tres decisions.
 const extraRows=`Què conservaries en reformular aquesta petició?|Només la dificultat de comprensió~Les dades fictícies del càlcul~Un diàleg nou sense veus reals|Vols adaptar una font. El document de suport inclou diagnòstics i dates de visites.~Vols revisar un exercici amb preus inventats per a una illa imaginària.~Vols mostrar com millorar el torn de paraula a partir d’una gravació d’alumnes.|Per decidir quina informació cal, prova d’escriure l’encàrrec sense cap rastre del cas personal.
 Quina afirmació pots publicar amb aquesta prova?|La botiga ja existia el 1930~La botiga va obrir exactament el 1930~Encara no puc situar-la el 1930|Tens una fotografia datada del 1930 amb el comerç obert. No hi ha dades anteriors.~L’acta original certifica explícitament la primera obertura al públic aquell any.~Només tens una novel·la escrita el 1970 i ambientada en una botiga semblant.|La data d’un document i la del fet que es vol provar poden ser diferents.
 Què falla en el material generat?|La pluralitat dels exemples~La correspondència entre cita i font~L’autonomia de l’aprenent|Les famílies nouvingudes només hi apareixen demanant ajuda.~El suposat testimoni parla d’un fet que no apareix en la transcripció.~L’adaptació d’un gràfic ja enuncia la tendència que calia descobrir.|Valora què representa el material, què acredita i què deixa fer a l’alumnat.
@@ -90,3 +90,59 @@ const pools=bank.map((group,g)=>group.map((q,j)=>[q,...[0,5].map(offset=>{
  const [ask,a,s,reason]=extraRows[g*10+j+offset].split('|');
  return {ask,choices:a.split('~'),situations:s.split('~'),reason}
 })]));
+
+// El bloc manté el context. Cada decisió planteja una condició independent.
+function fileRow(ask,scenes,actions,reason){
+ return {ask,situations:scenes.split('|'),choices:actions.split('|'),reason}
+}
+const finalFiles=[
+ ['El cost de la sortida','A 2n compareu dos pressupostos de transport. Avalues si cada alumne sap justificar quina oferta convé al grup.','la comparació de tarifes','el preu per plaça','el pressupost signat','un canvi de 30 a 24 viatgers','la taula de preus','el recàrrec del cap de setmana','el càlcul del cost total'],
+ ['La fàbrica del barri','A 4t prepareu una ruta històrica. Avalues si cada alumne sap contrastar fonts per datar la primera producció.','la datació de la fàbrica','l’any de la primera comanda','el llibre de comandes','una comanda anterior a la data proposada','la cronologia','el possible canvi de propietari','la justificació de la data'],
+ ['Quanta aigua cal?','A 3r compareu dos sistemes de reg. Avalues si cada alumne sap justificar el consum per metre quadrat.','la comparació dels sistemes','el volum diari','el registre del comptador','una parcel·la del doble de superfície','la taula de consums','la durada de cada reg','el càlcul per unitat de superfície']
+].map(([name,context,task,fact,src,change,table,extra,proof])=>({name,context,rows:[
+ fileRow('Quin límit d’ús del xat escriuries a la consigna?',
+ 'Vols observar tot el procés de '+task+' sense ajuda generativa.|Ja han lliurat '+proof+'. Admets només millores d’expressió.|Permets explorar com organitzar '+task+', però el desenvolupament ha de ser propi.',
+ 'Fes '+task+' amb els documents i els apunts sense IA en cap fase.|Conserva la primera versió de '+proof+' i demana només una reformulació que mantingui les idees.|Pots demanar esquemes per organitzar '+task+'. Tria’n un i construeix tu tota la resposta.',
+ 'El nivell 0 exclou la IA. L’1 conserva les idees i modifica la forma. El 2 permet que la IA proposi un pla.'),
+ fileRow('Com mantens el mateix criteri d’avaluació?',
+ 'Una alumna pot explicar '+proof+', però té una dificultat d’escriptura. La redacció no puntua.|Un alumne entén les dades, però desconeix el vocabulari de '+table+'. Vol treballar sense xat.|Una alumna no pot llegir el format gràfic de '+table+'. Vol accedir a les dades amb lector de pantalla.',
+ 'Admet que expliqui oralment '+proof+' amb les mateixes dades i preguntes.|Ofereix un glossari per interpretar '+table+' sense indicar quina conclusió cal prendre.|Presenta '+table+' en format accessible amb capçaleres i unitats.',
+ 'Ajusta el canal de resposta, el vocabulari o el format d’accés segons la barrera. Mantén la decisió en mans de l’alumne.'),
+ fileRow('Quin nivell MIAE descriu la teva feina com a docent?',
+ 'El xat redacta una fitxa sobre '+task+'. En conserves la idea, però reconstrueixes la seqüència i les preguntes.|Per preparar '+task+', tu i el xat aporteu i reviseu exemples alternativament fins a construir la fitxa junts.|Fixes curs i objectiu per treballar '+task+'. El xat crea tota la fitxa i la valides sense canvis.',
+ 'Nivell 3. Reconstrueixes la fitxa sobre '+task+'.|Nivell 4. Elaboreu junts la fitxa sobre '+task+'.|Nivell 5. Supervises la fitxa generada sobre '+task+'.',
+ 'Mira qui produeix el contingut i què en fa la persona. Aprovar el resultat no implica haver-lo elaborat conjuntament.'),
+ fileRow('Què pots afirmar a la fitxa docent?',
+ 'El xat cita '+src+' per justificar '+fact+'. No trobes el document.|Localitzes '+src+' i el fragment confirma '+fact+', però no aporta informació sobre '+extra+'.|En contrastar '+fact+' amb '+src+', trobes una dada diferent a l’original. Has verificat que és el mateix cas.',
+ 'Deixa '+fact+' pendent de verificació i busca la font abans d’utilitzar-la.|Cita el fragment per justificar '+fact+' i deixa oberta la segona qüestió.|Corregeix '+fact+' a la fitxa i documenta la discrepància amb el fragment.',
+ 'Una referència sense consultar, una confirmació limitada i una contradicció requereixen respostes diferents.'),
+ fileRow('Quina comprovació breu respon millor al que vols observar?',
+ 'Vols comprovar si sap adaptar '+proof+' davant '+change+'.|Vols saber en quin document es basa quan esmenta '+fact+'.|Vols observar com ha corregit un error quan preparava '+table+'.',
+ 'Presenta '+change+' i demana què ha de canviar i per què.|Fes assenyalar '+fact+' a l’original i relacionar-la amb la conclusió.|Fes comparar les dues versions de '+table+' i justificar la rectificació.',
+ 'Una variació comprova transferència. Assenyalar la font comprova fonamentació. Comparar versions mostra revisió.')
+]})).concat([
+ ['L’informe de laboratori','A 3r valores si l’alumne interpreta els resultats d’un experiment. Pot reformular amb IA un text propi i ha de declarar-ho.','la taula de temperatures','la conclusió sobre el refredament','una lectura que trenca la tendència','la unitat de mesura','el gràfic'],
+ ['El debat del pati','A 2n valores si l’alumne defensa una proposta d’ús del pati amb evidències. Pot demanar al xat que millori la forma d’un argument propi i ho ha de declarar.','la transcripció de l’enquesta','la defensa de la zona tranquil·la','una objecció del grup de primer','la mida de la mostra','el resum de respostes'],
+ ['La cooperativa escolar','A 4t valores si l’alumne justifica un preu de venda. Admets només reformulació lingüística amb IA i cal declarar-la.','la llista de despeses','la justificació del marge','un augment del cost dels materials','la quantitat produïda','el full de costos']
+].map(([name,context,data,claim,change,detail,source])=>({name,context,rows:[
+ fileRow('Què deixaries anotat després de consultar Traces?',
+ 'El 85 % enganxat correspon a '+data+', proporcionada a classe. La resta mostra edicions successives.|El bloc enganxat conté '+claim+'. No tens cap esborrany anterior.|El document amb '+claim+' és una còpia i només hi veus la primera versió importada.',
+ 'El pes de '+data+' explica el percentatge. Valora el raonament per separat.|Cal aclarir com s’ha elaborat '+claim+'. L’origen és incert.|L’historial de la còpia és insuficient. Demana el document on es va elaborar '+claim+'.',
+ 'El percentatge sol no identifica l’autor ni l’eina. Localitza el fragment i comprova quina part del procés pots observar.'),
+ fileRow('Què demanes primer en una conversa privada?',
+ 'L’alumne diu que va escriure '+claim+' fora de línia i conserva el fitxer.|Mostra una versió pròpia de '+claim+' i declara que ha fet servir el xat. Vols comprovar si només ha canviat la forma.|L’origen de '+claim+' ja està aclarit. Falta entendre per què hi apareix '+detail+'.',
+ 'Em pots mostrar l’esborrany de '+claim+' abans d’enganxar el text?|Comparem les dues versions de '+claim+'. Quines idees hi havia abans de la reformulació?|Quin paper té '+detail+' en el teu raonament?',
+ 'Demana una evidència ajustada al dubte. Separa la procedència del text, l’abast de l’ajuda i la comprensió.'),
+ fileRow('Quina tasca individual et donarà l’evidència que falta?',
+ 'Vols comprovar si sap adaptar '+claim+' quan hi afegeixes '+change+'.|Vols comprovar si sap trobar la dada que sustenta '+claim+' consultant '+source+'.|Vols comprovar si sap detectar què falla quan elimines '+detail+' de la justificació.',
+ 'Demana una nova conclusió raonada tenint en compte '+change+'.|Fes marcar la dada que sosté '+claim+' i demana que n’expliqui la relació.|Demana què ja no pot assegurar si no coneix '+detail+'.',
+ 'Modificar les dades, localitzar una prova i detectar un buit són operacions diferents. Avalua la que t’interessa.'),
+ fileRow('Quina revisió demanaries ara?',
+ 'Les dues versions de '+claim+' conserven les idees i només canvia la forma. Hi falta la declaració.|L’alumne confirma que el xat ha inventat '+claim+'. Encara no ha demostrat el raonament.|Ha justificat personalment '+claim+' i declarat l’ajuda permesa, però s’ha equivocat en '+detail+'.',
+ 'Completa la declaració indicant quina eina has fet servir per reformular '+claim+' i amb quina finalitat.|Reconstrueix '+claim+' a classe a partir de les dades i explica cada decisió.|Corregeix la dada sobre '+detail+' i revisa si afecta la conclusió.',
+ 'Diferencia una declaració incompleta, una operació delegada fora del límit i un error de contingut.'),
+ fileRow('Quin retorn és més precís després de la revisió?',
+ 'Ha defensat '+claim+' amb evidències i ha completat la declaració. Ja compleix el criteri.|Identifica '+detail+', però encara no la relaciona amb '+claim+'.|Una incidència impedeix accedir a '+source+' i encara no has pogut fer la comprovació.',
+ 'Has defensat '+claim+' amb dades i has explicat l’ajuda rebuda. Tanquem la revisió.|Has localitzat '+detail+'. Ara explica com et permet arribar a la conclusió.|La comprovació queda pendent. Recuperarem '+source+' i fixarem una nova ocasió.',
+ 'Descriu l’assoliment observat, el pas que falta o la impossibilitat temporal de valorar-lo.')
+]})));

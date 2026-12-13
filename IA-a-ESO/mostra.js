@@ -31,10 +31,10 @@ const tag=t=>caption(`Mòdul ${m+1} de 7 · ${modules[m]} &nbsp; / &nbsp; ${t}`)
 const strip=()=>'<div class="track">'+modules.map((t,i)=>go(i<saved.done?'✓ '+(i+1):i+1,i<=saved.done?resume(i):'index',i<saved.done?'passed':i===saved.done?'gold':'')).join('')+'</div>';
 function home(){
  const d=saved.done, started=d||saved.place[0]!=null;
- return `<div class="grid hero"><div>${caption('Formació docent · ESO · 3 hores')}<h1>Com puc saber què ha après l’alumne?</h1>
- <p>Un alumne ha enganxat bona part del treball. Abans de decidir què fer, aprendràs a revisar la consigna, interpretar les traces i comprovar què sap explicar.</p>
- <ol><li>Segueix cinc explicacions amb casos resolts.</li><li>Practica amb un cas guiat.</li><li>Supera la prova per obrir el mòdul següent.</li></ol>
- ${go(d===7?'Repassa la formació':started?'Continua el mòdul '+(d+1)+' →':'Comença el mòdul 1 →',d===7?'index':resume(d))}
+ return `<div class="grid hero"><div>${caption('Formació docent · ESO · Unes 3 hores')}<h1>Com puc saber què ha après l’alumne?</h1>
+ <p>En Pol ha enganxat bona part del treball. Això vol dir que l’ha fet amb intel·ligència artificial? Aprendràs a interpretar l’historial, aclarir els permisos i comprovar què ha après.</p>
+ <ol><li>Segueix cinc explicacions amb casos resolts.</li><li>Practica una decisió i aplica-la al cas d’en Pol.</li><li>Supera la prova per obrir el mòdul següent.</li></ol>
+ ${!started&&saved.firstMove==null?btn('Què faries amb en Pol? · Sense nota','entryCase','soft'):''} ${go(d===7?'Repassa la formació':started?'Continua el mòdul '+(d+1)+' →':'Comença el mòdul 1 →',d===7?'index':resume(d))}
  <div><small>Prototip · ${local?'El progrés es desa en aquest navegador.':'El progrés dura fins que tanquis la pàgina.'}</small></div></div>${art('pol','Un alumne treballa a l’aula')}</div>`
 }
 function index(){
@@ -93,9 +93,10 @@ function theory(s){
   </div>
   <div class="row spread readtools">
    ${go(s?'← Anterior':'← Índex',s?path(m,s-1):'index','soft')}
-   <div class="row">${btn(m===0&&s===1?'Explora quatre fonts':'Variant del cas','classUse','soft')}${btn(m===1?'Fitxes del MIAE':'Recursos del mòdul','moduleTools','soft')}</div>
+   <div class="row">${m===1&&s>0&&s<4?btn('Compara '+(s*2-2)+' i '+(s*2-1),'pairLevels-'+s,'soft'):''}${btn(m===0&&s===1?'Explora quatre fonts':'Variant del cas','classUse','soft')}${btn(m===1?'Fitxes del MIAE':'Recursos del mòdul','moduleTools','soft')}</div>
    ${go(s===4?'Pràctica sense nota →':'Continua · teoria '+(s+2)+' de 5 →',path(m,s+1))}
   </div>
+  ${m!==6&&saved.reviews[6]?.items[0].dossier&&!saved.reviews[6].pass?go('Torna a la correcció final',path(6,'result'),'soft'):saved.reviews[m]&&!saved.reviews[m].pass?go('Torna a la correcció de la prova',path(m,'result'),'soft'):''}
  </article>`
 }
 function newCase(id){
@@ -157,17 +158,18 @@ function exercise(){
   extra+='<small>Simulació amb dades fictícies · <a target="_blank" rel="noopener" href="https://felipsarroca.github.io/util-apps/Traces/">Obre el web de Traces</a></small>'
  }
  const selected=pick!=null, ready=m!==4||stage===2;
- return `${tag('Pràctica sense nota')}<p class="instruction">${selected?'Llegeix la correcció. Pots practicar amb un cas nou o passar a la prova.':m===4?(stage===2?'Ara interpreta el canvi i tria una opció.':'Explora el document simulat i localitza els dos fragments. Després tria una resposta.'):'Ara et toca decidir. Llegeix el cas i tria una resposta. Rebràs una explicació després de la tria.'}</p><div class="grid learn"><section class="panel stack"><h1>${h}</h1>
+ return `${tag('Pràctica sense nota')}<p class="instruction">${selected?'Llegeix la correcció. Al taller podràs justificar una decisió amb les teves paraules.':m===4?(stage===2?'Ara interpreta el canvi i tria una opció.':'Explora el document simulat i localitza els dos fragments. Després tria una resposta.'):'Ara et toca decidir. Llegeix el cas i tria una resposta. Rebràs una explicació després de la tria.'}</p><div class="grid learn"><section class="panel stack"><h1>${h}</h1>
  ${m===3?'<label>Canvia de matèria <select id="subject">'+subjects(i)+'</select></label>':''}${m===4?'<p>Revises amb Traces un treball fet en un document de Google.</p>':'<p>'+t+'</p>'}${extra}
  ${m===3?btn('Obre la fitxa de classe','materials','soft'):''}</section>
  <section class="panel stack">${!ready?'<h3>Localitza el canvi</h3><p>1. Consulta «Resum» i «Sessions».</p><p>2. Obre «Text» i prem dues vegades «Següent enganxat».</p><p>3. Distingeix què forma part de la consigna i què s’ha incorporat a la resposta.</p>':
  '<h3>'+(selected?'Correcció del cas':m===4?practice.prompt:m===1?'Tria el nivell del MIAE':m===3?'Què et demostraria que ho ha après?':'Quina opció triaries?')+'</h3>'+order.map(j=>btn([a,b,c][j],'pick-'+j,'option '+(selected&&j===0?'right':pick===j?'wrong':''))).join('')+
  (selected?`<div role="status"><b>${pick===0?'✓ Correcte.':'Resposta correcta · «'+a+'».'}</b> ${why}</div>`:'')} </section></div>
+ <section class="workshopBar"><div><b>Taller opcional · ${workshop[m][1]} min</b><p>${workshop[m][0]}</p></div>${btn('Treballa el cas d’en Pol','workshop',selected&&pick===0?'gold':'soft')}</section>
  ${actions(go('← Torna a la teoria',path(m,4),'soft'),btn(selected&&pick!==0?'Torna-ho a provar amb un cas nou':'Un altre cas','another',selected&&pick!==0?'primary':'soft')+go('Ves al qüestionari →',path(m,'start'),!selected||pick!==0?'soft':'primary'))}`
 }
 const rules=()=>m===6?'Resol dos blocs de cinc preguntes. A cada bloc calen quatre encerts i encertar les dues preguntes imprescindibles.':'Cal encertar almenys quatre preguntes de cinc, incloses les dues imprescindibles.';
 function start(){
- return `<div class="grid hero"><div>${tag('Abans de la prova')}<h1>Com funciona la prova?</h1><p>${rules()}</p><ol><li>Cada pregunta presenta una situació. Tria què faries o identifica el cas que justifica la resposta indicada.</li><li>En una associació, cal encertar les dues parts per obtenir el punt.</li><li>Pots tornar enrere fins que premis «Corregeix». Si repeteixes la prova, cada pregunta tindrà altres situacions i opcions.</li></ol>${actions(go('← Pràctica',path(m,5),'soft'),go(saved.tests[m]?'Reprèn la prova':'Comença la prova →',path(m,'q')))}</div>${art('llibreta','')}</div>`
+ return `<div class="grid hero"><div>${tag('Abans de la prova')}<h1>Com funciona la prova?</h1><p>${rules()}</p><ol>${m===6&&(!saved.tests[m]||saved.tests[m].items[0].dossier)?"<li>Al bloc A prepares una activitat. Al B revises un lliurament. Cada bloc manté el context durant cinc preguntes. Les situacions són independents.</li>":""}<li>Cada pregunta presenta una situació. Tria què faries o identifica el cas que justifica la resposta indicada.</li><li>En una associació, cal encertar les dues parts per obtenir el punt.</li><li>Pots tornar enrere fins que premis «Corregeix». Si repeteixes la prova, cada pregunta tindrà altres situacions i opcions.</li></ol>${actions(go('← Pràctica',path(m,5),'soft'),go(saved.tests[m]?'Reprèn la prova':'Comença la prova →',path(m,'q')))}</div>${art('llibreta','')}</div>`
 }
 const rich=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const question=(i,k,series=0)=>pools[i+Math.floor(k/5)][k%5][series];
@@ -182,26 +184,28 @@ function freshFamily(k){
  return series
 }
 function createTest(){
+ const files=m===6?[freshFamily(0),freshFamily(5)]:null;
  const formats=[draw('format'+m),draw('formatB'+m)];
  const items=Array.from({length:m===6?10:5},(_,k)=>{
-  const series=freshFamily(k),v=draw('focus-'+m+'-'+k+'-'+series),type=k%5<2?k%5:2+((k%5-2+formats[Math.floor(k/5)])%3), target=[v];
+  const series=files?files[Math.floor(k/5)]:freshFamily(k),v=draw('focus-'+m+'-'+k+'-'+series),type=k%5<2?k%5:2+((k%5-2+formats[Math.floor(k/5)])%3), target=[v];
   if(type===2)target.push((v+1+Math.floor(Math.random()*2))%3);
-  return {series,target,order:shuffle(),answers:[],inverse:type===3}
+  return {dossier:!!files,series,target,order:shuffle(),answers:[],inverse:type===3}
  });
  saved.tests[m]={k:0,items};save()
 }
 function parts(i,k,item){
- const q=question(i,k,item.series);
- return {ask:q.ask,reason:q.reason,examples:item.inverse?q.choices:q.situations,options:item.inverse?q.situations:q.choices}
+ const file=item.dossier?finalFiles[3*Math.floor(k/5)+item.series]:null;
+ const q=file?file.rows[k%5]:question(i,k,item.series);
+ return {file,ask:q.ask,reason:q.reason,examples:item.inverse?q.choices:q.situations,options:item.inverse?q.situations:q.choices}
 }
 const answered=o=>o.target.every((v,j)=>o.answers[j]!=null);
 const ok=o=>o.target.every((v,j)=>o.answers[j]===v);
 function quiz(){
  if(!saved.tests[m])createTest();
- const {k,items}=saved.tests[m],o=items[k],{ask,examples,options}=parts(m,k,o),pair=o.target.length===2;
+ const {k,items}=saved.tests[m],o=items[k],{file,ask,examples,options}=parts(m,k,o),pair=o.target.length===2;
  const prompt=o.inverse?'Aquesta vegada ja tens una resposta. Tria el cas que la justifica.':pair?'Selecciona una resposta per a cada cas. Cal encertar totes dues per obtenir el punt.':'Llegeix la situació i tria una sola opció.';
  return `${tag('Qüestionari · '+(m===6?(k<5?'Bloc A · ':'Bloc B · '):'')+'Pregunta '+(k+1)+' de '+items.length+(k%5<2?' · Imprescindible':''))}
- <h1 class="quiztitle">${o.inverse?'A quina situació correspon la resposta?':pair?'Relaciona els dos casos amb les opcions':['Abans de donar la resposta per bona','Qui ha fet què en aquesta tasca?','Com s’aplica la consigna del centre?','Quina evidència necessites?','Com interpretes les dades de Traces?','Quina actuació és adequada?','Porta el criteri a una situació nova'][m]}</h1><p class="instruction">${prompt}</p><div class="grid learn"><section class="panel stack">${o.inverse?'<h3>Pregunta original</h3><p>'+ask+'</p>':''}
+ <h1 class="quiztitle">${file?file.name:o.inverse?'A quina situació correspon la resposta?':pair?'Relaciona els dos casos amb les opcions':['Abans de donar la resposta per bona','Qui ha fet què en aquesta tasca?','Com s’aplica la consigna del centre?','Quina evidència necessites?','Com interpretes les dades de Traces?','Quina actuació és adequada?','Porta el criteri a una situació nova'][m]}</h1><p class="instruction">${prompt}</p><div class="grid learn"><section class="panel stack">${file?`<p class="caseBrief"><b>Context</b> · ${file.context}</p>`:""}${o.inverse?'<h3>Pregunta original</h3><p>'+ask+'</p>':''}
  ${o.target.map((v,j)=>`<p><b>${o.inverse?'Resposta':pair?'Cas '+(j+1):'Situació'}</b> · ${rich(examples[v])}</p>`).join('')}${o.inverse?'':'<h3 class="focus">'+ask+'</h3>'}</section>
  <section class="panel stack">${pair?o.target.map((v,j)=>`<label>Cas ${j+1}<select class="match" data-part="${j}"><option value="">Tria una resposta</option>${o.order.map(r=>`<option value="${r}" ${o.answers[j]===r?'selected':''}>${options[r]}</option>`).join('')}</select><small class="fullchoice">${options[o.answers[j]]||""}</small></label>`).join(''):o.order.map((r,j)=>`<button class="option" aria-pressed="${o.answers[0]===r}" data-action="answer-${r}"><b>${'ABC'[j]}</b> ${rich(options[r])}</button>`).join('')}</section></div>
  ${actions(k?btn('← Anterior','prev','soft'):go('← Instruccions',path(m,'start'),'soft'),btn('Consulta la teoria','notes','soft')+`<button class="primary" data-action="next" ${answered(o)?'':'disabled'}>${k===items.length-1?'Corregeix':'Següent →'}</button>`)}`
@@ -215,17 +219,42 @@ function grade(){
  saved.reviews[m]={items,blocks,pass,unlock};
  delete saved.tests[m];save();location.hash=path(m,'result')
 }
+function reviewLesson(k,o){
+ const indices=[
+ [[2,2,2],[1,1,1],[4,4,4],[0,1,1],[4,4,3]],
+ [[0,0,0],[3,3,2],[2,1,1],[2,2,2],[0,0,0]],
+ [[1,1,2],[3,3,3],[2,2,2],[0,0,0],[4,4,4]],
+ [[0,0,0],[2,2,2],[1,1,1],[3,3,3],[4,4,3]],
+ [[2,1,2],[0,0,2],[3,3,3],[4,4,4],[0,0,0]],
+ [[0,0,0],[2,2,2],[3,3,3],[4,4,4],[3,3,3]],
+ [[2,2,2],[3,3,3],[4,4,4],[0,0,0],[1,1,1]],
+ [[4,4,4],[4,4,4],[0,0,0],[4,4,4],[4,4,4]]
+ ];
+ const target=indices[m+Math.floor(k/5)][k%5][o.series??0];
+ if(o.dossier)return [1,4,o.target[0]===0?2:3,1,3,2,1,3,3,4][k];
+ return target
+}
+const reviewModule=(k,o)=>o.dossier?[2,0,1,0,3,4,5,3,5,5][k]:m;
+function reinforcement(k,o){
+ const s=reviewLesson(k,o),[h,t,how,answer,ask,,area,scene,q,rows,key]=lessons[reviewModule(k,o)][s];
+ return `<details class="reinforce"><summary>Practica abans de repetir · ${h}</summary>
+ <p><b>Recorda</b> · ${how}</p><p><b>Un altre cas</b> · ${scene}</p><p>${q}</p>
+ <details><summary>Contrasta la teva decisió</summary><p>${answer}</p><p>${ask}</p><p>${key}</p></details></details>`
+}
 function result(){
  const {items,blocks,pass,unlock}=saved.reviews[m];
+ const mistakes=items.map((o,k)=>ok(o)?-1:k).filter(k=>k>=0);
+ const priority=mistakes.find(k=>k%5<2)??mistakes[0];
  const next=unlock&&m<6&&saved.done===m+1,complete=m===6&&pass;
  const headline=complete?'✓ Has completat els set mòduls':pass?'✓ Mòdul '+(m+1)+' superat':saved.done>m?'Repassa els errors · Conserves el mòdul superat':'Encara falta un pas';
  return `${tag('Resultat')}<h1>${headline}</h1>${strip()}
  <div class="panel stack"><h3>${blocks.map((b,j)=>(blocks.length===2?'Bloc '+'AB'[j]+' · ':'')+b.n+'/5 encerts · '+b.critical+'/2 imprescindibles').join(' &nbsp; / &nbsp; ')}</h3>
  <p>${next?'Has desbloquejat el mòdul '+(m+2)+' · '+modules[m+1]+'.':complete?'Ja pots repassar qualsevol mòdul des de l’índex. Aquesta versió de pràctica no emet certificats.':pass?'Pots tornar a l’índex per seguir treballant.':rules()+' Obre les correccions i revisa la teoria abans de tornar-hi.'}</p>
- ${actions(go('← Repassa la teoria',path(m),'soft'),(pass?btn('Torna a practicar','retry','soft'):'')+(pass?go(next?'Comença el mòdul '+(m+2)+' →':'Torna a l’índex',next?path(m+1):'index'):btn('Nova prova amb altres casos →','retry')))}</div>
+ ${priority!=null?'<div><b>Comença per la pregunta '+(priority+1)+(priority%5<2?' · Imprescindible':'')+'</b><p>'+parts(m,priority,items[priority]).reason+'</p>'+reinforcement(priority,items[priority])+'</div>':''}
+ ${actions(go('← Repassa la teoria',path(priority==null?m:reviewModule(priority,items[priority]),priority==null?0:reviewLesson(priority,items[priority])),'soft'),(pass?btn('Torna a practicar','retry','soft'):'')+(pass?go(next?'Comença el mòdul '+(m+2)+' →':'Torna a l’índex',next?path(m+1):'index'):btn('Nova prova amb altres casos →','retry')))}</div>
  <h3 class="review">Revisa les respostes</h3>${items.map((o,k)=>{
- const {ask,examples,options,reason}=parts(m,k,o);
- return `<details ${ok(o)?'':'open'}><summary>${ok(o)?'✓':'Cal revisar'} · ${k+1}. ${ask} ${k%5<2?'(imprescindible)':''}</summary>${o.target.map((v,j)=>`<p>${rich(examples[v])}</p>${o.answers[j]===v?'':'<p>Has triat · '+rich(options[o.answers[j]])+'</p>'}<p><b>Solució · ${rich(options[v])}</b></p>`).join('')}<p>${reason}</p>${go('Repassa aquesta idea →',path(m,[[2,1,4,0,4],[0,3,2,3,0],[1,3,2,0,4],[0,2,1,3,4],[1,2,3,4,0],[1,2,3,4,0],[2,3,4,0,1],[4,4,0,4,4]][m+Math.floor(k/5)][k%5]),'soft')}</details>`
+ const {file,ask,examples,options,reason}=parts(m,k,o);
+ return `<details ${ok(o)?'':'open'}><summary>${ok(o)?'✓':'Cal revisar'} · ${k+1}. ${ask} ${k%5<2?'(imprescindible)':''}</summary>${file?`<p><b>${file.name}</b> · ${file.context}</p>`:""}${o.target.map((v,j)=>`<p>${rich(examples[v])}</p>${o.answers[j]===v?'':'<p>Has triat · '+rich(options[o.answers[j]])+'</p>'}<p><b>Solució · ${rich(options[v])}</b></p>`).join('')}<p>${reason}</p>${!ok(o)&&priority!==k?reinforcement(k,o):''}${go('Repassa aquesta idea →',path(reviewModule(k,o),reviewLesson(k,o)),'soft')}</details>`
  }).join('')}`
 }
 function render(){
@@ -282,6 +311,14 @@ document.addEventListener('click',e=>{
  case 'zoom':el.textContent=$('.poster').classList.toggle('zoomed')?'Redueix la imatge':'Amplia la imatge';break;
  case 'atlas':atlasView(+n);break;
  case 'creation':disclosure();break;
+ case 'pairLevels':{
+  const nums=[2*n-2,2*n-1];
+  modal('Què canvia entre els nivells '+nums.join(' i ')+ '?',`<div class="atlas"><p>${['','Compara una creació sense IA amb una reformulació que manté totes les idees.','Compara rebre un pla per començar amb rebre contingut que es reconstrueix després.','Compara desenvolupar contingut conjuntament amb validar una peça que ha creat la IA.'][n]}</p><div class="grid examples">${nums.map(i=>`<div><h3>${i} · ${atlas[i][0]}</h3><p><b>Docent</b> · ${atlas[i][2]}</p><p><b>Alumnat</b> · ${atlas[i][3]}</p><p>${btn('Aprofundeix en el '+i,'atlas-'+i,'soft')}</p></div>`).join('')}</div>${btn('Posa a prova els sis nivells','drill')}${cite}</div>`);break
+ }
+ case 'entryCase':entryCase();break;
+ case 'baseline':baseline(+n);break;
+ case 'workshop':workshopView();break;
+ case 'closeWorkshop':dialog.close();break;
  case 'classUse':classUse();break;
  case 'moduleTools':moduleTools();break;
  case 'library':modal('Recursos per a l’aula','<div class="stack">'+btn('Infografia original del MIAE','poster')+btn('Practica els sis nivells','drill')+btn('Sis fitxes per a docents i alumnes','atlas-0')+btn('MIAE i permisos del centre','levels')+btn('12 fitxes de Metaceval','materials')+source+'</div>');break;
