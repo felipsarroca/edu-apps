@@ -11,15 +11,6 @@ const refs=[
 ];
 const linkOut=(label,url)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 const cite=`<p class="citation">De Haro, J. J. (2026). <i>Marco para la integración de la IA generativa en las tareas educativas (MIAE)</i>, v. 2.1. ${linkOut('Zenodo','https://doi.org/10.5281/zenodo.22647408')} · ${linkOut('CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/deed.ca')}. Exemples i esquemes adaptats al centre.</p>`;
-const maps=[
- ['Afirmació|Prova externa|Decisió','Font|Què acredita?|Què falta?','Necessitat|Cas inventat|Revisió','Objectiu|Límits|Format','Fidelitat|Biaixos|Exigència'],
- ['Persona|Component|Procés','Idees pròpies|Canvi de forma?|0 o 1','Pla o text?|Qui desenvolupa?|2 o 3','Diàleg|Aportacions|4 o 5','Ús real|Permís escrit|Contrast'],
- ['Criteri|Ajuda possible|Límit','Sense IA|Correcció|Pista','Esborrany|Assaig|Peça final','Curs|Autorització|Alternativa','Permís|Acció pròpia|Evidència'],
- ['Objectiu|Punt cec|Comprovació','Mètode|Evidència|Instrument','Recurs|Resistència|Condicions','Mateix criteri|Dada nova|Justificació','Producte|Procés|Transferència'],
- ['Accés|Fiabilitat|Lectura','Temps actiu|Pauses|Context','Inserció|Fragment|Procedència?','Comptes|Intervencions|Altres tasques','Grup|Document|Pregunta'],
- ['Fet|Hipòtesi|Contrast','Escolta|Reconstrucció|Acord','Barrera|Suport|Mateix criteri','Permís|Comprensió|Resposta','Encàrrec|Fet contrastat|Pas següent'],
- ['Objectiu|Variable|Decisió','Mostra|Atura|Pregunta','Pista|Intent propi|Revisió','Funció|Via en paper|Mateix repte','Component|Evidència|Decisió']
-];
 const atlas=[
  ['La persona crea','Fonts i apunts|Elaboració pròpia|Producte propi','Prepares una pauta d’observació amb els criteris del departament, sense cap eina generativa.','Interpretes amb el llibre i els apunts una imatge que ha generat el professor. La teva interpretació és 0.','Si el xat t’ha suggerit el fil que realment segueixes, revisa el nivell 2.','Quina font vas consultar i com et va ajudar a decidir?'],
  ['La IA reformula','Idees completes|Canvi d’expressió|Mateix contingut','Escrius totes les observacions sobre un exemple fictici. L’eina només en simplifica la sintaxi.','Escrius la crítica i en demanes una traducció fidel. Repasses si se n’ha mantingut el sentit.','Si la IA introdueix una causa nova que incorpores, ja no és només reformulació. Comprova també el permís de traduir.','Què deia la versió inicial i quina idea nova hi ha ara?'],
@@ -29,10 +20,6 @@ const atlas=[
  ['La persona supervisa','Persona fixa requisits|IA desenvolupa|Persona valida','Indiques curs, tema i durada. El xat crea tota la fitxa. En comproves els resultats i l’acceptes amb petits retocs.','Descrius una escena. L’eina crea la portada completa i tu la revises i l’etiquetes. El comentari que en facis té nivell propi.','Una petició detallada no demostra cocreació. Si ja havies donat tot el contingut i només canvia la forma, revisa el nivell 1.','Què ha construït l’eina que no estava ja desenvolupat a les instruccions?']
 ];
 const flow=sequence=>'<div class="flow">'+sequence.split('|').map(t=>'<span>'+t+'</span>').join('')+'</div>';
-function mapFor(i,j){
- const nums=[[0,1,2,3,4,5],[0,1],[2,3],[4,5],[1,4]][j];
- return `<div class="mapline">${flow(maps[i][j])}<div class="tools">${i===1?nums.map(n=>btn('MIAE '+n,'atlas-'+n,'soft')).join(''):linkOut(...refs[i])}</div></div>`
-}
 function atlasView(i){
  const [title,stages,teacher,student,limit,check]=atlas[i];
  modal('Els sis nivells del MIAE',`<div class="atlas"><div class="tabs row">${atlas.map((a,j)=>btn(j+' · '+levels[j][0],'atlas-'+j,i===j?'gold':'soft')).join('')}</div>

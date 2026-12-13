@@ -8,6 +8,14 @@ Les proves combinen selecció, associació i identificació inversa. Els 40 crit
 
 **Límits.** Els resultats locals i les solucions públiques serveixen per practicar. El tauler a «Sobre la mostra» és fictici. Queden pendents el registre corporatiu, la validació privada, el seguiment real i els historials de Google. El guió de producció descriu el curs previst i les tres hores són una estimació.
 
+## Com llegir una pantalla
+
+Entra pel mòdul 1. Cada explicació presenta un cas d’aula amb les dades necessàries i una pregunta concreta. La teoria explica el criteri i el procediment. L’exemple resolt mostra com justificar la decisió. A la teoria només cal llegir. La variant del cas és opcional i inclou una orientació docent. Els recursos generals del mòdul es consulten per separat.
+
+A Història, obre la segona explicació del mòdul 1 i prem «Explora quatre fonts». Es tracta d’una simulació amb documents ficticis. Permet comparar una previsió d’obertura amb evidències d’activitat i una crònica sobre el primer dia de producció.
+
+La pràctica sense nota comença després de les cinc explicacions. Ofereix correcció immediata. El qüestionari arriba després, amb instruccions de puntuació i possibilitat de consultar el cas complet durant la prova.
+
 ## La meva carpeta
 
 Tria una de les dotze matèries, el curs i el permís del centre. Pots canviar l’encàrrec, el criteri, l’alternativa i la pregunta de comprovació. La pestanya Alumnat permet copiar el text per a Classroom. La pestanya Pauta docent mostra indicadors, una activitat de cinc minuts i una guia de conversa. Es poden descarregar per separat en text editable. No hi introdueixis dades personals.

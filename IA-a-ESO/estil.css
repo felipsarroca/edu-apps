@@ -154,3 +154,67 @@ footer .credit{padding:0;margin:0;text-decoration:underline;color:var(--teal);fo
  .pilotTable thead{display:none}.pilotTable tbody,.pilotTable tr{display:block}.pilotTable tr{padding:.75rem 0;border-bottom:1px solid var(--line)}
  .pilotTable td{display:inline-block;font-size:.86rem;border:none;margin-right:.45rem}.pilotTable td:first-child{display:block;overflow-wrap:anywhere;font-weight:650;font-size:1rem}
 }
+
+/* Lectures guiades */
+.reading{display:grid;gap:.8rem}
+.readhead .eyebrow{margin-bottom:.28rem}.readhead h1{font-size:2rem;text-wrap:pretty}
+.readhead>div:first-child{flex:1}
+.reading .scene{display:grid;grid-template-columns:1fr 15rem;background:#fff2d6;border-radius:1rem}
+.reading .scene div{padding:1rem 1.35rem}
+.reading h2,.reading h3{font:700 1.1rem/1.3 'Segoe UI',sans-serif;letter-spacing:0;margin:0 0 .36rem;color:var(--teal)}
+.reading .scene h2{color:#883823;font-size:.95rem}
+.reading .scene .art{height:100%;min-height:0;max-height:12rem;object-position:8% 45%}
+.reading .focus{font-weight:700;margin-top:.48rem;color:#153a39}
+.reasoning{gap:1rem}.reasoning .panel{padding:1.04rem 1.35rem}
+.reasoning p+h3{margin-top:.75rem}
+.reasoning .solved{border-top:.25rem solid var(--teal);padding-top:.79rem}
+.evidence{margin:.5rem 0 .68rem;display:grid;gap:.2rem;font-size:.92rem}
+.evidence div{display:grid;grid-template-columns:40% 1fr}
+.evidence dt,.evidence dd{margin:0;padding:.24rem .56rem}
+.evidence dt{background:#dceee7;font-weight:650;color:var(--teal);border-radius:.32rem 0 0 .32rem}
+.evidence dd{background:#f2f6f3;border-radius:0 .32rem .32rem 0}
+.readtools{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.readtools button{padding:.44rem .75rem;font-size:.9rem}.readtools .row{gap:.5rem}
+.reading .controls{margin-top:0;border-top:1px solid var(--line);padding-top:.65rem}
+.instruction{color:var(--teal);font-weight:600;max-width:none}
+@media(min-width:861px) and (max-height:800px){
+ .reading{gap:.6rem;font-size:.97rem}.reading .scene div,.reasoning .panel{padding:.78rem 1.1rem}
+ .reasoning .solved{padding-top:.53rem}.reading .evidence{margin:.32rem 0 .5rem}
+ .reading .scene .art{max-height:10.5rem}.reading .controls{padding-top:.5rem}
+}
+@media(min-width:861px) and (max-height:610px){
+ .reading{font-size:14px;gap:.43rem}.reading .scene div,.reasoning .panel{padding:.5rem .85rem}
+ .reading .scene .art{max-height:9.4rem}.reading .scene{grid-template-columns:1fr 12rem}
+ .reading h1{font-size:1.65rem}.reading h2,.reading h3{font-size:1rem;margin-bottom:.24rem}.reasoning p+h3{margin-top:.4rem}
+ .reading .evidence dt,.reading .evidence dd{padding:.14rem .5rem}.reading .controls{padding-top:.38rem}
+}
+@media(max-width:860px){
+ .readhead>div:first-child{flex:1 0 100%}.reading .scene{grid-template-columns:1fr}.reading .scene .art{height:8rem;max-height:none;grid-row:1}
+ .reading .scene div,.reasoning .panel{padding:1rem}.reading .steps{margin:0}
+ .reading .readhead{gap:.6rem}.reading .readhead h1{font-size:1.75rem}
+ .reading .controls .primary{order:-1;flex-basis:100%}.readtools .row,.readtools button{flex:auto}
+ .evidence div{grid-template-columns:minmax(0,40%) minmax(0,1fr);overflow-wrap:anywhere}
+}
+
+
+.reading .scene p{max-width:90ch}.reading .readtools{gap:.65rem}
+.reading .readtools .row{justify-content:center}.readtools .btn{font-size:.94rem}
+.reading .scene{align-items:stretch}.reading .scene .art{max-height:none;min-height:100%;height:0;align-self:stretch}
+body:has(.reading) footer{position:static}body:has(.reading){padding-bottom:0}
+@media(min-width:861px) and (max-height:610px){
+ .reading .readhead{gap:.45rem}.readhead .eyebrow{font-size:.75rem}.reading .scene div{padding:.44rem .82rem}
+ .readtools .btn,.readtools button{padding:.45rem .65rem}
+}
+@media(max-width:860px){
+ .reading .scene .art{height:8rem;min-height:0}.reading .readtools .row{order:3;flex:1 0 100%}
+ .reading .readtools .btn{font-size:.89rem;padding:.65rem}
+}
+
+@media(min-width:861px) and (max-height:510px){
+ .reading{line-height:1.32;gap:.33rem}.reading .scene{grid-template-columns:1fr 10rem}
+ .reading .scene div,.reasoning .panel{padding:.44rem .74rem}.reading .focus{margin-top:.25rem}
+ .reading .evidence{font-size:.92rem;line-height:1.23;gap:.11rem}.reading .reasoning{gap:.65rem}
+ .reading h1{font-size:1.5rem}.reading .readhead .eyebrow{margin-bottom:.12rem}
+ .reading .readtools{gap:.24rem}.reading .readtools button,.reading .readtools .btn{padding:.38rem .55rem}
+}
+.quiztitle+.instruction{margin-top:.55rem}

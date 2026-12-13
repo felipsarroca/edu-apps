@@ -1,4 +1,4 @@
-﻿const practices=[
+const practices=[
  [
  ['Canvia la base','Unes vambes de {n} € pugen un 20 % i després baixen un 20 %. Quin és el preu final?','{a} €','{n} €','{b} €','El segon percentatge s’aplica a {b} €. La rebaixa és més gran que l’increment inicial.'],
  ['La fotografia','Una foto de {y} mostra una estació ja en ús. Un xat afirma que es va inaugurar aquell mateix any. Què pots sostenir?','Funcionava aquell any. Em falta la data d’obertura.','La data de la foto confirma l’any d’inauguració.','Cal descartar la foto perquè no és l’acta inaugural.','Una font pot aportar una dada fiable i deixar oberta la pregunta principal.'],
@@ -19,12 +19,12 @@
  [
  ['La llibreta','En Pol porta l’esborrany propi d’una redacció enganxada al document. Quin pas aporta més informació?','Demanar-li com va triar un exemple i escoltar la justificació.','Exigir la reproducció literal del paràgraf sense mirar.','Demanar-li que obri el seu compte personal davant del grup.','Una justificació vinculada al criteri permet contrastar l’explicació respectant la privadesa.'],
  ['El grup','L’historial mostra que una alumna ha escrit molt poc. Afirma que ha comprovat les fonts. Què li preguntes?','Quina font vas descartar i per quin motiu?','Per què no tens el mateix percentatge que els altres?','Pots copiar ara un fragment perquè hi consti el teu nom?','Comprovar una font és una aportació intel·lectual que pot no aparèixer al registre.'],
- ['Una família demana explicacions','L’activitat demanava justificar dues dades. Només se n’ha pogut aclarir una. Quin missatge enviaries?','Hem aclarit la primera dada. Demà podrà justificar la segona amb una taula.','El percentatge és massa alt. Esperem una explicació de casa.','En altres grups això no passa. Caldrà repetir tota la tasca.','Comunica la consigna, el fet comprovat i una actuació proporcionada.']
+ ['Una família demana explicacions','La família demana com ha anat la revisió d’un informe de laboratori. Calia justificar dues dades i l’alumne n’ha pogut explicar una. Has previst revisar l’altra demà. Quin missatge enviaries?','Hem aclarit la primera dada. Demà podrà justificar la segona amb una taula.','El percentatge és massa alt. Esperem una explicació de casa.','En altres grups això no passa. Caldrà repetir tota la tasca.','Comunica la consigna, el fet comprovat i una actuació proporcionada.']
  ],
  [
- ['La pista massa bona','El xat projectat ja ha revelat la solució. Com comproves si el grup ha après el procés?','Canvio una dada i demano una predicció individual justificada.','Faig que tothom copiï la solució amb altres paraules.','Pregunto qui ha entès el resultat i compto les mans.','Canviar una condició obliga a tornar a decidir.'],
- ['Canvi de públic','Una exposició preparada està memoritzada. Avalues si es pot adaptar al públic. Què proposes?','Que expliquin una idea a un grup més petit amb un exemple nou.','Que recitin el mateix text més lentament.','Que indiquin quantes vegades han practicat el guió.','La nova audiència permet observar si la persona adapta el discurs.'],
- ['Un tall de xarxa','A 2n havies preparat un assaig amb preguntes projectades. Ha fallat Internet. Com mantens el criteri?','Reparteixo preguntes en paper i mantinc la defensa en parelles.','Substitueixo la defensa per un resum del tema.','Demano que obrin un compte personal quan arribin a casa.','Canvia el suport, mantén l’actuació i la mateixa nota màxima.']
+ ['La pista massa bona','A Matemàtiques projectes una pista per comparar dues tarifes. El xat ja ha calculat els imports i ha triat la més econòmica. Com comproves si cada alumne sap prendre la decisió?','Canvio una dada i demano una predicció individual justificada.','Faig que tothom copiï la solució amb altres paraules.','Pregunto qui ha entès el resultat i compto les mans.','Canviar una condició obliga a tornar a decidir.'],
+ ['Canvi de públic','A 4t, un grup explica el canvi climàtic amb un guió après de memòria. Vols saber si pot adaptar el discurs a una classe de 1r. Què proposes?','Que expliquin una idea a alumnat de 1r amb un exemple proper.','Que recitin el mateix text més lentament.','Que indiquin quantes vegades han practicat el guió.','La nova audiència permet observar si la persona adapta el discurs.'],
+ ['Un tall de xarxa','A 2n vols que cada alumne defensi oralment el seu projecte davant una objecció imprevista. Ha fallat la connexió i no pots projectar les preguntes del xat. Com mantens el criteri?','Reparteixo preguntes en paper i mantinc la defensa en parelles.','Substitueixo la defensa per un resum del tema.','Demano que obrin un compte personal quan arribin a casa.','Canvia el suport, mantén l’actuació i la mateixa nota màxima.']
  ]
 ];
 const traceCases=[
@@ -37,7 +37,7 @@ const traceCases=[
 
 // Casos guiats addicionals, separats dels qüestionaris.
 practices[0].push(
- ['Dues notícies','Un xat afirma que la biblioteca ha doblat els préstecs. Han passat de 80 a 120. Què diries?','Han augmentat un 50 %.','Han augmentat un 40 %.','S’han doblat perquè hi ha 40 préstecs més.','L’augment és de 40 sobre una base de 80. Per doblar-se caldria arribar a 160.'],
+ ['Els préstecs de la biblioteca','Un xat afirma que la biblioteca ha doblat els préstecs. Han passat de 80 a 120. Què diries?','Han augmentat un 50 %.','Han augmentat un 40 %.','S’han doblat perquè hi ha 40 préstecs més.','L’augment és de 40 sobre una base de 80. Per doblar-se caldria arribar a 160.'],
  ['La citació','La IA aporta títol, pàgina i cometes. El llibre existeix. Ja pots imprimir la cita?','Cal verificar la pàgina i el context en aquella edició.','El títol real confirma tot el fragment.','Amb un segon xat que ho confirmi n’hi ha prou.','L’existència del llibre no acredita les paraules atribuïdes.'],
  ['El resum massa útil','Avalues si l’alumne dedueix la causa d’una migració. El resum adaptat ja la revela. Què canvies?','Mantinc els indicis i retiro la conclusió.','Demano que subratlli la causa que ja apareix escrita.','Conservo la conclusió i escurço el text.','La inferència ha de continuar en mans de l’alumne.']);
 practices[1].push(...[

@@ -33,7 +33,7 @@ function home(){
  const d=saved.done, started=d||saved.place[0]!=null;
  return `<div class="grid hero"><div>${caption('Formació docent · ESO · 3 hores')}<h1>Com puc saber què ha après l’alumne?</h1>
  <p>Un alumne ha enganxat bona part del treball. Abans de decidir què fer, aprendràs a revisar la consigna, interpretar les traces i comprovar què sap explicar.</p>
- <ol><li>Llegeix cinc idees amb exemples.</li><li>Practica amb un cas guiat.</li><li>Supera la prova per obrir el mòdul següent.</li></ol>
+ <ol><li>Segueix cinc explicacions amb casos resolts.</li><li>Practica amb un cas guiat.</li><li>Supera la prova per obrir el mòdul següent.</li></ol>
  ${go(d===7?'Repassa la formació':started?'Continua el mòdul '+(d+1)+' →':'Comença el mòdul 1 →',d===7?'index':resume(d))}
  <div><small>Prototip · ${local?'El progrés es desa en aquest navegador.':'El progrés dura fins que tanquis la pàgina.'}</small></div></div>${art('pol','Un alumne treballa a l’aula')}</div>`
 }
@@ -56,14 +56,47 @@ function resource(i){
  <h3>${method} · ${time} min</h3><p>${task}</p><p><b>Material</b> · ${paper}</p><p><b>Pregunta</b> · ${q}</p><p><b>Què observes?</b> ${ev}</p>${source}`);
  $('#sub').onchange=e=>{resource(+e.target.value);$('#sub').focus()}
 }
+function evidence(rows){
+ return '<dl class="evidence">'+rows.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')+'</dl>'
+}
+function archiveCase(){
+ const docs=[
+  ['1912 · Anunci','«La nova fàbrica obrirà aviat les portes.»','És un projecte anunciat, no la confirmació que s’hagi inaugurat. Si es tracta de la mateixa fàbrica, revisa especialment la data de 1910.'],
+  ['1915 · Factura','«Fàbrica del barri. Factura per la venda de dotze peces de teixit.»','Pots afirmar que la fàbrica facturava el 1915. Aquesta factura no diu si va ser la primera venda.'],
+  ['1920 · Fotografia','El catàleg data la imatge el 1920. S’hi veuen els telers en marxa.','Hi havia activitat el 1920. La fotografia no situa el primer dia de funcionament.'],
+  ['1913 · Crònica','«Ahir, 7 de maig de 1913, la fàbrica del barri va començar a produir teixits per primera vegada.»','Si verifiques el diari i que es refereix a la mateixa fàbrica, tens evidència directa de l’inici de la producció. Escriu «Segons la crònica, va començar a produir el 7 de maig de 1913». Això no data necessàriament la fundació de l’empresa.']
+ ];
+ modal('Quan va començar a produir?',`<div class="stack"><p><b>Simulació amb documents ficticis.</b> El xat afirma que la fàbrica va obrir el 1910. A la factura i la fotografia del cas inicial hi afegim dues fonts noves.</p><p>Obre cada document. Abans de llegir el comentari, pensa si el document permet datar l’inici de la producció.</p><div>${docs.map(([name,quote,reason])=>`<details><summary>${name}</summary><p class="tip">${quote}</p><details><summary>Què puc afirmar?</summary><p>${reason}</p></details></details>`).join('')}</div><small>Proposta opcional per comentar a classe. No té puntuació.</small></div>`)
+}
+function classUse(){
+ if(m===0&&+step===1)return archiveCase();
+ const [,,,,task,,area,scene,,,hint]=lessons[m][+step];
+ modal('Una variant del mateix cas',`<div class="stack"><b>${area} · Proposta opcional</b><p>${scene}</p>
+ <section class="tip"><h3>Pregunta per aprofundir</h3><p>${task}</p></section>
+ <h3>Orientació per al docent</h3><p>${hint}</p></div>`)
+}
+function moduleTools(){
+ const [label,url]=refs[m];
+ const levelLinks=m===1?'<div class="row">'+[[0,1,2,3,4,5],[0,1],[2,3],[4,5],[1,4]][+step].map(n=>btn('MIAE '+n+' · '+levels[n][0],'atlas-'+n,'soft')).join('')+'</div>':'';
+ const extra=[levelLinks+btn('MIAE i permisos del centre','levels','soft')+btn('Practica els sis nivells','drill','soft'),btn('MIAE i permisos del centre','levels','soft'),btn('Obre les 12 fitxes de matèries','materials','soft')][m-1]||'';
+ modal('Recursos del mòdul '+(m+1),`<div class="stack"><p>${outcomes[m]}</p><h3>Material complementari</h3>${btn(m===1?'Infografia dels sis nivells':diagramTitles[m],'diagram-'+m)}${extra}${linkOut(label,url)}</div>`)
+}
 function theory(s){
- const [h,t,how,ex,use,img]=lessons[m][s];
- return `${tag('Teoria '+(s+1)+' de 5')}<div class="row spread"><h1>${h}</h1><div class="steps">${lessons[m].map(([l],i)=>`<a href="#${path(m,i)}" title="${l}" aria-label="Idea ${i+1}" class="btn ${i===s?'gold':'soft'}">${i+1}</a>`).join('')}</div></div>
- <div class="guide"><b>Llegeix el cas i pensa</b> · ${focusQuestions[m][s]}</div>${mapFor(m,s)}
- <div class="grid learn"><section class="panel"><h3>Què cal entendre?</h3><p>${t}</p><h3>Com ho fas?</h3><p>${how}</p></section>
- <section class="panel worked"><button class="illustration" data-action="diagram-${m}">${art(img,'')}<span>${m===1?'Obre la infografia':'Explora l’exemple visual'} ↗</span></button><div><h3>Exemple resolt</h3><p>${ex}</p></div></section></div>
- <div class="tip"><b>Prova-ho a l’aula</b> · ${use}</div>
- ${actions(go(s?'← Idea anterior':'← Índex',s?path(m,s-1):'index','soft'),(m===1||m===2?btn('MIAE i permisos','levels','soft')+(m===1?btn('Practica els sis nivells','drill','soft'):''):m===3?btn('12 fitxes de matèries','materials','soft'):'')+go(s===4?'Practica amb un cas →':'Continua · idea '+(s+2)+' de 5 →',path(m,s+1)))}`
+ const [h,t,how,answer,,img,area,scene,q,rows]=lessons[m][s];
+ const tabs=lessons[m].map(([l],i)=>`<a href="#${path(m,i)}" title="${l}" aria-label="Explicació ${i+1}. ${l}" ${s===i?'aria-current="step"':''} class="btn ${i===s?'gold':'soft'}">${i+1}</a>`).join('');
+ return `<article class="reading">
+  <div class="row spread readhead"><div>${tag('Teoria '+(s+1)+' de 5 · Només lectura')}<h1>${h}</h1></div><div class="steps">${tabs}</div></div>
+  <section class="worked scene"><div><h2>Cas d’aula · ${area}</h2><p>${scene}</p><p class="focus">${q}</p></div>${art(img,'')}</section>
+  <div class="grid reasoning">
+   <section class="panel"><h2>Teoria</h2><p>${t}</p><h3>Com aplicar-la</h3><p>${how}</p></section>
+   <section class="panel solved"><h2>Exemple resolt</h2>${evidence(rows)}<p>${answer}</p></section>
+  </div>
+  <div class="row spread readtools">
+   ${go(s?'← Anterior':'← Índex',s?path(m,s-1):'index','soft')}
+   <div class="row">${btn(m===0&&s===1?'Explora quatre fonts':'Variant del cas','classUse','soft')}${btn(m===1?'Fitxes del MIAE':'Recursos del mòdul','moduleTools','soft')}</div>
+   ${go(s===4?'Pràctica sense nota →':'Continua · teoria '+(s+2)+' de 5 →',path(m,s+1))}
+  </div>
+ </article>`
 }
 function newCase(id){
  const count=m===3?activities.length:m===4?traceCases.length:practices[m].length;
@@ -88,7 +121,8 @@ function newCase(id){
    ['Si la taula està ben presentada.','La llargada de la conclusió final.'],
    ['Si recorda la definició de pulsació.','La intensitat amb què marca el ritme.']
   ];
-  data=[sub+' · '+method,task+' Quina evidència recolliries?',ev,...distractors[i],q+' Aquesta variació permet veure si sap transferir el procediment.']
+  const goals=['distingir una observació d’una interpretació','justificar un tret amb una cita','reconèixer la base de cada percentatge','aïllar variables','relacionar els plecs amb el resultat','distingir ingressos i benefici','adaptar una estratègia de cooperació','justificar una decisió visual','valorar les conseqüències d’un criteri','reformular una petició','revisar una conclusió amb dades','reconèixer una variació rítmica'];
+  data=[sub+' · '+method,'Vols avaluar si cada alumne sap '+goals[i]+'. Proposes aquesta activitat al grup. «'+task+'»',ev,...distractors[i],'Per comprovar si sap aplicar el criteri a una variació, pregunta «'+q+'»']
  }else if(m===4){
   const [name,sub,task,x,y,z,q]=traceCases[i];
   const mode=i%4;
@@ -117,23 +151,23 @@ function exercise(){
    'Document sencer · '+percent+' % enganxat · Un autor',
    ['Busca els dos blocs enganxats.','1 de 2 · L’enunciat ja venia donat. Busca el segon bloc.','2 de 2 · Fixa’t en la frase de la resposta.'][stage],
    '17.02 · Insereix la consigna. 17.03 · Enganxa una frase. 17.04 · Revisa la conclusió.'
-  ][tab]}</div><small>Fragment del document</small><p>${tab===1&&stage===1?'<mark>'+t+'</mark>':t}</p><p>${x} ${tab===1&&stage===2?'<mark>'+y+'</mark>':y} ${z}</p>`;
+  ][tab]}</div><small>Fragment del document</small><p><b>Enunciat · </b>${tab===1&&stage===1?'<mark>'+t+'</mark>':t}</p><p><b>Resposta · </b>${x} ${tab===1&&stage===2?'<mark>'+y+'</mark>':y} ${z}</p>`;
   if(tab!==1)extra+=btn('Obre «Text» →','tab-1');
   else if(stage<2)extra+=btn('Següent enganxat →','insert');
   extra+='<small>Simulació amb dades fictícies · <a target="_blank" rel="noopener" href="https://felipsarroca.github.io/util-apps/Traces/">Obre el web de Traces</a></small>'
  }
  const selected=pick!=null, ready=m!==4||stage===2;
- return `${tag('Pràctica sense nota')}<div class="grid learn"><section class="panel stack"><h1>${h}</h1>
- ${m===3?'<label>Canvia de matèria <select id="subject">'+subjects(i)+'</select></label>':''}${m===4?'':'<p>'+t+'</p>'}${extra}
+ return `${tag('Pràctica sense nota')}<p class="instruction">${selected?'Llegeix la correcció. Pots practicar amb un cas nou o passar a la prova.':m===4?(stage===2?'Ara interpreta el canvi i tria una opció.':'Explora el document simulat i localitza els dos fragments. Després tria una resposta.'):'Ara et toca decidir. Llegeix el cas i tria una resposta. Rebràs una explicació després de la tria.'}</p><div class="grid learn"><section class="panel stack"><h1>${h}</h1>
+ ${m===3?'<label>Canvia de matèria <select id="subject">'+subjects(i)+'</select></label>':''}${m===4?'<p>Revises amb Traces un treball fet en un document de Google.</p>':'<p>'+t+'</p>'}${extra}
  ${m===3?btn('Obre la fitxa de classe','materials','soft'):''}</section>
  <section class="panel stack">${!ready?'<h3>Localitza el canvi</h3><p>1. Consulta «Resum» i «Sessions».</p><p>2. Obre «Text» i prem dues vegades «Següent enganxat».</p><p>3. Distingeix què forma part de la consigna i què s’ha incorporat a la resposta.</p>':
- '<h3>'+(m===4?practice.prompt:'Tria una resposta per veure’n el motiu')+'</h3>'+order.map(j=>btn([a,b,c][j],'pick-'+j,'option '+(selected&&j===0?'right':pick===j?'wrong':''))).join('')+
- (selected?`<div role="status"><b>${pick===0?'✓ Correcte.':'Revisa l’opció marcada en verd.'}</b> ${why}</div>`:'')} </section></div>
- ${actions(go('← Torna a la teoria',path(m,4),'soft'),btn(selected&&pick!==0?'Torna-ho a provar amb un cas nou':'Un altre cas','another',selected&&pick!==0?'primary':'soft')+go('Ves al qüestionari →',path(m,'start'),selected&&pick!==0?'soft':'primary'))}`
+ '<h3>'+(selected?'Correcció del cas':m===4?practice.prompt:m===1?'Tria el nivell del MIAE':m===3?'Què et demostraria que ho ha après?':'Quina opció triaries?')+'</h3>'+order.map(j=>btn([a,b,c][j],'pick-'+j,'option '+(selected&&j===0?'right':pick===j?'wrong':''))).join('')+
+ (selected?`<div role="status"><b>${pick===0?'✓ Correcte.':'Resposta correcta · «'+a+'».'}</b> ${why}</div>`:'')} </section></div>
+ ${actions(go('← Torna a la teoria',path(m,4),'soft'),btn(selected&&pick!==0?'Torna-ho a provar amb un cas nou':'Un altre cas','another',selected&&pick!==0?'primary':'soft')+go('Ves al qüestionari →',path(m,'start'),!selected||pick!==0?'soft':'primary'))}`
 }
 const rules=()=>m===6?'Resol dos blocs de cinc preguntes. A cada bloc calen quatre encerts i encertar les dues preguntes imprescindibles.':'Cal encertar almenys quatre preguntes de cinc, incloses les dues imprescindibles.';
 function start(){
- return `<div class="grid hero"><div>${tag('Abans de la prova')}<h1>Com funciona la prova?</h1><p>${rules()}</p><ol><li>Llegeix el cas i segueix la instrucció.</li><li>En una associació, cal encertar les dues parts per obtenir el punt.</li><li>Pots tornar enrere fins que premis «Corregeix». Si repeteixes la prova, cada pregunta tindrà altres situacions i opcions.</li></ol>${actions(go('← Pràctica',path(m,5),'soft'),go(saved.tests[m]?'Reprèn la prova':'Comença la prova →',path(m,'q')))}</div>${art('llibreta','')}</div>`
+ return `<div class="grid hero"><div>${tag('Abans de la prova')}<h1>Com funciona la prova?</h1><p>${rules()}</p><ol><li>Cada pregunta presenta una situació. Tria què faries o identifica el cas que justifica la resposta indicada.</li><li>En una associació, cal encertar les dues parts per obtenir el punt.</li><li>Pots tornar enrere fins que premis «Corregeix». Si repeteixes la prova, cada pregunta tindrà altres situacions i opcions.</li></ol>${actions(go('← Pràctica',path(m,5),'soft'),go(saved.tests[m]?'Reprèn la prova':'Comença la prova →',path(m,'q')))}</div>${art('llibreta','')}</div>`
 }
 const rich=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const question=(i,k,series=0)=>pools[i+Math.floor(k/5)][k%5][series];
@@ -165,10 +199,10 @@ const ok=o=>o.target.every((v,j)=>o.answers[j]===v);
 function quiz(){
  if(!saved.tests[m])createTest();
  const {k,items}=saved.tests[m],o=items[k],{ask,examples,options}=parts(m,k,o),pair=o.target.length===2;
- const prompt=o.inverse?'Tria el cas que justifica la resposta indicada.':pair?'Assigna una resposta a cada cas.':'Tria una opció i continua.';
- return `${tag((m===6?(k<5?'Bloc A · ':'Bloc B · '):'')+'Pregunta '+(k+1)+' de '+items.length+(k%5<2?' · Imprescindible':''))}
- <h1>${ask}</h1><div class="grid learn"><section class="panel stack"><h3>${prompt}</h3>
- ${o.target.map((v,j)=>`<p><b>${o.inverse?'Resposta':pair?'Cas '+(j+1):'Situació'}</b> · ${rich(examples[v])}</p>`).join('')}</section>
+ const prompt=o.inverse?'Aquesta vegada ja tens una resposta. Tria el cas que la justifica.':pair?'Selecciona una resposta per a cada cas. Cal encertar totes dues per obtenir el punt.':'Llegeix la situació i tria una sola opció.';
+ return `${tag('Qüestionari · '+(m===6?(k<5?'Bloc A · ':'Bloc B · '):'')+'Pregunta '+(k+1)+' de '+items.length+(k%5<2?' · Imprescindible':''))}
+ <h1 class="quiztitle">${o.inverse?'A quina situació correspon la resposta?':pair?'Relaciona els dos casos amb les opcions':['Abans de donar la resposta per bona','Qui ha fet què en aquesta tasca?','Com s’aplica la consigna del centre?','Quina evidència necessites?','Com interpretes les dades de Traces?','Quina actuació és adequada?','Porta el criteri a una situació nova'][m]}</h1><p class="instruction">${prompt}</p><div class="grid learn"><section class="panel stack">${o.inverse?'<h3>Pregunta original</h3><p>'+ask+'</p>':''}
+ ${o.target.map((v,j)=>`<p><b>${o.inverse?'Resposta':pair?'Cas '+(j+1):'Situació'}</b> · ${rich(examples[v])}</p>`).join('')}${o.inverse?'':'<h3 class="focus">'+ask+'</h3>'}</section>
  <section class="panel stack">${pair?o.target.map((v,j)=>`<label>Cas ${j+1}<select class="match" data-part="${j}"><option value="">Tria una resposta</option>${o.order.map(r=>`<option value="${r}" ${o.answers[j]===r?'selected':''}>${options[r]}</option>`).join('')}</select><small class="fullchoice">${options[o.answers[j]]||""}</small></label>`).join(''):o.order.map((r,j)=>`<button class="option" aria-pressed="${o.answers[0]===r}" data-action="answer-${r}"><b>${'ABC'[j]}</b> ${rich(options[r])}</button>`).join('')}</section></div>
  ${actions(k?btn('← Anterior','prev','soft'):go('← Instruccions',path(m,'start'),'soft'),btn('Consulta la teoria','notes','soft')+`<button class="primary" data-action="next" ${answered(o)?'':'disabled'}>${k===items.length-1?'Corregeix':'Següent →'}</button>`)}`
 }
@@ -248,6 +282,8 @@ document.addEventListener('click',e=>{
  case 'zoom':el.textContent=$('.poster').classList.toggle('zoomed')?'Redueix la imatge':'Amplia la imatge';break;
  case 'atlas':atlasView(+n);break;
  case 'creation':disclosure();break;
+ case 'classUse':classUse();break;
+ case 'moduleTools':moduleTools();break;
  case 'library':modal('Recursos per a l’aula','<div class="stack">'+btn('Infografia original del MIAE','poster')+btn('Practica els sis nivells','drill')+btn('Sis fitxes per a docents i alumnes','atlas-0')+btn('MIAE i permisos del centre','levels')+btn('12 fitxes de Metaceval','materials')+source+'</div>');break;
  case 'levels':compare();break;
  case 'materials':resource(m===3&&practice?practice.i:0);break;
@@ -258,7 +294,7 @@ document.addEventListener('click',e=>{
   if(practice.pick!=null)return;
   practice.pick=+n;updatePractice();
   main.querySelector('[role=status]').scrollIntoView({block:'nearest'});break;
- case 'notes':modal(modules[m],lessons[m].map(([h,t,how,ex])=>`<details><summary>${h}</summary><p>${t}</p><p>${how}</p><p>${ex}</p></details>`).join(''));break;
+ case 'notes':modal(modules[m],lessons[m].map(([h,t,how,answer,,,area,scene,q,rows])=>`<details><summary>${h}</summary><p>${t}</p><p>${how}</p><p><b>Exemple · ${area}</b></p><p>${scene}</p><p><b>${q}</b></p>${evidence(rows)}<p>${answer}</p></details>`).join(''));break;
  case 'answer':t.items[t.k].answers[0]=+n;save();main.querySelectorAll('.option').forEach(b=>b.setAttribute('aria-pressed',b===el));$('[data-action=next]').disabled=false;break;
  case 'prev':if(t.k)t.k--;render();break;
  case 'next':if(!answered(t.items[t.k]))return;if(t.k===t.items.length-1)grade();else{t.k++;render()}break;
@@ -266,7 +302,7 @@ document.addEventListener('click',e=>{
  case 'more':case 'back':state.page+=action==='more'?1:-1;rows()
  }
 });
-$('#perfil').onclick=()=>modal('Com avanço?','<p>Des de l’índex, obre el primer mòdul disponible. Llegeix cada explicació i compara-la amb el cas resolt. Els números et permeten tornar a una idea anterior.</p><p>A la pràctica, tria una resposta i llegeix el comentari. Pots provar més casos sense nota. Només cal superar els qüestionaris.</p><p>Si surts a mitja prova, prem «Continua» al mateix navegador. Veuràs els encerts i les correccions en acabar.</p>'+go('Obre l’índex','index'));
+$('#perfil').onclick=()=>modal('Com avanço?','<p>Des de l’índex, obre el primer mòdul disponible. Llegeix el cas, pensa què faries i contrasta la teva decisió amb la teoria i la resposta raonada. A la teoria, només cal llegir. La pràctica comença després de la cinquena explicació. Els números et permeten tornar a una idea anterior.</p><p>A la pràctica, tria una resposta i llegeix el comentari. Pots provar més casos sense nota. Només cal superar els qüestionaris.</p><p>Si surts a mitja prova, prem «Continua» al mateix navegador. Veuràs els encerts i les correccions en acabar.</p>'+go('Obre l’índex','index'));
 $('#info').onclick=()=>modal('Sobre la mostra','<p>Prototip local sense registre ni acreditació. Els resultats queden en aquest navegador. El tauler de coordinació és una demostració amb dades fictícies.</p>'+source+go('Mostra de coordinació','seguiment'));
 new ResizeObserver(()=>document.documentElement.style.setProperty('--foot',$('footer').offsetHeight+'px')).observe($('footer'));
 window.addEventListener('hashchange',render);render();
