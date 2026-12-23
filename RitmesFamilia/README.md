@@ -2,7 +2,7 @@
 
 Caixa de ritmes per descobrir d'on ve un ritme: del swing al rock and roll, el funk, el hip-hop i el dembow. Pensada per a 4t d'ESO, sense necessitat de saber solfeig ni de tocar cap instrument.
 
-**Obre-la:** https://felipsarroca.github.io/edu-apps/RitmesFamilia/
+**Obre-la:** https://ja.cat/ritme
 
 ## Què s'hi pot fer
 

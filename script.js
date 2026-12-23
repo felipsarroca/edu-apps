@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Música
         {
             name: "Ritmes de família",
-            path: 'RitmesFamilia/',
+            path: 'https://ja.cat/ritme',
             category: 'Música',
             description: "Escolta, reconstrueix i crea ritmes: del swing al rock, el funk, el hip-hop i el dembow.",
             icon: 'RitmesFamilia/favicon.svg'
