@@ -64,8 +64,8 @@ h2 { font-size:1.15rem; margin:0 0 .55rem; } .llistes h2:not(:first-child) { mar
 .retorn { min-height:1.8rem; margin:.6rem auto 0; display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; } .retorn > * { background:var(--full); border:1px solid var(--ratlla); border-left:.4rem solid var(--f, var(--tinta)); border-radius:.5rem; padding:.35rem .8rem; } .retorn .be { background:#e3f3ea; border-color:#8cc4a4; }
 .peu-crea { margin-top:.5rem; } #v-crea .controls { margin-top:.55rem; } .sorpresa b { font-size:1.2rem; }
 
-.felip-app-footer { position:fixed; inset:auto 0 0 0; z-index:10; display:flex; align-items:center; gap:7px; padding:3px clamp(1rem, 3vw, 3rem) 4px; background:#fbf7ecf5; color:var(--suau); font-size:max(.64rem, 11px); line-height:1.2; }
-.felip-license-image { display:block; width:56px; height:auto; opacity:.8; } .felip-footer-text p { margin:0; } .felip-footer-text a { color:inherit; font-weight:500; text-decoration:none; }
+.felip-app-footer { position:fixed; inset:auto 0 0 0; z-index:10; display:flex; align-items:center; gap:7px; padding:3px clamp(1rem, 3vw, 3rem) 4px; background:#fbf7ec; color:var(--suau); font-size:max(.64rem, 11px); line-height:1.2; }
+.felip-license-image { display:block; height:2.15em; width:auto; margin-top:.22em; opacity:.8; } .felip-footer-text p { margin:0; } .felip-footer-text a { color:inherit; font-weight:500; text-decoration:none; }
 
 @media (max-width:900px) {
   :root { font-size:16px; } .nomfila { width:4.6rem; padding:.2rem; }
@@ -76,5 +76,5 @@ h2 { font-size:1.15rem; margin:0 0 .55rem; } .llistes h2:not(:first-child) { mar
   .compas { flex-direction:column; align-items:center; padding:.6rem .5rem; } .compas > h3 { writing-mode:initial; transform:none; }
   .meitat, .meitat + .meitat { grid-template-columns:repeat(8, var(--cel)); gap:.22rem; } .meitat .buit { display:none; } .meitat .nomfila, .meitat + .meitat .nomfila { display:block; grid-column:1 / -1; width:auto; padding:0 .3rem; font-size:.82rem; justify-self:start; } .casella, .doble .casella { height:1.95rem; }
 }
-@media (max-width:560px) { .footer-suggestions { display:none; } .marca p { display:none; } }
+@media (max-width:560px) { .footer-suggestions { display:none; } .felip-app-footer { font-size:10px; gap:6px; padding-inline:.8rem; } .marca p { display:none; } }
 @media (prefers-reduced-motion:reduce) { .disc.gira { animation:none; } }
