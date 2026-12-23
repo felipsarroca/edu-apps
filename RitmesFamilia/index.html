@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later AND CC-BY-NC-SA-4.0 -->
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ritmes de família · Caixa de ritmes</title>
+  <meta name="description" content="Escolta, reconstrueix i crea ritmes: del swing al rock, el funk, el hip-hop i el dembow.">
+  <meta name="theme-color" content="#1d2b45">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="estils.css?v=1">
+</head>
+<body>
+  <header class="cap">
+    <div class="marca"><img src="favicon.svg" alt=""><div><h1>Ritmes de família</h1><p>Escolta, reconstrueix i crea</p></div></div>
+    <nav class="pestanyes" role="tablist" aria-label="Parts de l'app">
+      <button role="tab" id="t-escolta" aria-controls="v-escolta" aria-selected="true"><b>1</b> Escolta</button>
+      <button role="tab" id="t-refes" aria-controls="v-refes" aria-selected="false" tabindex="-1"><b>2</b> Reconstrueix</button>
+      <button role="tab" id="t-crea" aria-controls="v-crea" aria-selected="false" tabindex="-1"><b>3</b> Crea el teu</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="v-escolta" role="tabpanel" aria-labelledby="t-escolta">
+      <div class="dues">
+        <div class="llistes">
+          <h2>Els ritmes de la família</h2><div class="targetes" id="models"></div>
+          <h2>Parelles</h2><div class="fitxes" id="parelles"></div>
+          <h2>Enigmes</h2><div class="fitxes" id="enigmes"></div>
+        </div>
+        <div class="plat" id="plat">
+          <div class="disc" id="disc" aria-hidden="true"><i></i></div>
+          <p class="epoca" id="epoca">Tria una pista</p>
+          <h3 id="titolPista">Què vols escoltar?</h3>
+          <button class="gran" id="tocaPista" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>Escolta</span></button>
+          <fieldset class="capes" id="capes" disabled><legend>Encén o apaga capes</legend>
+            <label><input type="checkbox" value="bateria" checked><span>Bateria</span></label>
+            <label><input type="checkbox" value="baix" checked><span>Baix</span></label>
+            <label><input type="checkbox" value="acords" checked><span>Acompanyament</span></label>
+          </fieldset>
+          <button class="enllac" id="anaRefer" hidden>Reconstrueix aquest ritme →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-refes" role="tabpanel" aria-labelledby="t-refes" hidden>
+      <div class="barra"><span class="etiqueta">Quin ritme vols refer?</span><div class="xips" id="xips"></div></div>
+      <div class="graella" id="g-refes"></div>
+      <p class="consell" id="consell">Escolta el model. Després, omple les caselles on sents cada cop. Prem el nom d'una fila per escoltar-la sola.</p>
+      <div class="controls">
+        <button class="gran" id="tocaModel"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>El model</span></button>
+        <button class="gran segon" id="tocaMeu"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>El meu</span></button>
+        <label class="commuta"><input type="checkbox" id="lent"><span>A poc a poc</span></label>
+        <button class="boto" id="compara">Compara</button>
+        <button class="boto fluix" id="buidaRefes">Esborra-ho</button>
+      </div>
+      <div class="retorn" id="retorn" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="v-crea" role="tabpanel" aria-labelledby="t-crea" hidden>
+      <div class="graella doble" id="g-crea"></div>
+      <div class="controls">
+        <button class="gran" id="tocaCrea"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>Escolta</span></button>
+        <label class="tempo">Tempo <input type="range" id="bpm" min="70" max="180" step="2" value="100"><output id="bpmText" for="bpm">100</output></label>
+        <label class="commuta"><input type="checkbox" id="gronxa"><span>Gronxat</span></label>
+        <label class="tria">Acompanyament <select id="acomp"><option value="">Cap</option><option value="swing">Swing</option><option value="rock">Rock and roll</option><option value="funk">Funk</option><option value="hiphop">Hip-hop</option><option value="dembow">Dembow</option></select></label>
+      </div>
+      <div class="controls peu-crea">
+        <p class="sorpresa">Cops per sorpresa: <b id="s1">0</b> al compàs 1 · <b id="s2">0</b> al compàs 2</p>
+        <button class="boto" id="copia1">Copia el compàs 1 al 2</button>
+        <button class="boto" id="enllac">Copia l'enllaç</button>
+        <button class="boto fluix" id="buidaCrea">Esborra-ho</button>
+      </div>
+      <div class="retorn" id="avis" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="felip-app-footer">
+    <a class="felip-license-image-link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer" aria-label="Llicència Creative Commons BY-NC-SA 4.0"><img class="felip-license-image" src="CC_BY-NC-SA.svg" alt="Creative Commons BY-NC-SA"></a>
+    <div class="felip-footer-text">
+      <p>Aplicació creada per <a href="https://ja.cat/felipsarroca" target="_blank" rel="noopener noreferrer">Felip Sarroca</a> amb assistència de la IA</p>
+      <p>Codi: <a href="LICENSE" target="_blank" rel="noopener noreferrer">AGPLv3</a> · Continguts: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a><span class="footer-suggestions"> · <a href="https://github.com/felipsarroca/edu-apps/issues/new?template=ritmes.yml" target="_blank" rel="noopener noreferrer">Suggeriments i errors</a></span></p>
+    </div>
+  </footer>
+  <script src="musica.js?v=1"></script><script src="motor.js?v=1"></script><script src="app.js?v=1"></script>
+</body>
+</html>

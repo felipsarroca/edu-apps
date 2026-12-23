@@ -219,6 +219,15 @@ document.addEventListener('DOMContentLoaded', () => {
             description: "Un joc per entendre el funcionament de les cooperatives." 
         },
 
+        // Música
+        {
+            name: "Ritmes de família",
+            path: 'RitmesFamilia/',
+            category: 'Música',
+            description: "Escolta, reconstrueix i crea ritmes: del swing al rock, el funk, el hip-hop i el dembow.",
+            icon: 'RitmesFamilia/favicon.svg'
+        },
+
         // Altres
         { 
             name: "Joc 4x15 amb IA", 
